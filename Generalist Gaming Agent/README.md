@@ -80,6 +80,10 @@ Differences from the evaluation that remain: Windows headless Chromium with hard
 
 `gga/protocol.py` documents every observation and action field. Starter notebooks (one LLM agent, one decision model) are in the competition's Code tab.
 
+## Workflow
+
+Work runs as loops and graphs with deterministic gates (`WORKFLOW.md`): every unit has a check a program can fail, failures go back one unit at a time with evidence (`gga_eval/gate.py run` writes `redo.txt`, replayed with `run_suite.py --resume --redo @redo.txt`, at most 3 times), an iteration is accepted only by `gga_eval/gate.py compare` (paired 95% interval above 0 on DEV games), and every failure with a cause becomes a line in `CONSTRAINTS.md`. Kaggle submissions and Kaggle GPU runs are the one human gate.
+
 ## Validation (differs from the other competitions)
 
 There is no K-fold CV here: local runs report no score, and the public LB covers only 16 of 32 games, with a 6-hour turnaround. Plan:
