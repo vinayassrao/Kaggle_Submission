@@ -34,5 +34,9 @@ def setup() -> Path:
         os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(DEFAULT_BROWSERS)
     if not hasattr(signal, "SIGKILL"):
         signal.SIGKILL = signal.SIGTERM
+    if not hasattr(os, "getloadavg"):
+        def _no_loadavg():
+            raise OSError("os.getloadavg is not available on this platform")
+        os.getloadavg = _no_loadavg
     os.environ.setdefault("GGA_HEADLESS", "1")
     return GGA_ROOT
