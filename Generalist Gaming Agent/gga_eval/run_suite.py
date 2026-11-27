@@ -120,7 +120,12 @@ def main() -> None:
     ap.add_argument("--out", default=None)
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--frames-every", type=float, default=None)
+    ap.add_argument("--env", action="append", default=[], help="KEY=VALUE for the agent process (repeatable)")
+    ap.add_argument("--label", default=None, help="agent name in episodes.csv (default: the file's stem)")
     a = ap.parse_args()
+    for kv in a.env:                     # the agent process inherits the environment
+        k, v = kv.split("=", 1)
+        os.environ[k] = v
     games = registry.install()
     ids = select_games(a.games, games)
     agent = str(Path(a.agent).resolve())
@@ -131,7 +136,7 @@ def main() -> None:
     csv_path = out / "episodes.csv"
     rows = list(csv.DictReader(csv_path.open())) if (a.resume and csv_path.exists()) else []
     done = {(r["game"], r["seed"]) for r in rows}
-    (out / "run.json").write_text(json.dumps({"agent": agent, "games": ids, "seeds": seeds, "minutes": a.minutes,
+    (out / "run.json").write_text(json.dumps({"agent": agent, "label": a.label, "env": a.env, "games": ids, "seeds": seeds, "minutes": a.minutes,
                                               "started": time.strftime("%Y-%m-%dT%H:%M:%S")}, indent=1))
     todo = [(s, g) for s in seeds for g in ids if (g, s) not in done]
     print(f"{len(todo)} episodes of {a.minutes:g} min: about {len(todo) * (a.minutes + 0.35) / 60:.1f} h", flush=True)
@@ -146,7 +151,7 @@ def main() -> None:
                 meta = run_episode(g, session, a.minutes, out / seed / g, None if seed == "default" else seed,
                                    a.frames_every)
                 score, floor, ref = normalize(g, meta.get("raw_best"))
-                row = {"agent": Path(agent).stem, "game": g, "seed": seed, "minutes": a.minutes,
+                row = {"agent": a.label or Path(agent).stem, "game": g, "seed": seed, "minutes": a.minutes,
                        "status": meta.get("status"), "steps": meta.get("steps"),
                        "action_errors": meta.get("action_errors"), "raw_best": meta.get("raw_best"),
                        "floor": floor, "reference": ref, "score": None if score is None else round(score, 4),
