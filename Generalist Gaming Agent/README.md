@@ -1,0 +1,97 @@
+# Generalist Gaming Agent
+
+Competition: https://www.kaggle.com/competitions/generalist-gaming-agent (GARC, Research Code Competition, $50,000, medals and points)
+
+Build **one offline agent** that plays **32 real-time browser games across 10 genres** (platformers, shooters, puzzles, racing, ...) from raw screen frames, using mouse and keyboard input. Each game gives the agent only a short brief of its goal and controls. Four games are shipped for practice; the other 28 are hidden until evaluation.
+
+**Metric:** per game, `score = min(1, max(0, (value - floor) / (human - floor)))`. 0 means no better than doing nothing, 1 means the agent matched the human baseline. Each game runs for 10 minutes of game time.
+**Leaderboard:** public = mean over 16 games (including the 4 sample games); private = mean over the other 16, and that decides the final rank. The better private score of up to 2 selected submissions counts.
+**Submission:** a Kaggle notebook (internet off, at most 9 h on CPU or GPU, RTX Pro 6000 96 GB available) that writes `/kaggle/working/agent.py` with an `Agent` class and then runs `GGAInferenceServer().run()` in its last cell. The score appears about 6 hours after submitting.
+
+## Timeline
+
+| Date (23:59 UTC) | Event |
+|---|---|
+| 2026-11-23 | Start |
+| 2027-02-22 | Entry and team merger deadline |
+| 2027-03-01 | Final submission deadline |
+
+## How the harness works
+
+Read from `gga/protocol.py`, `game.py`, `runner.py`, `lockstep.py`, `browser.py`, `state.py`, `scoring.py`, `spec.py`, `agent_worker.py` and `kaggle_evaluation/gga/gga_inference_server.py` / `gga_gateway.py` (harness `v0.1.3-266`, agent API 1.3).
+
+### Time model: lockstep, held to the wall clock
+- Every page runs on a **virtual clock** (`lockstep.py`, injected before the game's scripts): `performance.now`, `Date`, timers, `requestAnimationFrame`, event timestamps and CSS animations advance only when the harness runs a frame, exactly 50 ms per frame (20 fps). Loads (fetch, XHR, WASM compiles, image decodes) finish in wall time, and the next frame waits for them (up to 10 s), so a game sees them complete at the same frame every run.
+- **Episodes cannot run faster than real time.** The virtual frame loop is paced by the browser's real `requestAnimationFrame` and is never allowed ahead of the wall clock: a light game plays at 1.0x, and a heavy one slower (the episode then ends when its wall allowance, budget + 240 s, runs out: `wall_capped`). A 10-minute game costs about 10.3 min of wall time (plus a 15 s load hold off the clock). A 30-game suite at 10 min per game is therefore about 5.3 h per agent per seed; a faster local clock would need our own modified copy of `lockstep.py` and would change the latency rule below (not done; to be tested in Phase 1).
+- The game **never waits for the agent**. Decision points (grid points) come every 4 frames (200 ms). A reply counts as received at the frame the game had reached when it arrived (or, on a slow render, the frame a full-speed game would have reached since the hand-out), and **takes effect at the first grid point after that frame**. In practice, a reply within about 130 ms (3 frames) of the hand-out lands at the next grid point, a 1 s reply lands about 5 points later, and the observations in between are never shown (they appear in `history`). A late reply is never dropped.
+- **Determinism**: `Math.random` and `crypto` are seeded per page from `GGA_SEED` (default `20260927`; the evaluation uses `crc32("<salt>:<game>")` per game, so its randomness differs from local runs). Engine RNGs seeded from the clock are fixed by the virtual clock. Run-to-run variation therefore comes from the agent's reply timing (and from Web Workers/audio, which stay outside the clock).
+
+### Observation (`Observation`)
+`image` (JPEG of the grid point's frame, full viewport; its pixels are the click coordinates), `elapsed_s` (game seconds; drops back near 0 when the next game starts), `frame`, `frames` (the last 4 frames as `(elapsed_s, jpeg)`, the last one is `image`), `history` (up to 8 frames evenly spread between the previous observation and `frames`), `held` (`keys`, `buttons`, `pointer` held after the last reply), `program` / `program_left_s` (the running input program), `last_action` (`tool`, `ok`, `error`, `received_frame`, `run_frame`, `wall_latency_s`, `frame`, plus `replaced` / `dropped`; locally also `notice`), and `info`: `description`, `controls`, `remaining_s`, `width`, `height`, `fps`=20, `grid_frames`=4, `watchdog_frames`=200, `max_keys`=8, `max_steps`=200. **`game_id`, `title` and `genre` are given only for the 4 published sample games**; hidden games get just the description and controls.
+
+### Actions (`Action(tool, params, meta)`)
+11 tools: `click`, `move`, `drag`, `scroll`, `press_key` (tap, default 100 ms), `hold_keys`, `key_down`, `key_up`, `wait`, `sequence` (up to 200 steps; each step is the complete set of keys/buttons held plus an optional pointer target and a duration, ≤ 10 s each) and `skip`.
+- Every reply except `skip` **replaces** what is left of the running program. Keys the replaced program would have released are released. A refused reply (`ok` false) leaves the program running.
+- A program's last state stays held for 10 s after it ends (the watchdog), then everything is released. `skip` does not extend that.
+- Key names: printable ASCII or KeyboardEvent names (`ArrowLeft`, `Space`, `Enter`, ...). Aliases such as `space`, `up` and `esc` are accepted. Capital letters are sent as lowercase (hold Shift for a capital). At most 8 keys are held at once.
+- `meta` is the agent's own notes, logged and never sent to the game. `params`/`meta` must be plain JSON.
+- Limits: `Agent()` is built once before game 1 (startup ≤ 15 min); each `step()` ≤ 90 s, otherwise **the evaluation ends that game** (locally `skip` is played and the game continues). An exception plays `skip`. One Agent plays all 32 games back to back.
+
+### How scoring hooks in (`state.py`, `game.py`, `scoring.py`)
+- A per-game `Reader` (in `gga/readers/`, **withheld**: `READERS = {}`) pins game bundle files by sha256 and instruments them while serving (text anchors replaced and/or JavaScript appended; a binary transform for WASM). The page then exposes `globalThis.__ggaGroundTruthRead()` returning `{state, value}` with state ∈ loading / menu / setup / playing / terminal / unavailable. A changed bundle fails closed (no reader, no score).
+- `OBSERVER_JS` wraps that function and keeps the **best value of the run**, polled every animation frame, so a peak cannot be missed. The game process also samples it every 1 s. Only `playing`/`terminal` readings count; menu/loading read as 0 and earn nothing. Admin-mode readings void the run.
+- **The score is the best value reached at any moment of the 10 minutes** (aggregation `max`, or `min` for lap times), not a sum over attempts: dying and restarting costs only time. Readings after the deadline do not count.
+- Normalization: maximize `(value - floor) / (reference - floor)` with floor = max(organizer floor, lowest idle-agent value); minimize `reference / value`; clamped to [0, 1]. The leaderboard is the unweighted mean over games.
+- To register our own readers without editing `data/`: fill `gga.readers.READERS` from our code before `gga.game` is imported, and provide a `gga.readers.pause` module (`pause_input_script`, `without_pause`), which `browser.py` imports whenever a reader exists and which is also withheld.
+
+### Evaluation run (`kaggle_evaluation/gga_gateway.py`)
+The gateway (its own container, Linux Chromium under Xvfb, software GL) plays every game in a fixed salted order, 10 game-minutes each, with a per-game wall slice of 10 min + 240 s inside an 8 h total. Our notebook runs only the inference server: `agent.step()` is called over gRPC, and the agent may run a local model server.
+
+## Setup
+
+Download the competition dataset (774 MB) from https://www.kaggle.com/competitions/generalist-gaming-agent/data ("Download All") and unzip it into `data/`, so that `data/generalist-gaming-agent/` holds `gga/`, `kaggle_evaluation/`, `assets/` and `kit/`.
+
+Local play on Windows (verified 2026-11-27, Python 3.14 in `E:\envs\kaggle`, headless Chromium 1223 in `E:\envs\ms-playwright`, 685 MB):
+
+```bash
+# once
+export PLAYWRIGHT_BROWSERS_PATH='E:\envs\ms-playwright'
+E:/envs/kaggle/Scripts/python.exe -m pip install playwright==1.60.0 pillow
+E:/envs/kaggle/Scripts/python.exe -m playwright install chromium chromium-headless-shell
+
+# one game, from the competition folder (Git Bash)
+E:/envs/kaggle/Scripts/python.exe gga_eval/play.py --game off_line --agent gga_eval/agents/idle.py --minutes 1
+GGA_DUMP_DIR="$(pwd -W)/gga_eval/runs/phase0/off_line" \
+  E:/envs/kaggle/Scripts/python.exe gga_eval/play.py --game off_line --agent gga_eval/agents/random_agent.py --minutes 1
+```
+
+`gga_eval/play.py` runs the harness's own `python -m gga.game` unchanged, through `gga_eval/compat.py`. That file puts the harness on `sys.path`, sets `PLAYWRIGHT_BROWSERS_PATH` and `GGA_HEADLESS=1`, and, on Windows, aliases the missing `signal.SIGKILL` (without it `gga.game` crashes at teardown). Nothing under `data/` is edited. `gga.runner` (multi-game sweeps) is Linux-only (`os.killpg`, `os.getloadavg`, `pass_fds`), so our suite runner will drive `gga.game.Game` directly. It prints one JSON line per game (`steps`, `status`, `action_errors`, `frames_seen`, `score`, which is `null` without a reader).
+
+Phase 0 check (random agent, 1 minute per game, run one after another): every sample game finished with status `ok`, 299 decisions (one per 200 ms grid point), 1196 frames (1.0x speed) and 0 refused actions, in about 76 s of wall time per game. Frames saved every 10 s show every game rendering correctly, the WebGL ones included (blarglike: GameMaker; cavebots: Ebitengine/WASM).
+
+| Game | Status | Steps | Frames | Errors |
+|---|---|---|---|---|
+| asteroid_capitalist | ok | 299 | 1196 | 0 |
+| blarglike | ok | 299 | 1196 | 0 |
+| cavebots | ok | 299 | 1196 | 0 |
+| off_line | ok | 299 | 1196 | 0 |
+
+Differences from the evaluation that remain: Windows headless Chromium with hardware GL vs. Linux Chromium under Xvfb with software GL (rendering speed and pixels may differ), and the local default seed vs. per-game salted seeds. If these turn out to matter, WSL with the kit's Linux Chromium (`data/.../kit/`) is the fallback (it needs an Ubuntu WSL distro installed first).
+
+`gga/protocol.py` documents every observation and action field. Starter notebooks (one LLM agent, one decision model) are in the competition's Code tab.
+
+## Validation (differs from the other competitions)
+
+There is no K-fold CV here: local runs report no score, and the public LB covers only 16 of 32 games, with a 6-hour turnaround. Plan:
+1. Build a **local proxy scorer** for the 4 sample games. The harness (`gga/state.py`, `gga/scoring.py`) scores a game through a per-game *reader* that instruments the game's own code; the readers are withheld from the public dataset (`gga/readers/__init__.py` is empty), so we write our own for the sample games. `games.json` gives each one's metric and human reference.
+2. Use the public LB only as confirmation. Note that 4 of its 16 games are the sample games we tune on, so it is optimistic.
+3. **No game-specific scripts for the sample games.** Several public notebooks (around 0.34 on the public LB) hand-script the 4 sample games by `game_id`. That lifts the public score (4 of its 16 games) but adds nothing to the private LB, which has no sample games. Every agent here plays all 32 games with the same general policy, so its public score is an honest estimate of its private score.
+4. A change counts as better only if it improves the proxy on the sample games by more than the run-to-run noise **and** does not overfit to one game (the private LB is entirely unseen games).
+
+## Iterations
+
+| Version | Script | Change | Local proxy | Public LB |
+|---|---|---|---|---|
+| v1 | `v1_drex_baseline.py` | Official Drex Max decision-model starter, unchanged: 255 fixed options (wait, 59 keys, 15x13 click grid), most probable option each turn, 1.25 s per reply | - | pending (starter reference: 0.058) |
+
+Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
