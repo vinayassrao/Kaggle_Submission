@@ -96,6 +96,6 @@ There is no K-fold CV here: local runs report no score, and the public LB covers
 
 | Version | Script | Change | Local proxy | Public LB |
 |---|---|---|---|---|
-| v1 | `v1_drex_baseline.py` | Official Drex Max decision-model starter, unchanged: 255 fixed options (wait, 59 keys, 15x13 click grid), most probable option each turn, 1.25 s per reply | - | pending (starter reference: 0.058) |
+| v1 | `v1_drex_baseline.py` | Official Drex Max decision-model starter, unchanged: 255 fixed options (wait, 59 keys, 15x13 click grid), most probable option each turn, 1.25 s per reply | - | 0.062 (starter reference: 0.058; notebook `anayarao/gga-v1-drex-baseline`, startup 177 s of the 900 s allowed) |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
