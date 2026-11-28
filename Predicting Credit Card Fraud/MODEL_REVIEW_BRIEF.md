@@ -1,5 +1,7 @@
 # Model review brief: Kaggle Playground S6E11 "Predicting Credit Card Fraud"
 
+> **Historical Snapshot (`v4–v7` / early `0.9474` ceiling analysis):** For later iterations (`v33–v53`), recovered `20k` generator rules, and live Public LB breakthroughs (`0.95681` / `0.95301` / `0.95246`), see [README.md](README.md) and [PHASE5_REPORT.md](PHASE5_REPORT.md).
+
 **Purpose of this document:** a complete technical summary of my work so far, so that you can suggest concrete ways to raise the score. Please read it all, then answer the questions in the final section.
 
 **Goal:** move the cross-validated ROC AUC from **0.9474** towards **0.96**. (The competition metric is ROC AUC, not accuracy.) If you think 0.96 is unrealistic for this data, please say so and explain why, and tell me what the realistic ceiling is and how to get closest to it.

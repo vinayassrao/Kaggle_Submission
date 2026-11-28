@@ -11,10 +11,17 @@ Predict the probability that a card transaction is fraud (`is_fraud`). Only 1.67
 python -m pip install pandas scikit-learn lightgbm xgboost catboost imbalanced-learn matplotlib
 ```
 
-Download the competition data from https://www.kaggle.com/competitions/playground-series-s6e11/data into `data/` (train.csv, test.csv, sample_submission.csv).
-Optional original dataset (CC0, 20k rows): https://www.kaggle.com/datasets/uditjain13/credit-card-fraud-detection-2026 → `data/credit_card_fraud_2026.csv`. Run scripts from this folder.
+Download the competition data from https://www.kaggle.com/competitions/playground-series-s6e11/data into `data/` (`train.csv`, `test.csv`, `sample_submission.csv`).
+External original dataset (CC0-1.0, 20k rows): https://www.kaggle.com/datasets/uditjain13/credit-card-fraud-detection-2026 → `orig_20k/credit_card_fraud_2026.csv` (explicitly allowed under Rules Section 2.6a/b). Run scripts from this folder.
 
-## Iterations (5-fold stratified CV, seed 42, same folds for every version)
+## Leaderboard & Selected Final Submissions (`2/2`)
+
+- **Current Team Standing (`Anaya Rao`):** **#215** with **`0.95681` Public LB** (prior pre-reset best: #1046 at `0.95174`).
+- **Selected `2/2` Final Submissions:**
+  1. `submission_b504_wide05.csv` — **`0.95681` Public LB** (Fork V1 reproduction: `0.95 * goodpjw2008 board-model-realmlp + 0.05 * wide_stack` + `Z1–Z4`)
+  2. `submission_best_z14.csv` — **`0.95301` Public LB** (Fork V1 pure honest `~167+`-model cross-author wide stack + `Z1–Z4`, `0.952635–0.952666` OOF hedge)
+
+## Iterations (shared Stratified 5-fold / 10-fold CV, seed 42)
 
 | Version | Script | Change | CV AUC | Public LB |
 |---|---|---|---|---|
@@ -48,14 +55,27 @@ Optional original dataset (CC0, 20k rows): https://www.kaggle.com/datasets/uditj
 | v26b / v27b | `v26b_realmlp_keys.py`, `v27b_digit_cnn_seg.py` | Fold-1 pilots: 0.94806 (gate 0.9493) / 0.94585 (gate +0.0008 over v27) — both failed the gate | - | - |
 | v31 | `v31_stack.py` | v30 pool + GLM-only (gate +0.00004, 4/5 folds), LogReg C=0.05 (GLM-only gets a **negative** weight); non-negative stacker 0.95158 | 0.95171 | - |
 | **v32** | `v32_stack.py` | v31 pool + v25 GPT-2 (gate: +0.00009, 12/15 folds; GPT-2 coef +0.312, top non-negative weight 0.218) | **0.95180** | **0.95154** |
-| v23 | `v23_stack.py` | Rank-logit LogReg stack (nested on 3 fresh splits) + zero-fraud zones | **0.95156** | **0.95166** |
+| v23 | `v23_stack.py` | Rank-logit LogReg stack (nested on 3 fresh splits) + zero-fraud zones | 0.95156 | 0.95166 |
+| v34 | `v34_tree73.py` / `v34_stack.py` | 10-fold GLM-boost LightGBM passing 73 TE + 13 pair keys to trees; 13m stack | 0.95166 / 0.95188 | - |
+| v35 / v37_glm | `v35_cb10_gpu.py`, `v35_tabm.py`, `v37_wide_glm.py` | 10f CatBoost GPU / 5f TabM / 10f wide pairwise sparse GLM (73,795 cols) | 0.95147 / 0.95004 / 0.95033 | - |
+| v36 / v38 / v39 | `v36_pl_5fold.py`, `v38_pl10_xgb_gpu.py`, `v39_pl10_lgb_tree73.py`, `v39_stack.py` | Soft pseudo-label (`w=0.5`) 10f XGB GPU & LightGBM + 15m stack (`Z1–Z3`) | 0.95174 / 0.95176 / 0.95202 | 0.95162 |
+| v40 / v41 | `v40_r2_pl10_xgb_gpu.py`, `v41_r2_pl10_lgb_tree73.py` | Round-2 pseudo-label (`w=0.5`) 10f XGB GPU & LightGBM | 0.95172 / 0.95174 | - |
+| v42 / v43 / v46 | `v42_digit_attn.py`, `v43_modern_nca.py`, `v46_ftt_plr.py` | NO-TE Digit Self-Attention / ModernNCA / FTTransformerPLR | 0.94803 / 0.94943 / 0.94745 | - |
+| v44 / v47 / v49 | `v44_stack.py`, `v47_stack.py`, `v49_stack.py` | 15–16m LogReg stacks (`Z1–Z3`; v44 `lr_C1.0`, v49 `lr_C0.2`) | 0.95203 / 0.95206 / 0.95207 | **0.95174** |
+| **v50** | `v50_realmlp_fp.py` | RealMLP GPU 5f + recovered `20k` LogReg rule + `orig_te` + `1M` balance counts + 1st-decimal digits + Transaction Profiles | **0.95023** *(fold-$z$)* | **0.95064** *(vs v26 0.94939: **+0.00125**)* |
+| v51 | `v51_stack.py` | Narrow 17m pool adding `v50_realmlp_fp` + `Z1–Z3` | 0.95209 | 0.95170 |
+| **Fork V1** | Kaggle fork of `alexchilton` V43 (`GPU T4 x2`) | `submission_b504_wide05.csv` / `submission_best_z14.csv` + `v44` blends (`0.95652`, `0.95286`) | `0.95264` *(best_z14)* | **0.95681** / **0.95301** |
+| **v53** | `v53_no_pl_wide_fp.py` | 62m non-PL wide stack (`fork40` + ours w/o `v39/v40` + `megayak_lm` + `weni_bpe`) + `Z1–Z4` | 0.95249 | **0.95236** |
+| **v52** | `v52_wide_fp.py` | **64m wide honest stack** (ours incl. `v50_realmlp_fp` + PL + `fork40` + `megayak_lm` + `weni_bpe`) + `Z1–Z4` | **0.95256** | **0.95246** *(blend w/ `best_z14`: **0.95287**)* |
 
 `common.py` holds data loading, features and the shared CV runner. Every run appends to `results.csv` and writes `oof/` predictions plus `submissions/<version>.csv`.
 `analysis.py` answers the original dataset's questions: feature importance, PR-AUC (0.514) and threshold tuning, AI-scam detection, authentication (`analysis_results.txt`).
 `tune_lightgbm.py` is the settings search behind v4 (`tune_lightgbm_results.txt`).
 
-Only the v4, v7, v15, v23, v30, v31 and v32 submissions are committed. The others are regenerated by running their scripts (v7 needs v1, v4, v5 and v6 run first).
+Key milestone submissions are committed under `submissions/` (`v4`, `v7`, `v15`, `v23`, `v30`, `v31`, `v32`, `v44`, `v50`, `v52`, `v53`). Large raw datasets (`data/`, `orig_20k/`), OOF shards (`oof/`, `parts/`, `parts_v37/`, `keys_cache.npz`), and downloaded third-party model banks (`fork_v1_out/`, `pub_banks/`) are excluded in `.gitignore`.
 
-## Guide
+## Reports & Guide
 
-[guide/Credit_Card_Fraud_Beginner_Guide.md](guide/Credit_Card_Fraud_Beginner_Guide.md): a beginner's walkthrough of every iteration and why each one did or didn't beat the previous one, the dataset questions, and a detailed "Terms and techniques" section (every method explained in depth and like you're 5), with 24 diagrams **embedded inside the file** (one self-contained Markdown file). Sources and diagram scripts are in `guide/build/`. Rebuild with `python guide/build/build_guide.py`.
+- [PHASE5_REPORT.md](PHASE5_REPORT.md): **Latest summary (`v33`–`v53`)**, strategy reset, `20k` generator rule recovery, Fork V1 reproduction (`0.95681` / `0.95301`), `1M` fingerprint A/B proof (`v50_realmlp_fp +0.00125 LB`), `v52_wide_fp` (`0.95246` LB), and final `2/2` Kaggle picks.
+- Earlier phase reports: [RUNBOOK_REPORT.md](RUNBOOK_REPORT.md) (`v1–v15`), [PHASE2_REPORT.md](PHASE2_REPORT.md) (`v16–v23`), [PHASE3_REPORT.md](PHASE3_REPORT.md) (`v24–v30`), [PHASE4_REPORT.md](PHASE4_REPORT.md) (`P4.0–v32`), [DIAGNOSTICS_REPORT.md](DIAGNOSTICS_REPORT.md), and [KAGGLE_RUN_INSTRUCTIONS.md](KAGGLE_RUN_INSTRUCTIONS.md).
+- [guide/Credit_Card_Fraud_Beginner_Guide.md](guide/Credit_Card_Fraud_Beginner_Guide.md): a beginner's walkthrough of the iterations, dataset Q&A, and "Terms and techniques" (24 diagrams **embedded inside the file**). Rebuild with `python guide/build/build_guide.py` from `guide/build/guide_source.md`.

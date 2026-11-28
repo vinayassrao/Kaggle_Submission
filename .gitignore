@@ -20,7 +20,16 @@ Predicting Credit Card Fraud/parts/
 !Predicting Credit Card Fraud/submissions/v31_conservative.csv
 !Predicting Credit Card Fraud/submissions/v32_stack.csv
 !Predicting Credit Card Fraud/submissions/v32_conservative.csv
+!Predicting Credit Card Fraud/submissions/v44_stack.csv
+!Predicting Credit Card Fraud/submissions/v50_realmlp_fp.csv
+!Predicting Credit Card Fraud/submissions/v52_wide_fp.csv
+!Predicting Credit Card Fraud/submissions/v53_no_pl_wide_fp.csv
 Predicting Credit Card Fraud/kaggle_out/**/*.npy
 Predicting Credit Card Fraud/kaggle_out/lb/
+Predicting Credit Card Fraud/parts_v37/
+Predicting Credit Card Fraud/orig_20k/
+Predicting Credit Card Fraud/fork_v1_out/
+Predicting Credit Card Fraud/pub_banks/
+Predicting Credit Card Fraud/ref_notebooks/
 # Generalist Gaming Agent: local run artifacts (game frames, videos, traces)
 Generalist Gaming Agent/gga_eval/runs/

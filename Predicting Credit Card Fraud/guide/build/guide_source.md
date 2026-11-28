@@ -9,7 +9,7 @@
 This guide assumes you know **nothing** about machine learning. It has three parts:
 
 - **Part A: The project.** What the problem is and what the data looks like.
-- **Part B: The journey.** Thirty-two versions of the model, in four phases. For each one: **what changed, why it should help, and whether it actually did**, then four questions answered with the finished model.
+- **Part B: The journey.** Fifty-three versions of the model, in five phases. For each one: **what changed, why it should help, and whether it actually did**, then four questions answered with the finished model.
 - **Part C: Terms and techniques.** Every word and method used in this project, explained in depth: how it works, why we use it, and its key settings, plus an "Explain like I'm 5" version of each. Whenever a term in Parts A or B confuses you, jump to Part C.
 
 Every important idea has two explanations:
@@ -60,6 +60,10 @@ Every important idea has two explanations:
 
 **Part B4: Strict gates (P4.0 to v32)**
 - B4.1 v25 GPT-2 on Kaggle, and v32
+
+**Part B5: Wide diversity, `20k` generator rule & live LB (`v33` to `v53`)**
+- B5.1 Pseudo-labeling and diverse neural models (`v34` to `v49`)
+- B5.2 Cracking the `0.95174` LB ceiling: Fork V1 (`0.95681` / `0.95301`), the `20k` rule, `v50_realmlp_fp`, and `v52_wide_fp`
 
 15. The whole journey on one page
 16. Four questions answered with the model
@@ -655,15 +659,33 @@ The laptop was too slow for GPT-2, so the same script (`kaggle_v25_gpt2.py`) ran
 | P4.0 / v26b / v27b | GLM member / key-category RealMLP pilot / position CNN pilot | 0.95094 / 0.94806 (fold 1) / 0.94585 (fold 1) | gates | GLM ✅, others ❌ |
 | v31 | v30 + GLM member (negative weight) | 0.95171 | +0.00005 | ✅ |
 | v25 | GPT-2 generative classifier, run on Kaggle 2× T4 (11.6 h) | 0.94836 | below (solo) | in stack |
-| v32 | v31 + GPT-2 | **0.95180** | +0.00009 | ✅ **best** |
+| v32 | v31 + GPT-2 | 0.95180 | +0.00009 | ✅ (`0.95154` LB) |
+| v34–v41 | 73-key trees, GPU CatBoost, TabM, wide sparse GLM, soft pseudo-labeling (`v38`/`v39`/`v40`/`v41`) | 0.95004 to 0.95176 | up to `0.95202` (`v39`) | `0.95162` LB (`v39`) |
+| v42–v49 | Digit Self-Attention, ModernNCA, FTTransformerPLR, `v44`/`v49` stacks (`Z1–Z3`) | 0.94745 to 0.95207 | +0.00005 (`v49` vs `v39`) | `0.95174` LB (`v44`/`v49`) |
+| **v50** | RealMLP + recovered `20k` LogReg rule, `orig_te`, balance matches, 1st decimal, Transaction Profiles | **0.95023** *(fold-$z$)* | **+0.00276** vs `v26` | **`0.95064` LB** (**+0.00125** vs `v26`) |
+| **Fork V1** | Kaggle fork of `alexchilton` V43 (`submission_b504_wide05` / `submission_best_z14`) | `0.95264` *(best_z14)* | cross-author wide pool | **`0.95681` LB** / **`0.95301` LB** |
+| **v52 / v53** | 64-model wide honest + FP + PL + `megayak_lm` + `weni_bpe` + `Z1–Z4` (`v53` drops PL) | **0.95256** / 0.95249 | **+0.00049** vs `v49` | **`0.95246` LB** / `0.95236` LB |
 
-**Five big lessons**
+# Part B5: Wide diversity, `20k` generator rule & live LB (`v33` to `v53`)
+
+## B5.1 Pseudo-labeling and new neural families (`v34` to `v49`)
+
+Passing all `73` keys directly to trees (`v34_tree73.py`, `0.95166`), adding GPU CatBoost (`v35_cb10_gpu.py`, `0.95147`) and training soft pseudo-labelled (`w=0.5`) 10-fold GBDTs (`v38_pl10_xgb_gpu.py` `0.95174`, `v39_pl10_lgb_tree73.py` `0.95176`) alongside new neural models (`v42` Digit Attention `0.94803`, `v43` ModernNCA `0.94943`, `v46` FTTransformerPLR `0.94745`) pushed our local CV stack to **`0.95207`** (`v49_stack`). However, on the live Kaggle Public Leaderboard both `v44_stack` and `v49_stack` stalled at **`0.95174`** because all `16` members came from our own similar feature pipeline.
+
+## B5.2 Cracking the `0.95174` wall: Fork V1, the `20k` rule, `v50`, and `v52`
+
+1. **Reproducing the `0.9550` public notebook (`Fork V1`):** Forking and running `alexchilton`'s shallow-tree wide stack on Kaggle `GPU T4 x2` produced **`0.95681` Public LB** (`submission_b504_wide05.csv`, lifting us from #1046 to **#215**) and **`0.95301` Public LB** (`submission_best_z14.csv`, pure CV-backed wide consensus over `167+` cross-author models + `Z1–Z4` `39,149` train / `16,730` test zero-fraud rows). Blending them with `v44` scored `0.95652` and `0.95286`.
+2. **Recovering the `20k` generator rule:** Testing [credit_card_fraud_2026.csv](orig_20k/credit_card_fraud_2026.csv) (explicitly permitted under Rules `Section 2.6a/b`) showed the `20k` generator is fundamentally a **parametric linear log-odds formula** (`LogisticRegression` `0.94521` CV vs LightGBM `0.92819`) with additive steps (`time_of_day_hour 1..5`, `<1h` recency) and structural links (`merchant_category -> merchant_risk_score`, `txn_count_last_24h -> velocity_score`). In the `1M` synthetic data, `19,260` unique `20k` balances match **`84.8%`** of train and **`84.9%`** of test rows with a measurable `+0.424 pp` fraud echo.
+3. **Engineering `1M` features & verifying live LB delta:** Adding those recovered `20k` + fingerprint features (`orig_logit`, `orig_te_*`, `full_bal_cnt`, `d1_*`, conditional `Transaction Profiles`) in `v50_realmlp_fp.py` lifted `RealMLP` **`+0.00276` CV** (`0.94747 -> 0.95023`) and **`+0.00125` Public LB** (`0.94939 -> 0.95064`). Combining our models (including `v50` & PL `v39/v40`) with `fork_v1_out`'s 40 models and `megayak_lm` + `weni_bpe` in `v52_wide_fp.py` reached **`0.95256` CV** and **`0.95246` Public LB** (`+0.00072` over `v44`).
+
+**Six big lessons**
 
 1. **Start simple.** The baseline was 0.942. Everything after it added 0.005.
 2. **Measure everything.** Smart-sounding features (v3) and popular imbalance tricks (v8) did nothing or hurt. A boring settings change (v4) gave the biggest gain after switching to trees.
 3. **Small, consistent gains are real.** With shared folds, winning 5 out of 5 proves a gain even when it's tiny.
 4. **When you hit a wall, diagnose before tuning.** The simulated ceiling showed tuning was pointless. The real gains (+0.004) came from *new information*: exact values and digits that the data generator left behind.
 5. **Benchmark expensive ideas first.** The GPT-2 plan looked great on paper but would have taken about 114 hours on this laptop.
+6. **Always study external wide baselines and the source generator.** Optimizing a narrow `16`-model stack stalled at `0.95174` LB despite CV reaching `0.95207`. Auditing the `20k` dataset lifted `RealMLP` `+0.00125` LB (`v50`), and combining across genuinely diverse model authors (`v52_wide_fp` -> `0.95246` LB; `submission_best_z14` -> `0.95301` LB; `submission_b504_wide05` -> `0.95681` LB) broke the plateau.
 
 ---
 
@@ -718,12 +740,12 @@ Here is the confusion matrix when flagging the top 2%:
 
 Every script writes `submissions/<version>.csv` in the required format (299,984 rows, columns `id,is_fraud`).
 
-Upload **`v32_stack.csv`** (best CV) and keep **`v32_conservative.csv`** (non-negative weights) as the second choice. Short descriptions:
+Our final `2/2` selected Kaggle submissions balance top Public LB standing with a pure CV-backed shakeup hedge:
 
-- v32: *"Stack + GPT-2 generative classifier, rank-logit LogReg (CV AUC 0.95180)"*
-- v32 conservative: *"Non-negative stack incl. GPT-2, fold-mean test inputs (CV AUC 0.95164)"*
+- **`submission_b504_wide05.csv` (`0.95681` Public LB):** Fork V1 reproduction (`0.95 * goodpjw2008 + 0.05 * wide_stack` with `Z1–Z4` pushed to the bottom).
+- **`submission_best_z14.csv` (`0.95301` Public LB):** Pure CV-backed wide consensus (`~167+` cross-author models + `Z1–Z4`; `0.95264` OOF), hedging against Private LB shakeup. *(Best local `64`-model stack + `20k` FP features: `v52_wide_fp.csv` at **`0.95246` Public LB**, **`0.95256` CV**.)*
 
-The public leaderboard scores only part of the test set (C10), so trust CV over small leaderboard differences.
+The public leaderboard scores only ~20% of the test set (C10), so always pair LB-chasing picks with a CV-verified consensus submission.
 
 ---
 
@@ -1264,12 +1286,9 @@ A language model's output layer scores every word in its vocabulary at every pos
 
 ## 19. What to try next
 
-- **Original dataset:** an outside review reported that adding the 20,000 original rows *hurts* here (distribution shift), so we skipped it. You can test it yourself: https://www.kaggle.com/datasets/uditjain13/credit-card-fraud-detection-2026
-- **Seed averaging:** train v4 with 5 seeds and average the predictions.
-- **Optuna** for automatic hyperparameter tuning.
-- **Stacking:** a logistic regression trained on the models' OOF predictions instead of fixed weights.
-- **A better neural network** (e.g. PyTorch with embeddings): our scikit-learn MLP was weak (0.943).
-- **More seeds / 10-fold for v16 and v18**, which helped v17.
+- **Use `20k` generator rules + `1M` fingerprints:** Don't concatenate `orig_20k` raw rows naively; instead extract its `LogReg` log-odds (`orig_logit`), smoothed `orig_te`, balance match counts, and 1st-decimal features (already lifted `v50_realmlp_fp` by **`+0.00276` CV / `+0.00125` Public LB**).
+- **Widen `v52_wide_fp.py` from `64` to `~200` cross-author models:** Pull the remaining CC0 OOF banks (`masayakawamata` GPT-2, `sadamtorres` TabPFN, `busyaprime`, `DavutKursun`, `malyshevdanil`) locally and evaluate adding `v50_realmlp_fp` + `10`-fold `TabM`/`MLP-PLR` (`glm_z` skip + `v50` features) on 15-fold nested CV.
+- **Tighten Level-2 weights (`C=0.01`, probit, non-negative / residual consensus):** Reduce large collinear positive/negative cancellations before testing final blends after daily submission reset.
 
 ## 20. Quick glossary
 

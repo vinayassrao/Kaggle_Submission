@@ -2,7 +2,7 @@
 
 All numbers come from code in this folder: `diagnostics.py` (sections 1.3, 3, 4.1 coverage, 4.3, 5) and `diag_te.py` (sections 1.3 TE rows, 4.1 importance, 4.2). Same 5 folds everywhere: `StratifiedKFold(5, shuffle=True, random_state=42)`.
 
-**Section 2 (original 20k dataset) is pending:** the file is not on disk right now. I'll run it as soon as it's re-downloaded. Everything else is below.
+**Note (Updated 2026-11-28):** Section 2 (original `20k` dataset) was subsequently completed—see [PHASE5_REPORT.md](PHASE5_REPORT.md) and [README.md](README.md) for the recovered `20k` generator rule (`LogReg 0.94521`), `1M` synthesis fingerprints, and live Public LB verification (`0.95681` Fork V1, `0.95301` pure honest wide stack, `0.95246` `v52_wide_fp`, `+0.00125` `v50_realmlp_fp` LB delta).
 
 ## Key findings at a glance
 

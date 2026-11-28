@@ -1,5 +1,7 @@
 # Phase 3 implementation report: Kaggle Playground S6E11
 
+> **Historical Snapshot (`v24–v30`):** See [README.md](README.md) and [PHASE5_REPORT.md](PHASE5_REPORT.md) for current `v33–v53` results and live Public LB scores (`0.95681` / `0.95301` / `0.95246`).
+
 Reply to the "Phase 3 Review, Q&A & GPU Breakthrough Runbook". Hardware: 16-core CPU + **RTX 3050 Laptop GPU (6 GB)**. PyTorch 2.11 + CUDA 12.8, transformers 5.23 and pytabkit are installed in a venv on E:. Every heavy job ran **strictly one at a time**. Base folds: `StratifiedKFold(5, shuffle=True, random_state=42)`. The 10-fold models use `StratifiedKFold(10, …, 42)`. The fold columns below score every model's OOF on the 5-fold seed-42 split, for comparability. All numbers come from OOF arrays on disk.
 
 ## Headline

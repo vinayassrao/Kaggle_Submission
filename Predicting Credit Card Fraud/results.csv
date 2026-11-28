@@ -38,3 +38,30 @@ v30_stack,0.95166,1e-05,0,"lr_C0.05 on rank-logits of v17_glm_lgb10, v17b_glm_lg
 v28_glm_only,0.95094,0.00466,585,"Pure 10-fold dense GLM (v28's init_score model), 4 encoding seeds m20/m100, full refit"
 v31_stack,0.95171,1e-05,0,lr_C0.05 on 11 members (kept: v28_glm_only); zones on
 v32_stack,0.9518,1e-05,0,lr_C0.05 on 12 members (kept: v25_gpt2); zones on
+v34_glm_lgb10_tree73,0.95166,0.00448,1018,"GLM-boost lgb 10-fold, seeds 0:42:20,2:2026:100, 73 TE keys + 13 pairs to trees (GLM alone 0.95095), full refit"
+v34_stack,0.95188,1e-05,0,lr_C0.05 on 13 members (kept: v34_glm_lgb10_tree73); zones on
+v35_tabm,0.95004,0.00337,2140,"TabM_D_Classifier (pytabkit, GPU, PWL embeddings) on 73 TE logits (m20/m100) + glm_z + raw + cents + cats, 5% inner holdout"
+v35_stack,0.95188,1e-05,0,lr_C0.05 on 13 members (kept: none); zones on
+v36_pl_lgb5_tree73,0.95145,0.00305,2322,"Pseudo-label w=0.5 GLM-boost lgb 5-fold, tree73, seeds 0:42:20,2:2026:100 (teacher 0.95136, GLM 0.95083), full refit"
+v36_stack,0.95193,1e-05,0,lr_C0.05 on 14 members (kept: v36_pl_lgb5_tree73); zones on
+v37_wide_glm_10f,0.95033,0.00462,1547,"Wide pairwise sparse L2 LogReg C=0.01 on 73795 cols (exact+digit+36 pair one-hots, splines) + 146 TE logits (m20+m100)"
+v35_cb10_gpu,0.95147,0.00452,3937,"GLM-boost CatBoost GPU 10-fold, depth 4, seeds 0:42:20,2:2026:100, 73 TE keys + 13 pairs (GLM 0.95095), full refit"
+v37_stack,0.95193,1e-05,0,lr_C0.05 on 14 members (kept: none); zones on
+v38_pl10_xgb_gpu,0.95174,0.00446,2066,"Pseudo-label w=0.5 GLM-boost XGB GPU 10-fold, tree73, seeds 0:42:20:d2,2:2026:100:lg (teacher 0.95159, GLM 0.95106), full refit"
+v38_stack,0.952,1e-05,0,lr_C0.05 on 15 members (kept: v38_pl10_xgb_gpu); zones on
+v39_pl10_lgb_tree73,0.95176,0.00451,5601,"Pseudo-label w=0.5 GLM-boost lgb 10-fold, tree73, seeds 0:42:20,2:2026:100 (teacher 0.95166, GLM 0.95107), full refit"
+v39_stack,0.95202,1e-05,0,lr_C0.05 on 15 members (kept: none); zones on
+v40_r2_pl10_xgb_gpu,0.95172,0.00443,2881,"R2 PL w=0.5 GLM-boost XGB GPU 10-fold, tree73, lg4 seeds 1:137:50,2:2026:100,3:777:150 (teacher 0.95176, GLM 0.95104), full refit"
+v41_r2_pl10_lgb_tree73,0.95174,0.00446,3939,"R2 PL w=0.5 GLM-boost lgb 10-fold, tree73, seeds 1:137:50,2:2026:100,3:777:150 (teacher 0.95176, GLM 0.95104), full refit"
+v42_digit_attn,0.94803,0.00324,10049,"NO-TE Conv1d + 2L 4-head Self-Attention over 70 slots (bf16), 2 seeds, full refit 6ep"
+v43_modern_nca,0.94943,0.00338,1857,"ModernNCA PLR+metric softmax neighbor attention 5-fold, 2 seeds, 12x bagged bank"
+v44_stack,0.95203,1e-05,0,lr_C1.0 on 15 members (kept: none); Z1-Z3
+v45_xgb_raw_pl10_gpu,0.94163,0.00601,1480,"NO-TE GPU XGB 10f (raw+eng+36dkeys+60cnt) R2 PL w=0.5, d=6/6/7 seeds, full refit 291"
+v46_ftt_plr,0.94745,0.00297,5949,"NO-TE FTTransformerPLR (49 PLR nums + 38 cats, d=48, 2L) bf16 2 seeds, full refit 6ep"
+v47_stack,0.95206,1e-05,0,lr_C0.5 on 16 members (added/swapped: v46_ftt_plr); Z1-Z3
+v48_xgb_lg4_note_pl10_gpu,0.94913,0.00471,1539,"Clean NO-TE GPU XGB lg4/4/5 10f (raw+eng+cents+60cnt, 0 high-card dkey) R2 PL w=0.5, full refit 3856"
+v49_stack,0.95207,1e-05,0,lr_C0.2 on 16 members; Z1-Z3
+v50_realmlp_fp,0.94929,0.00351,2658,"PyTabKit RealMLP GPU 5f (20k orig_logit + orig_te + bal_cnt + d1 + profiles + 73 TE + glm_z, n_ens=8)"
+v51_stack,0.95209,1e-05,0,lr_C0.2 on 17 members (v50_realmlp_fp); Z1-Z3
+v53_no_pl_wide_fp,0.95249,0.0,0,62m non-PL lr_C0.05 + Z1-4 (bare 0.952430)
+v52_wide_fp,0.95256,0.0,0,64m (lr_C0.05 0.952515 bare) + Z1-4

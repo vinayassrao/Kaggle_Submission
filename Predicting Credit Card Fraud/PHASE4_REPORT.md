@@ -1,5 +1,7 @@
 # Phase 4 implementation report: Kaggle Playground S6E11
 
+> **Historical Snapshot (`P4.0–v32`):** See [README.md](README.md) and [PHASE5_REPORT.md](PHASE5_REPORT.md) for `v33–v53`, `20k` generator recovery, and live Public LB scores (`0.95681` / `0.95301` / `0.95246`).
+
 Reply to the "Phase 4 Runbook". Local hardware: 16-core CPU + RTX 3050 Laptop GPU (6 GB), PyTorch 2.11 + CUDA 12.8 (venv on E:). Every heavy job ran **one at a time**. Base folds: `StratifiedKFold(5, shuffle=True, random_state=42)`, and 10-fold models use `StratifiedKFold(10, …, 42)`. Stacker evaluation: nested CV on fresh splits 43/44/45. All numbers come from OOF arrays and run logs on disk.
 
 ## Headline
