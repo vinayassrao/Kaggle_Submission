@@ -65,3 +65,6 @@ v50_realmlp_fp,0.94929,0.00351,2658,"PyTabKit RealMLP GPU 5f (20k orig_logit + o
 v51_stack,0.95209,1e-05,0,lr_C0.2 on 17 members (v50_realmlp_fp); Z1-Z3
 v53_no_pl_wide_fp,0.95249,0.0,0,62m non-PL lr_C0.05 + Z1-4 (bare 0.952430)
 v52_wide_fp,0.95256,0.0,0,64m (lr_C0.05 0.952515 bare) + Z1-4
+v54_tabm_fp,0.94988,0.00343,2430,"TabM_D_Classifier GPU 5f (20k orig_logit + orig_te + bal_cnt + d1 + profiles + 73 TE m20/m100 + glm_z, 10% holdout)"
+v55_wide_fp_stack,0.95275,0.0,0,225m (lr_C0.01 bare 0.952704) + Z1-4; nn 0.951953
+v56_r3_pl10_xgb_gpu,0.95178,0.00443,1685,"R3 PL w=0.55 GLM-boost XGB GPU 10f lg5 + 20k FP/profiles + tree73 (CV teacher 0.95180, refit v55 0.95275), full refit"

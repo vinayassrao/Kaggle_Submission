@@ -16,10 +16,11 @@ External original dataset (CC0-1.0, 20k rows): https://www.kaggle.com/datasets/u
 
 ## Leaderboard & Selected Final Submissions (`2/2`)
 
-- **Current Team Standing (`Anaya Rao`):** **#215** with **`0.95681` Public LB** (prior pre-reset best: #1046 at `0.95174`).
-- **Selected `2/2` Final Submissions:**
-  1. `submission_b504_wide05.csv` — **`0.95681` Public LB** (Fork V1 reproduction: `0.95 * goodpjw2008 board-model-realmlp + 0.05 * wide_stack` + `Z1–Z4`)
-  2. `submission_best_z14.csv` — **`0.95301` Public LB** (Fork V1 pure honest `~167+`-model cross-author wide stack + `Z1–Z4`, `0.952635–0.952666` OOF hedge)
+- **Public standing (`Anaya Rao`, 30 Nov):** #322 at `0.95681`. About 100 teams are tied at `0.95687`, a public notebook fitted to public-leaderboard scores; expect a large shake-up on the private leaderboard. See [HANDOVER.md](HANDOVER.md).
+- **Selected `2/2` final submissions:**
+  1. `v55_wide_fp_stack` — **`0.95291` Public LB**, 15-fold nested CV **`0.95275`** (225-model honest wide stack: 208 public CC0 OOF banks + 17 own models, `lr_C0.01` + `Z1–Z4`). Main pick.
+  2. `submission_b504_wide05.csv` — **`0.95681` Public LB** (Fork V1: `0.95 * goodpjw2008 board model + 0.05 * wide stack` + `Z1–Z4`). Second ticket; its public gain comes from public-leaderboard fitting.
+- `submission_best_z14.csv` (`0.95301` Public LB) was the previous honest pick; it was replaced by `v55_wide_fp_stack` on 30 Nov (public scores tied, v55 has the larger pool and the higher CV).
 
 ## Iterations (shared Stratified 5-fold / 10-fold CV, seed 42)
 
@@ -67,6 +68,11 @@ External original dataset (CC0-1.0, 20k rows): https://www.kaggle.com/datasets/u
 | **Fork V1** | Kaggle fork of `alexchilton` V43 (`GPU T4 x2`) | `submission_b504_wide05.csv` / `submission_best_z14.csv` + `v44` blends (`0.95652`, `0.95286`) | `0.95264` *(best_z14)* | **0.95681** / **0.95301** |
 | **v53** | `v53_no_pl_wide_fp.py` | 62m non-PL wide stack (`fork40` + ours w/o `v39/v40` + `megayak_lm` + `weni_bpe`) + `Z1–Z4` | 0.95249 | **0.95236** |
 | **v52** | `v52_wide_fp.py` | **64m wide honest stack** (ours incl. `v50_realmlp_fp` + PL + `fork40` + `megayak_lm` + `weni_bpe`) + `Z1–Z4` | **0.95256** | **0.95246** *(blend w/ `best_z14`: **0.95287**)* |
+| v54 | `v54_tabm_fp.py` | TabM GPU 5f with the 20k rule + fingerprint features + 73 TE + `glm_z` | 0.94988 | - |
+| **v55** | `v55_wide_fp_stack.py` | **225m wide honest stack** (208 public CC0 OOF banks + 17 own incl. v50, v54) `lr_C0.01` + `Z1–Z4`, 15-fold nested CV | **0.95275** | **0.95291** |
+| v56 | `v56_r3_pl10_xgb_gpu.py` | Round-3 pseudo-label (`w=0.55`) 10f GLM-boost XGB GPU + 20k fingerprints (best single model; stack +0.00001 on split 0) | **0.95178** | - |
+| v57 | `v57_r3_pl10_lgb_tree73.py` | Round-3 pseudo-label 10f LightGBM sibling: **stopped after fold 7 of 10** (resumes from checkpoints) | - | - |
+| v58 | `v58_wide_fp_stack.py` | Full-pool stack incl. v56/v57: **written, not run** (see HANDOVER.md for the gate) | - | - |
 
 `common.py` holds data loading, features and the shared CV runner. Every run appends to `results.csv` and writes `oof/` predictions plus `submissions/<version>.csv`.
 `analysis.py` answers the original dataset's questions: feature importance, PR-AUC (0.514) and threshold tuning, AI-scam detection, authentication (`analysis_results.txt`).
@@ -76,6 +82,7 @@ Key milestone submissions are committed under `submissions/` (`v4`, `v7`, `v15`,
 
 ## Reports & Guide
 
+- [HANDOVER.md](HANDOVER.md): **final-day state** — the 2/2 picks and why, the honest CV ceiling (~0.9527) versus public-leaderboard fitting, unfinished jobs (v57, v58) with an offline runbook and a gate.
 - [PHASE5_REPORT.md](PHASE5_REPORT.md): **Latest summary (`v33`–`v53`)**, strategy reset, `20k` generator rule recovery, Fork V1 reproduction (`0.95681` / `0.95301`), `1M` fingerprint A/B proof (`v50_realmlp_fp +0.00125 LB`), `v52_wide_fp` (`0.95246` LB), and final `2/2` Kaggle picks.
 - Earlier phase reports: [RUNBOOK_REPORT.md](RUNBOOK_REPORT.md) (`v1–v15`), [PHASE2_REPORT.md](PHASE2_REPORT.md) (`v16–v23`), [PHASE3_REPORT.md](PHASE3_REPORT.md) (`v24–v30`), [PHASE4_REPORT.md](PHASE4_REPORT.md) (`P4.0–v32`), [DIAGNOSTICS_REPORT.md](DIAGNOSTICS_REPORT.md), and [KAGGLE_RUN_INSTRUCTIONS.md](KAGGLE_RUN_INSTRUCTIONS.md).
 - [guide/Credit_Card_Fraud_Beginner_Guide.md](guide/Credit_Card_Fraud_Beginner_Guide.md): a beginner's walkthrough of the iterations, dataset Q&A, and "Terms and techniques" (24 diagrams **embedded inside the file**). Rebuild with `python guide/build/build_guide.py` from `guide/build/guide_source.md`.
