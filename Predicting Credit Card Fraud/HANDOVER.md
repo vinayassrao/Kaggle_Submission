@@ -62,3 +62,38 @@ If either fails, keep v55. Do not change picks based on public score alone.
 - Narrow stacks of correlated GLM+GBDT models saturate. Diversity across authors and model families moved CV much more than tuning did.
 - Public-LB gains without a matching CV gain are a warning sign, not progress. The 0.95174 → 0.95681 jump came almost entirely from a public-LB-fitted file.
 - Pseudo-label LightGBM with soft labels needs the two-row weighted encoding (`X_bin`, `y_bin`, `sw_bin`); `objective="binary"` treats any label > 0 as positive.
+
+## 6. Multi-column match test against the 20k original (30 Nov, Step 0.5): no leak
+
+`analysis_match20k.py` matched every train row to the original rows that share exact values on k columns (all 837 combinations of k = 2..6 drawn from account_balance_usd, amount_usd, velocity_score, merchant_risk_score, hours_since_last_txn, distance_from_home_km, merchant_category, time_of_day_hour, customer_age, card_age_months). Full table: `analysis/match20k_combos.csv`. Train base rate 1.670%.
+
+| k | combos | median share of train rows matched | max share | best matched-to-fraud rate on ≥ 1,000 rows |
+|---|---|---|---|---|
+| 2 | 45 | 15.1% | 100% | 2.53% (lift 1.52, distance+customer_age, 1,422 rows) |
+| 3 | 120 | 0.06% | 93.3% | 2.54% (lift 1.52, merchant_risk+category+hour, 1,967 rows) |
+| 4 | 210 | 0.00% | 7.0% | none reach 1,000 rows |
+| 5 | 252 | 0.00% | 0.04% | none |
+| 6 | 210 | 0.00% | 0.00% | none |
+
+- Train rows are not copies of original rows: at k ≥ 4 almost nothing matches, at k = 6 nothing does.
+- Where matches exist (k = 2-3), matched-to-fraud rows have a fraud rate of at most ~2.5-3.1%, a lift of ~1.5x. That is what similar feature values give (the match lands in a fraud-like region), not a label leak. The only rates above 10% are on 2-3 rows.
+- Conclusion: no match features built; the 20k original stays used only through the generator rule and fingerprints (v50).
+
+## 7. Final-day experiments (30 Nov, Steps 1-4): nothing passed the gate
+
+Gate: the same 3 x 5-fold splits (StratifiedKFold seeds 43/44/45), Z1-4 applied. A candidate must beat the baseline mean by more than the spread of its 3 split scores AND win at least 2 of 3 splits (`gate.py`; per-split scores in `analysis/split_scores.json`). The v55 reference refit on these splits gives 0.952731 / 0.952752 / 0.952780 = **0.952754**, matching v55 exactly.
+
+| Step | Run | Mean (+Z1-4) | Gain vs v55 | Spread | Wins | Gate |
+|---|---|---|---|---|---|---|
+| 1 | v57 R3-PL LightGBM (single model) | CV 0.95177 | - | - | - | member only |
+| 1 | v58 stack, 227 models, LogReg C 0.008 | 0.952771 | +0.000016 | 0.000043 | 3/3 | FAIL |
+| 2a | LogReg C 0.005 / 0.01 / 0.02 / 0.002 | 0.952768 / 0.952767 / 0.952744 / 0.952702 | +0.000014 / +0.000013 / -0.000011 / -0.000052 | 0.000024-0.000071 | 3,3,0,0 | FAIL |
+| 2b | Non-negative ridge (NNLS) | 0.93917-0.93927 | -0.0136 | | 0/3 | FAIL (suspiciously low; not debugged) |
+| 2c | Greedy hill-climbing (4-7 members) | 0.952264 | -0.000491 | 0.000019 | 0/3 | FAIL |
+| 2d | Shallow LightGBM on top-40 logits + raw | 0.952038 | -0.000717 | 0.000141 | 0/3 | FAIL |
+| 2e | Rank average of 2a + 2d | 0.952578 | -0.000177 | 0.000067 | 0/3 | FAIL |
+| 3 | Validated zero-fraud tree zones beyond Z1-4 | unchanged | 0 | | 0/3 | FAIL: no leaf with 0 frauds and >= 2,000 rows exists outside Z1-4 |
+| 4 | CatBoost GPU d6 + 20k FP + original at w 0.5, fold-0 pilot | fold AUC 0.94317 | stack on fold-0 rows +0.000013 | | | STOP (needs >= +0.00002) |
+
+- Adding more models or a different meta-learner moves the stack by at most ~+0.000016: the pool is saturated. LogReg on rank-logit members remains the best combiner.
+- `submissions/v58_wide_fp_stack.csv`: 299,984 rows, ids aligned, no NaN, in [0, 1]; Spearman 0.99997 with v55, 0.98424 with b504 (v55 vs b504: 0.98427). Not submitted.

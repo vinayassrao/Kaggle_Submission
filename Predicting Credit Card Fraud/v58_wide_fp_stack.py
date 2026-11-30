@@ -11,6 +11,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import StratifiedKFold
 
 from common import FLAGS, HERE, OOF_DIR, SUB_DIR, load, log_result
+from gate import check as gate_check, save_score
 from v52_wide_fp import BASE51, load_local_member
 
 if __name__ == "__main__":
@@ -51,17 +52,26 @@ if __name__ == "__main__":
     Cs = (0.005, 0.008, 0.01, 0.015)
     res_bare = {f"lr_C{C}": [] for C in Cs}
     res_z14 = {f"lr_C{C}": [] for C in Cs}
+    # v55 reference on the same splits: its own pool (no v56/v57), lr_C0.01
+    v55_cols = [i for i, nm in enumerate(names) if nm not in ("our_v56_r3_pl10_xgb_gpu", "our_v57_r3_pl10_lgb_tree73")]
+    res_v55 = []
+    Zr = Z[:, v55_cols]
 
     for sp in SPLITS:
         pred = {k: np.zeros(n) for k in res_bare}
+        p55 = np.zeros(n)
         for tr_i, va_i in sp:
             for C in Cs:
                 k = f"lr_C{C}"
                 pred[k][va_i] = r01(LogisticRegression(C=C, solver="newton-cholesky", max_iter=200).fit(Z[tr_i], y[tr_i]).decision_function(Z[va_i]))
+            p55[va_i] = r01(LogisticRegression(C=0.01, solver="newton-cholesky", max_iter=200).fit(Zr[tr_i], y[tr_i]).decision_function(Zr[va_i]))
         for k, o in pred.items():
             res_bare[k].append(roc_auc_score(y, o))
             adj = o.copy(); adj[z14] -= 10.0
             res_z14[k].append(roc_auc_score(y, adj))
+        p55[z14] -= 10.0
+        res_v55.append(roc_auc_score(y, p55))
+        print(f"  split done: v55 ref +Z1-4 {res_v55[-1]:.6f}", flush=True)
 
     mean_bare = {k: float(np.mean(v)) for k, v in res_bare.items()}
     mean_z14 = {k: float(np.mean(v)) for k, v in res_z14.items()}
@@ -71,6 +81,12 @@ if __name__ == "__main__":
 
     best_k = max(mean_z14, key=mean_z14.get)
     C_best = float(best_k.split("_C")[1])
+    save_score("v55_ref_lr_C0.01_z14", res_v55)
+    for k in res_z14:
+        save_score(f"v58_{k}_z14", res_z14[k])
+    ok, txt = gate_check(res_z14[best_k], res_v55)
+    print(f"v55 ref per split {[round(x, 6) for x in res_v55]} mean {np.mean(res_v55):.6f}", flush=True)
+    print(f"GATE v58 {best_k} vs v55: {txt}", flush=True)
     lr = LogisticRegression(C=C_best, solver="newton-cholesky", max_iter=200).fit(Z, y)
     print(f"\nBEST: {best_k} -> bare={mean_bare[best_k]:.6f} | +Z1-4={mean_z14[best_k]:.6f}", flush=True)
     for m in ("our_v50_realmlp_fp", "our_v54_tabm_fp", "our_v56_r3_pl10_xgb_gpu", "our_v57_r3_pl10_lgb_tree73"):
@@ -89,5 +105,5 @@ if __name__ == "__main__":
 
     z14_df = pd.read_csv(os.path.join(HERE, "fork_v1_out", "submission_best_z14.csv"))
     print(f"Spearman(v58_wide_fp_stack, best_z14) = {spearmanr(sub_p, z14_df['is_fraud'].values).statistic:.6f}", flush=True)
-    log_result("v58_wide_fp_stack", mean_z14[best_k], 0.0, 0, f"{len(names)}m ({best_k} bare {mean_bare[best_k]:.6f}) + Z1-4")
+    log_result("v58_wide_fp_stack", mean_z14[best_k], 0.0, 0, f"{len(names)}m ({best_k} bare {mean_bare[best_k]:.6f}) + Z1-4; splits {[round(x, 6) for x in res_z14[best_k]]}; gate vs v55 ref: {'PASS' if ok else 'FAIL'}")
     print("Saved v58_wide_fp_stack.csv", flush=True)
