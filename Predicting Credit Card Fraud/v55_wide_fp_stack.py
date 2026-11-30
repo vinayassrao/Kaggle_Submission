@@ -155,12 +155,6 @@ if __name__ == "__main__":
     assert sub_nn.shape == (299984, 2) and sub_nn.isna().sum().sum() == 0
     sub_nn.to_csv(os.path.join(SUB_DIR, "v55_wide_fp_conservative.csv"), index=False)
 
-    # Stage best to uploads/ cleanly
-    uploads = r"C:\Users\vinay\.gemini\antigravity\brain\86bbe9ae-c916-4a75-9709-1812989519dc\browser_sandbox\uploads"
-    if os.path.exists(uploads):
-        sub.to_csv(os.path.join(uploads, "v55_wide_fp_stack.csv"), index=False)
-        sub_nn.to_csv(os.path.join(uploads, "v55_wide_fp_conservative.csv"), index=False)
-
     # Check Spearman vs submission_best_z14.csv
     z14_df = pd.read_csv(os.path.join(HERE, "fork_v1_out", "submission_best_z14.csv"))
     print(f"Spearman(v55_wide_fp_stack, best_z14) = {spearmanr(sub_p, z14_df['is_fraud'].values).statistic:.6f}", flush=True)

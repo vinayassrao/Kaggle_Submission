@@ -78,9 +78,7 @@ if __name__ == "__main__":
     sub = pd.DataFrame({"id": test["id"].values, "is_fraud": sub_p})
     assert sub.shape == (299984, 2) and sub.isna().sum().sum() == 0
 
-    uploads = r"C:\Users\vinay\.gemini\antigravity\brain\86bbe9ae-c916-4a75-9709-1812989519dc\browser_sandbox\uploads"
     sub.to_csv(os.path.join(SUB_DIR, "v53_no_pl_wide_fp.csv"), index=False)
-    sub.to_csv(os.path.join(uploads, "v53_no_pl_wide_fp.csv"), index=False)
     log_result("v53_no_pl_wide_fp", z14_auc, 0.0, 0, f"{len(names)}m non-PL lr_C0.05 + Z1-4 (bare {bare_auc:.6f})")
 
     # Also build 0.60 * best_z14 + 0.40 * v52_wide_fp

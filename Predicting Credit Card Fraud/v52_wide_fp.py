@@ -184,8 +184,6 @@ if __name__ == "__main__":
     assert sub["is_fraud"].min() >= 0.0 and sub["is_fraud"].max() <= 1.0
 
     p1 = os.path.join(SUB_DIR, "v52_wide_fp.csv")
-    p2 = r"C:\Users\vinay\.gemini\antigravity\brain\86bbe9ae-c916-4a75-9709-1812989519dc\browser_sandbox\uploads\v52_wide_fp.csv"
     sub.to_csv(p1, index=False)
-    sub.to_csv(p2, index=False)
     log_result("v52_wide_fp", best_cv, 0.0, 0, f"64m ({bk}) + Z1-4 test({int(zt14.sum())})")
     print(f"Saved v52_wide_fp.csv (Z1-4 test={int(zt14.sum())}, range=[{sub_p.min():.6f}, {sub_p.max():.6f}])", flush=True)
