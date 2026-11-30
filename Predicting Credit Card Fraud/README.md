@@ -71,8 +71,11 @@ External original dataset (CC0-1.0, 20k rows): https://www.kaggle.com/datasets/u
 | v54 | `v54_tabm_fp.py` | TabM GPU 5f with the 20k rule + fingerprint features + 73 TE + `glm_z` | 0.94988 | - |
 | **v55** | `v55_wide_fp_stack.py` | **225m wide honest stack** (208 public CC0 OOF banks + 17 own incl. v50, v54) `lr_C0.01` + `Z1–Z4`, 15-fold nested CV | **0.95275** | **0.95291** |
 | v56 | `v56_r3_pl10_xgb_gpu.py` | Round-3 pseudo-label (`w=0.55`) 10f GLM-boost XGB GPU + 20k fingerprints (best single model; stack +0.00001 on split 0) | **0.95178** | - |
-| v57 | `v57_r3_pl10_lgb_tree73.py` | Round-3 pseudo-label 10f LightGBM sibling: **stopped after fold 7 of 10** (resumes from checkpoints) | - | - |
-| v58 | `v58_wide_fp_stack.py` | Full-pool stack incl. v56/v57: **written, not run** (see HANDOVER.md for the gate) | - | - |
+| v57 | `v57_r3_pl10_lgb_tree73.py` | Round-3 pseudo-label 10f LightGBM sibling of v56 | 0.95177 | - |
+| v58 | `v58_wide_fp_stack.py` | 227m full-pool stack incl. v56/v57, `lr_C0.008` + `Z1–Z4`: +0.000016 over v55, 3/3 splits, but below the split spread (0.000043): **fails the gate**, not submitted | 0.95277 | - |
+| v59 | `v59_meta_search.py` | Meta-learner search on the 227m pool: LogReg C grid, non-negative ridge, hill-climbing, shallow LightGBM, rank average: **none passes the gate**; LogReg stays best | 0.95277 (best, LogReg C0.005) | - |
+| v59b | `v59b_zone_mining.py` | Validated zero-fraud tree zones beyond `Z1–Z4`: no leaf with 0 frauds and ≥ 2,000 rows exists | no change | - |
+| v59c | `v59c_catboost_fp.py` | CatBoost GPU d6 (one-hot, no target statistics) + 20k fingerprints + original rows at w 0.5: fold-0 pilot 0.94317, stack +0.000013 < +0.00002: **stopped** | - | - |
 
 `common.py` holds data loading, features and the shared CV runner. Every run appends to `results.csv` and writes `oof/` predictions plus `submissions/<version>.csv`.
 `analysis.py` answers the original dataset's questions: feature importance, PR-AUC (0.514) and threshold tuning, AI-scam detection, authentication (`analysis_results.txt`).
@@ -82,7 +85,7 @@ Key milestone submissions are committed under `submissions/` (`v4`, `v7`, `v15`,
 
 ## Reports & Guide
 
-- [HANDOVER.md](HANDOVER.md): **final-day state** — the 2/2 picks and why, the honest CV ceiling (~0.9527) versus public-leaderboard fitting, unfinished jobs (v57, v58) with an offline runbook and a gate.
+- [HANDOVER.md](HANDOVER.md): **final-day state** — the 2/2 picks and why, the honest CV ceiling (~0.9527) versus public-leaderboard fitting, the final-day gated experiments (v57–v59c, none beat v55) and the 20k multi-column match test (no leak).
 - [PHASE5_REPORT.md](PHASE5_REPORT.md): **Latest summary (`v33`–`v53`)**, strategy reset, `20k` generator rule recovery, Fork V1 reproduction (`0.95681` / `0.95301`), `1M` fingerprint A/B proof (`v50_realmlp_fp +0.00125 LB`), `v52_wide_fp` (`0.95246` LB), and final `2/2` Kaggle picks.
 - Earlier phase reports: [RUNBOOK_REPORT.md](RUNBOOK_REPORT.md) (`v1–v15`), [PHASE2_REPORT.md](PHASE2_REPORT.md) (`v16–v23`), [PHASE3_REPORT.md](PHASE3_REPORT.md) (`v24–v30`), [PHASE4_REPORT.md](PHASE4_REPORT.md) (`P4.0–v32`), [DIAGNOSTICS_REPORT.md](DIAGNOSTICS_REPORT.md), and [KAGGLE_RUN_INSTRUCTIONS.md](KAGGLE_RUN_INSTRUCTIONS.md).
 - [guide/Credit_Card_Fraud_Beginner_Guide.md](guide/Credit_Card_Fraud_Beginner_Guide.md): a beginner's walkthrough of the iterations, dataset Q&A, and "Terms and techniques" (24 diagrams **embedded inside the file**). Rebuild with `python guide/build/build_guide.py` from `guide/build/guide_source.md`.

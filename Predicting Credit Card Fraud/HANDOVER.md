@@ -97,3 +97,9 @@ Gate: the same 3 x 5-fold splits (StratifiedKFold seeds 43/44/45), Z1-4 applied.
 
 - Adding more models or a different meta-learner moves the stack by at most ~+0.000016: the pool is saturated. LogReg on rank-logit members remains the best combiner.
 - `submissions/v58_wide_fp_stack.csv`: 299,984 rows, ids aligned, no NaN, in [0, 1]; Spearman 0.99997 with v55, 0.98424 with b504 (v55 vs b504: 0.98427). Not submitted.
+
+## 8. Final selection decision (30 Nov, 13:40 IST): unchanged, no submission used
+
+Picks stay **v55_wide_fp_stack** (main, honest) + **submission_b504_wide05.csv** (second ticket). 0 of the 5 allowed submissions used today.
+- No candidate passed the gate, so a "v60 from everything that passed" is v55 itself, already submitted (0.95291).
+- v58 is the only stack with a higher nested CV. Its split-by-split gain over v55 is consistent (+0.000013 / +0.000016 / +0.000019 at C 0.008), but it is about 1/60 of the private-LB AUC sampling noise (~1e-3 on ~240k rows), and v58 ranks the test rows almost exactly like v55 (Spearman 0.99997). Submitting it would only measure public noise, and swapping picks has an expected effect of ~0. The gate rule decides: keep v55.
