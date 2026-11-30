@@ -90,5 +90,4 @@ if __name__ == "__main__":
     bdf = pd.DataFrame({"id": test["id"].values, "is_fraud": bp})
     assert bdf.shape == (299984, 2) and bdf.isna().sum().sum() == 0
     bdf.to_csv(os.path.join(SUB_DIR, "blend_z14_60_v52_40.csv"), index=False)
-    bdf.to_csv(os.path.join(uploads, "blend_z14_60_v52_40.csv"), index=False)
-    print("Saved & staged v53_no_pl_wide_fp.csv and blend_z14_60_v52_40.csv", flush=True)
+    print("Saved v53_no_pl_wide_fp.csv and blend_z14_60_v52_40.csv", flush=True)
