@@ -24,6 +24,7 @@ Rules for every Kaggle Playground (and similar tabular) competition, learned the
 
 9. **Price a family before training more of it.** Measure what the 1st, 2nd, 3rd member of a family add to the stack; stop when the curve flattens.
 10. **Diversity beats strength.** A slightly weaker member with low rank correlation to the stack is worth more than another strong, similar one. Families that paid off in S6E11: GLM-boost, label-first LMs (including a "replica" LM trained only on the original data), self-supervised transformers pretrained on train + test, many cheap GBDTs folded into group-average columns, target encodings at several smoothing strengths.
+    - *Tested (S6E11 E4):* a 48-model GBDT bank folded into 24 group columns added +2.2e-5 / +4.7e-5 (two splits) to a clean 69-member stack, beating a copy control, but not certifiable on 5 folds (3/5 folds). The weaker plain-GBDT half carried the gain; the stronger GLM-init half, similar to existing members, added little. Expect gains of a few e-5 from more of an existing family; certify them with a second split or more seeds, or move to a new family.
 11. **"The stack stopped improving" means the pool is saturated, not the data.** Change the kind of model before concluding there is a ceiling.
 
 ## Stacking
