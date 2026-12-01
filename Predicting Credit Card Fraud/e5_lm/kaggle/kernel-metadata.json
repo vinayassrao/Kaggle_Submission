@@ -1,0 +1,4 @@
+{"id": "anayarao/s6e11-e5-replica-score", "title": "s6e11-e5-replica-score", "code_file": "e5_run.py",
+ "language": "python", "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
+ "dataset_sources": ["anayarao/s6e11-e5-replica", "uditjain13/credit-card-fraud-detection-2026"],
+ "competition_sources": ["playground-series-s6e11"], "kernel_sources": []}

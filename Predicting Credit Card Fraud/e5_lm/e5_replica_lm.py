@@ -54,10 +54,10 @@ def log(*a):
 def build_cache():
     from transformers import GPT2TokenizerFast
     tok = GPT2TokenizerFast.from_pretrained("gpt2")
-    d = ROOT / "data"
+    d = Path(os.environ.get("DATA_DIR", str(ROOT / "data")))
     rd = lambda p: pd.read_csv(p, dtype=str, keep_default_na=False)
     tr, te = rd(d / "train.csv"), rd(d / "test.csv")
-    og = rd(ROOT / "orig_20k" / "credit_card_fraud_2026.csv")
+    og = rd(Path(os.environ.get("ORIG_CSV", str(ROOT / "orig_20k" / "credit_card_fraud_2026.csv"))))
     cols = [c for c in tr.columns if c not in ("id", "is_fraud")]
     allv = pd.concat([tr[cols], te[cols], og[cols]], ignore_index=True)
     used, per = set(), []
@@ -477,6 +477,7 @@ def bench(g):
 
 
 K_REP = int(os.environ.get("K_REP", 8))      # feature orders per scored row
+NPART, PART = int(os.environ.get("NPART", 1)), int(os.environ.get("PART", 0))
 
 
 def rep_score(g):
@@ -493,13 +494,18 @@ def rep_score(g):
         p = OUT / f"rep_{name}.npy"
         if p.exists():
             continue
-        parts = []
+        parts, missing = [], False
         for c in range(0, len(rows), 100000):             # chunks, saved so a restart resumes
             q = OUT / f"rep_{name}_{c}.npy"
+            if (c // 100000) % NPART != PART:            # another process (GPU) owns this chunk
+                missing |= not q.exists()
+                continue
             if not q.exists():
                 np.save(q, score(m, R, rows[c:c + 100000], K_REP, SEED + 300 + c // 100000, bs=SCORE_BS))
                 log(f"{name} rows {c}-{min(c + 100000, len(rows))} scored [{(time.time() - t0) / 60:.1f} min]")
-            parts.append(np.load(q))
+        if missing:
+            continue
+        parts = [np.load(OUT / f"rep_{name}_{c}.npy") for c in range(0, len(rows), 100000)]
         ll = np.concatenate(parts)
         np.save(p, bayes(ll, prior))
         if name == "train":
@@ -527,7 +533,8 @@ if __name__ == "__main__":
     ap.add_argument("mode", choices=["check", "bench", "run", "replica", "curve"])
     ap.add_argument("--folds", default="0,1,2,3,4,all")
     a = ap.parse_args()
-    ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)      # keep the laptop awake while this process lives
+    if os.name == "nt":
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)      # keep the laptop awake while this process lives
     torch.manual_seed(SEED)
     g = load_data()
     if a.mode == "check":
