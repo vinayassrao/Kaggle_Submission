@@ -1,84 +1,89 @@
-iteration,cv_auc,fold_std,seconds,description
-v1_logistic_regression,0.94187,0.00338,11,"Logistic regression, raw features (one-hot + scaling)"
-v2_lightgbm,0.94519,0.00333,31,"LightGBM, raw features, default-ish settings"
-v3_lightgbm_features,0.94522,0.0033,34,"LightGBM + engineered features (flag count, ratios, frequency encodings)"
-v4_lightgbm_tuned,0.94737,0.00311,188,"LightGBM, strong regularisation (depth 4, lr 0.02, feature/row sampling), raw features"
-v5_xgboost,0.94712,0.00306,338,"XGBoost, regularised, raw features"
-v6_catboost,0.94619,0.00291,1731,"CatBoost, native categories, raw features"
-v7_ensemble,0.94744,,0,"Rank-average blend: v4_lightgbm_tuned 0.63, v5_xgboost 0.24, v6_catboost 0.12, v1_logistic_regression 0.01"
-v8_none,0.94737,,0,"No imbalance handling (same settings, AUC-only early stopping)"
-v8_class_weights,0.94641,,0,Class weights: each fraud counts ~59x in training
-v8_class_weights_sqrt,0.94728,,0,Softer class weights: each fraud counts ~7.7x
-v8_undersample,0.94678,,0,Random undersampling to 1 fraud : 10 normal
-v8_smote,0.91607,,0,SMOTE-NC: synthetic frauds up to 10% of normals
-v9_lightgbm_woe,0.94855,0.00337,184,Tuned LightGBM + max_bin 1023 + in-fold exact-value WoE (m=40) + value frequencies + velocity-zero
-v10_spline_logreg,0.94721,0.00342,100,Spline logistic regression + exact-value categories + velocity-zero + in-fold WoE + auth interactions
-v14_lightgbm_extratrees,0.94758,0.00346,238,"LightGBM extra_trees, depth 5 + v9 features"
-v12_xgboost_woe,0.94847,0.00318,445,"XGBoost + v9 features (max_bin 1024, one-hot categoricals)"
-v13_catboost_woe,0.9478,0.00341,1977,"CatBoost depth 4, rsm 0.4 + v9 features + exact hours/age as categorical"
-v11_ebm,0.94927,0.00312,724,"Explainable Boosting Machine (max_bins 1024, 10 interactions, 4 bags) + WoE features"
-v11b_ebm_big,0.94919,0.00314,1297,"Explainable Boosting Machine (max_bins 1024, 20 interactions, 8 bags) + WoE features"
-v15_stack,0.94941,,0,"LogReg stack of v9_lightgbm_woe, v10_spline_logreg, v11_ebm, v12_xgboost_woe, v13_catboost_woe, v14_lightgbm_extratrees"
-v16_test_1seed,0.95115,0.00323,194,"GLM-boost lgb 5-fold, seeds 0:42, 73 TE keys + digits (GLM alone 0.95058)"
-v19_sparse_glm,0.95011,0.00312,305,"Joint sparse L2 LogReg C=0.01 on 62172 cols (exact+digit one-hots, splines) + 60 TE logits"
-v16_glm_lgb,0.95121,0.0032,905,"GLM-boost lgb 5-fold, seeds 0:42,1:137,2:2026, 73 TE keys + digits (GLM alone 0.95063), full refit"
-v22_lgb4_raw,0.94827,0.00333,836,"4-leaf LightGBM on raw 24 + 6 cents, no target encoding"
-v18_glm_xgb,0.95111,0.00317,1570,"GLM-boost xgb 5-fold, seeds 0:42,1:137,2:2026, 73 TE keys + digits (GLM alone 0.95063), full refit"
-v21_mlp_bag,0.94259,0.00426,1468,"sklearn MLP (256,128) fixed 12 epochs, 3 seeds, quantile nums + one-hots + 60 TE logits"
-v17_glm_lgb10,0.95149,0.00459,1497,"GLM-boost lgb 10-fold, seeds 0:42,1:137, 73 TE keys + digits (GLM alone 0.95087), full refit"
-v20_ebm_digits,0.94995,0.00318,1792,EBM (v11 settings) on raw + cents + 60 exact/digit TE logits
-v24_torch_mlp,0.94863,0.00354,183,"PyTorch residual MLP on GPU (cuda), 73 TE logits + quantile nums + one-hots, fixed 10 epochs, 3 seeds, full refit"
-v23_stack,0.95156,1e-05,0,"lr_C0.05 on rank-logits of v16_glm_lgb, v17_glm_lgb10, v18_glm_xgb, v19_sparse_glm, v21_mlp_bag, v22_lgb4_raw, v11_ebm, v10_spline_logreg; zero-fraud zones applied (+0.000021)"
-v28_glm_xgb10_gpu,0.9515,0.00454,1149,"GLM-boost xgbgpu 10-fold, seeds 0:42:20:d2,1:137:20:d2,2:2026:100:lg,3:777:100:lg, 73 TE keys + digits (GLM alone 0.95094), full refit"
-v17b_glm_lgb10_s100,0.95152,0.00451,814,"GLM-boost lgb 10-fold, seeds 2:2026:100,3:777:100, 73 TE keys + digits (GLM alone 0.95091), full refit"
-v19_sparse_glm_10f,0.95035,0.00472,351,"Joint sparse L2 LogReg C=0.01 on 62172 cols (exact+digit one-hots, splines) + 60 TE logits"
-v26_realmlp,0.94747,0.00345,981,"RealMLP (pytabkit, GPU, n_ens 8, PBLD embeddings) on raw + categorical cents/ages, no TE, 5% inner holdout"
-v27_digit_cnn,0.94783,0.0034,3277,"1-D char/digit CNN on GPU, no target encoding, 2 seeds, 5% inner holdout for epoch, full refit 7 epochs"
-v30_stack,0.95166,1e-05,0,"lr_C0.05 on rank-logits of v17_glm_lgb10, v17b_glm_lgb10_s100, v28_glm_xgb10_gpu, v19_sparse_glm_10f, v16_glm_lgb, v26_realmlp, v27_digit_cnn, v11_ebm, v22_lgb4_raw, v10_spline_logreg; zero-fraud zones applied (+0.000034)"
-v28_glm_only,0.95094,0.00466,585,"Pure 10-fold dense GLM (v28's init_score model), 4 encoding seeds m20/m100, full refit"
-v31_stack,0.95171,1e-05,0,lr_C0.05 on 11 members (kept: v28_glm_only); zones on
-v32_stack,0.9518,1e-05,0,lr_C0.05 on 12 members (kept: v25_gpt2); zones on
-v34_glm_lgb10_tree73,0.95166,0.00448,1018,"GLM-boost lgb 10-fold, seeds 0:42:20,2:2026:100, 73 TE keys + 13 pairs to trees (GLM alone 0.95095), full refit"
-v34_stack,0.95188,1e-05,0,lr_C0.05 on 13 members (kept: v34_glm_lgb10_tree73); zones on
-v35_tabm,0.95004,0.00337,2140,"TabM_D_Classifier (pytabkit, GPU, PWL embeddings) on 73 TE logits (m20/m100) + glm_z + raw + cents + cats, 5% inner holdout"
-v35_stack,0.95188,1e-05,0,lr_C0.05 on 13 members (kept: none); zones on
-v36_pl_lgb5_tree73,0.95145,0.00305,2322,"Pseudo-label w=0.5 GLM-boost lgb 5-fold, tree73, seeds 0:42:20,2:2026:100 (teacher 0.95136, GLM 0.95083), full refit"
-v36_stack,0.95193,1e-05,0,lr_C0.05 on 14 members (kept: v36_pl_lgb5_tree73); zones on
-v37_wide_glm_10f,0.95033,0.00462,1547,"Wide pairwise sparse L2 LogReg C=0.01 on 73795 cols (exact+digit+36 pair one-hots, splines) + 146 TE logits (m20+m100)"
-v35_cb10_gpu,0.95147,0.00452,3937,"GLM-boost CatBoost GPU 10-fold, depth 4, seeds 0:42:20,2:2026:100, 73 TE keys + 13 pairs (GLM 0.95095), full refit"
-v37_stack,0.95193,1e-05,0,lr_C0.05 on 14 members (kept: none); zones on
-v38_pl10_xgb_gpu,0.95174,0.00446,2066,"Pseudo-label w=0.5 GLM-boost XGB GPU 10-fold, tree73, seeds 0:42:20:d2,2:2026:100:lg (teacher 0.95159, GLM 0.95106), full refit"
-v38_stack,0.952,1e-05,0,lr_C0.05 on 15 members (kept: v38_pl10_xgb_gpu); zones on
-v39_pl10_lgb_tree73,0.95176,0.00451,5601,"Pseudo-label w=0.5 GLM-boost lgb 10-fold, tree73, seeds 0:42:20,2:2026:100 (teacher 0.95166, GLM 0.95107), full refit"
-v39_stack,0.95202,1e-05,0,lr_C0.05 on 15 members (kept: none); zones on
-v40_r2_pl10_xgb_gpu,0.95172,0.00443,2881,"R2 PL w=0.5 GLM-boost XGB GPU 10-fold, tree73, lg4 seeds 1:137:50,2:2026:100,3:777:150 (teacher 0.95176, GLM 0.95104), full refit"
-v41_r2_pl10_lgb_tree73,0.95174,0.00446,3939,"R2 PL w=0.5 GLM-boost lgb 10-fold, tree73, seeds 1:137:50,2:2026:100,3:777:150 (teacher 0.95176, GLM 0.95104), full refit"
-v42_digit_attn,0.94803,0.00324,10049,"NO-TE Conv1d + 2L 4-head Self-Attention over 70 slots (bf16), 2 seeds, full refit 6ep"
-v43_modern_nca,0.94943,0.00338,1857,"ModernNCA PLR+metric softmax neighbor attention 5-fold, 2 seeds, 12x bagged bank"
-v44_stack,0.95203,1e-05,0,lr_C1.0 on 15 members (kept: none); Z1-Z3
-v45_xgb_raw_pl10_gpu,0.94163,0.00601,1480,"NO-TE GPU XGB 10f (raw+eng+36dkeys+60cnt) R2 PL w=0.5, d=6/6/7 seeds, full refit 291"
-v46_ftt_plr,0.94745,0.00297,5949,"NO-TE FTTransformerPLR (49 PLR nums + 38 cats, d=48, 2L) bf16 2 seeds, full refit 6ep"
-v47_stack,0.95206,1e-05,0,lr_C0.5 on 16 members (added/swapped: v46_ftt_plr); Z1-Z3
-v48_xgb_lg4_note_pl10_gpu,0.94913,0.00471,1539,"Clean NO-TE GPU XGB lg4/4/5 10f (raw+eng+cents+60cnt, 0 high-card dkey) R2 PL w=0.5, full refit 3856"
-v49_stack,0.95207,1e-05,0,lr_C0.2 on 16 members; Z1-Z3
-v50_realmlp_fp,0.94929,0.00351,2658,"PyTabKit RealMLP GPU 5f (20k orig_logit + orig_te + bal_cnt + d1 + profiles + 73 TE + glm_z, n_ens=8)"
-v51_stack,0.95209,1e-05,0,lr_C0.2 on 17 members (v50_realmlp_fp); Z1-Z3
-v53_no_pl_wide_fp,0.95249,0.0,0,62m non-PL lr_C0.05 + Z1-4 (bare 0.952430)
-v52_wide_fp,0.95256,0.0,0,64m (lr_C0.05 0.952515 bare) + Z1-4
-v54_tabm_fp,0.94988,0.00343,2430,"TabM_D_Classifier GPU 5f (20k orig_logit + orig_te + bal_cnt + d1 + profiles + 73 TE m20/m100 + glm_z, 10% holdout)"
-v55_wide_fp_stack,0.95275,0.0,0,225m (lr_C0.01 bare 0.952704) + Z1-4; nn 0.951953
-v56_r3_pl10_xgb_gpu,0.95178,0.00443,1685,"R3 PL w=0.55 GLM-boost XGB GPU 10f lg5 + 20k FP/profiles + tree73 (CV teacher 0.95180, refit v55 0.95275), full refit"
-v57_r3_pl10_lgb_tree73,0.95177,0.00442,1115,"R3 PL w=0.55 GLM-boost LGB 10f lg4 + 20k FP/profiles + tree73 (CV teacher 0.95180, refit v55 0.95275), full refit"
-v58_wide_fp_stack,0.95277,0.0,0,"227m (lr_C0.008 bare 0.952719) + Z1-4; splits [0.952751, 0.952768, 0.952793]; gate vs v55 ref: FAIL"
-v59_a_lr_C0.002,0.9527,1e-05,0,"meta search 227m + Z1-4; splits [0.952692, 0.952698, 0.952716]; gate vs v55_ref_lr_C0.01_z14: FAIL"
-v59_a_lr_C0.005,0.95277,1e-05,0,"meta search 227m + Z1-4; splits [0.952752, 0.952765, 0.952787]; gate vs v55_ref_lr_C0.01_z14: FAIL"
-v59_a_lr_C0.01,0.95277,2e-05,0,"meta search 227m + Z1-4; splits [0.952744, 0.952766, 0.952792]; gate vs v55_ref_lr_C0.01_z14: FAIL"
-v59_a_lr_C0.02,0.95274,3e-05,0,"meta search 227m + Z1-4; splits [0.952707, 0.952746, 0.952778]; gate vs v55_ref_lr_C0.01_z14: FAIL"
-v59_b_nn_lam0.0,0.93917,0.0,0,"meta search 227m + Z1-4; splits [0.939166, 0.939164, 0.939168]; gate vs v55_ref_lr_C0.01_z14: FAIL"
-v59_b_nn_lam0.001,0.93918,0.0,0,"meta search 227m + Z1-4; splits [0.939177, 0.939175, 0.939178]; gate vs v55_ref_lr_C0.01_z14: FAIL"
-v59_b_nn_lam0.01,0.93927,0.0,0,"meta search 227m + Z1-4; splits [0.939275, 0.939272, 0.939276]; gate vs v55_ref_lr_C0.01_z14: FAIL"
-v59_c_hill,0.95226,1e-05,0,"meta search 227m + Z1-4; splits [0.952271, 0.952269, 0.952252]; gate vs v55_ref_lr_C0.01_z14: FAIL"
-v59_d_lgb,0.95204,6e-05,0,"meta search 227m + Z1-4; splits [0.952113, 0.951972, 0.952028]; gate vs v55_ref_lr_C0.01_z14: FAIL"
-v59_e_avg,0.95258,3e-05,0,"meta search 227m + Z1-4; splits [0.952607, 0.952539, 0.952587]; gate vs v55_ref_lr_C0.01_z14: FAIL"
-v59b_zones_a_lr_C0.01,0.95277,2e-05,198,"validated zero-fraud tree zones on top of Z1-4 (0 rows/split); splits [0.952744, 0.952766, 0.952792]; gate vs v59_a_lr_C0.01_z14: FAIL"
-v59c_catboost_fp_pilot_f0,0.94317,0.0,68,"CatBoost GPU d6 one-hot + 20k FP + orig w0.5, fold 0 only; stack on fold-0 rows 0.951422 -> 0.951435 (+0.000013)"
+iteration,cv_auc,fold_std,seconds,description,public,private
+v1_logistic_regression,0.94187,0.00338,11,"Logistic regression, raw features (one-hot + scaling)",,
+v2_lightgbm,0.94519,0.00333,31,"LightGBM, raw features, default-ish settings",,
+v3_lightgbm_features,0.94522,0.0033,34,"LightGBM + engineered features (flag count, ratios, frequency encodings)",,
+v4_lightgbm_tuned,0.94737,0.00311,188,"LightGBM, strong regularisation (depth 4, lr 0.02, feature/row sampling), raw features",,
+v5_xgboost,0.94712,0.00306,338,"XGBoost, regularised, raw features",,
+v6_catboost,0.94619,0.00291,1731,"CatBoost, native categories, raw features",,
+v7_ensemble,0.94744,,0,"Rank-average blend: v4_lightgbm_tuned 0.63, v5_xgboost 0.24, v6_catboost 0.12, v1_logistic_regression 0.01",,
+v8_none,0.94737,,0,"No imbalance handling (same settings, AUC-only early stopping)",,
+v8_class_weights,0.94641,,0,Class weights: each fraud counts ~59x in training,,
+v8_class_weights_sqrt,0.94728,,0,Softer class weights: each fraud counts ~7.7x,,
+v8_undersample,0.94678,,0,Random undersampling to 1 fraud : 10 normal,,
+v8_smote,0.91607,,0,SMOTE-NC: synthetic frauds up to 10% of normals,,
+v9_lightgbm_woe,0.94855,0.00337,184,Tuned LightGBM + max_bin 1023 + in-fold exact-value WoE (m=40) + value frequencies + velocity-zero,,
+v10_spline_logreg,0.94721,0.00342,100,Spline logistic regression + exact-value categories + velocity-zero + in-fold WoE + auth interactions,,
+v14_lightgbm_extratrees,0.94758,0.00346,238,"LightGBM extra_trees, depth 5 + v9 features",,
+v12_xgboost_woe,0.94847,0.00318,445,"XGBoost + v9 features (max_bin 1024, one-hot categoricals)",,
+v13_catboost_woe,0.9478,0.00341,1977,"CatBoost depth 4, rsm 0.4 + v9 features + exact hours/age as categorical",,
+v11_ebm,0.94927,0.00312,724,"Explainable Boosting Machine (max_bins 1024, 10 interactions, 4 bags) + WoE features",,
+v11b_ebm_big,0.94919,0.00314,1297,"Explainable Boosting Machine (max_bins 1024, 20 interactions, 8 bags) + WoE features",,
+v15_stack,0.94941,,0,"LogReg stack of v9_lightgbm_woe, v10_spline_logreg, v11_ebm, v12_xgboost_woe, v13_catboost_woe, v14_lightgbm_extratrees",,
+v16_test_1seed,0.95115,0.00323,194,"GLM-boost lgb 5-fold, seeds 0:42, 73 TE keys + digits (GLM alone 0.95058)",,
+v19_sparse_glm,0.95011,0.00312,305,"Joint sparse L2 LogReg C=0.01 on 62172 cols (exact+digit one-hots, splines) + 60 TE logits",,
+v16_glm_lgb,0.95121,0.0032,905,"GLM-boost lgb 5-fold, seeds 0:42,1:137,2:2026, 73 TE keys + digits (GLM alone 0.95063), full refit",,
+v22_lgb4_raw,0.94827,0.00333,836,"4-leaf LightGBM on raw 24 + 6 cents, no target encoding",,
+v18_glm_xgb,0.95111,0.00317,1570,"GLM-boost xgb 5-fold, seeds 0:42,1:137,2:2026, 73 TE keys + digits (GLM alone 0.95063), full refit",,
+v21_mlp_bag,0.94259,0.00426,1468,"sklearn MLP (256,128) fixed 12 epochs, 3 seeds, quantile nums + one-hots + 60 TE logits",,
+v17_glm_lgb10,0.95149,0.00459,1497,"GLM-boost lgb 10-fold, seeds 0:42,1:137, 73 TE keys + digits (GLM alone 0.95087), full refit",,
+v20_ebm_digits,0.94995,0.00318,1792,EBM (v11 settings) on raw + cents + 60 exact/digit TE logits,,
+v24_torch_mlp,0.94863,0.00354,183,"PyTorch residual MLP on GPU (cuda), 73 TE logits + quantile nums + one-hots, fixed 10 epochs, 3 seeds, full refit",,
+v23_stack,0.95156,1e-05,0,"lr_C0.05 on rank-logits of v16_glm_lgb, v17_glm_lgb10, v18_glm_xgb, v19_sparse_glm, v21_mlp_bag, v22_lgb4_raw, v11_ebm, v10_spline_logreg; zero-fraud zones applied (+0.000021)",,
+v28_glm_xgb10_gpu,0.9515,0.00454,1149,"GLM-boost xgbgpu 10-fold, seeds 0:42:20:d2,1:137:20:d2,2:2026:100:lg,3:777:100:lg, 73 TE keys + digits (GLM alone 0.95094), full refit",,
+v17b_glm_lgb10_s100,0.95152,0.00451,814,"GLM-boost lgb 10-fold, seeds 2:2026:100,3:777:100, 73 TE keys + digits (GLM alone 0.95091), full refit",,
+v19_sparse_glm_10f,0.95035,0.00472,351,"Joint sparse L2 LogReg C=0.01 on 62172 cols (exact+digit one-hots, splines) + 60 TE logits",,
+v26_realmlp,0.94747,0.00345,981,"RealMLP (pytabkit, GPU, n_ens 8, PBLD embeddings) on raw + categorical cents/ages, no TE, 5% inner holdout",,
+v27_digit_cnn,0.94783,0.0034,3277,"1-D char/digit CNN on GPU, no target encoding, 2 seeds, 5% inner holdout for epoch, full refit 7 epochs",,
+v30_stack,0.95166,1e-05,0,"lr_C0.05 on rank-logits of v17_glm_lgb10, v17b_glm_lgb10_s100, v28_glm_xgb10_gpu, v19_sparse_glm_10f, v16_glm_lgb, v26_realmlp, v27_digit_cnn, v11_ebm, v22_lgb4_raw, v10_spline_logreg; zero-fraud zones applied (+0.000034)",,
+v28_glm_only,0.95094,0.00466,585,"Pure 10-fold dense GLM (v28's init_score model), 4 encoding seeds m20/m100, full refit",,
+v31_stack,0.95171,1e-05,0,lr_C0.05 on 11 members (kept: v28_glm_only); zones on,,
+v32_stack,0.9518,1e-05,0,lr_C0.05 on 12 members (kept: v25_gpt2); zones on,,
+v34_glm_lgb10_tree73,0.95166,0.00448,1018,"GLM-boost lgb 10-fold, seeds 0:42:20,2:2026:100, 73 TE keys + 13 pairs to trees (GLM alone 0.95095), full refit",,
+v34_stack,0.95188,1e-05,0,lr_C0.05 on 13 members (kept: v34_glm_lgb10_tree73); zones on,,
+v35_tabm,0.95004,0.00337,2140,"TabM_D_Classifier (pytabkit, GPU, PWL embeddings) on 73 TE logits (m20/m100) + glm_z + raw + cents + cats, 5% inner holdout",,
+v35_stack,0.95188,1e-05,0,lr_C0.05 on 13 members (kept: none); zones on,,
+v36_pl_lgb5_tree73,0.95145,0.00305,2322,"Pseudo-label w=0.5 GLM-boost lgb 5-fold, tree73, seeds 0:42:20,2:2026:100 (teacher 0.95136, GLM 0.95083), full refit",,
+v36_stack,0.95193,1e-05,0,lr_C0.05 on 14 members (kept: v36_pl_lgb5_tree73); zones on,,
+v37_wide_glm_10f,0.95033,0.00462,1547,"Wide pairwise sparse L2 LogReg C=0.01 on 73795 cols (exact+digit+36 pair one-hots, splines) + 146 TE logits (m20+m100)",,
+v35_cb10_gpu,0.95147,0.00452,3937,"GLM-boost CatBoost GPU 10-fold, depth 4, seeds 0:42:20,2:2026:100, 73 TE keys + 13 pairs (GLM 0.95095), full refit",,
+v37_stack,0.95193,1e-05,0,lr_C0.05 on 14 members (kept: none); zones on,,
+v38_pl10_xgb_gpu,0.95174,0.00446,2066,"Pseudo-label w=0.5 GLM-boost XGB GPU 10-fold, tree73, seeds 0:42:20:d2,2:2026:100:lg (teacher 0.95159, GLM 0.95106), full refit",,
+v38_stack,0.952,1e-05,0,lr_C0.05 on 15 members (kept: v38_pl10_xgb_gpu); zones on,,
+v39_pl10_lgb_tree73,0.95176,0.00451,5601,"Pseudo-label w=0.5 GLM-boost lgb 10-fold, tree73, seeds 0:42:20,2:2026:100 (teacher 0.95166, GLM 0.95107), full refit",,
+v39_stack,0.95202,1e-05,0,lr_C0.05 on 15 members (kept: none); zones on,,
+v40_r2_pl10_xgb_gpu,0.95172,0.00443,2881,"R2 PL w=0.5 GLM-boost XGB GPU 10-fold, tree73, lg4 seeds 1:137:50,2:2026:100,3:777:150 (teacher 0.95176, GLM 0.95104), full refit",,
+v41_r2_pl10_lgb_tree73,0.95174,0.00446,3939,"R2 PL w=0.5 GLM-boost lgb 10-fold, tree73, seeds 1:137:50,2:2026:100,3:777:150 (teacher 0.95176, GLM 0.95104), full refit",,
+v42_digit_attn,0.94803,0.00324,10049,"NO-TE Conv1d + 2L 4-head Self-Attention over 70 slots (bf16), 2 seeds, full refit 6ep",,
+v43_modern_nca,0.94943,0.00338,1857,"ModernNCA PLR+metric softmax neighbor attention 5-fold, 2 seeds, 12x bagged bank",,
+v44_stack,0.95203,1e-05,0,lr_C1.0 on 15 members (kept: none); Z1-Z3,,
+v45_xgb_raw_pl10_gpu,0.94163,0.00601,1480,"NO-TE GPU XGB 10f (raw+eng+36dkeys+60cnt) R2 PL w=0.5, d=6/6/7 seeds, full refit 291",,
+v46_ftt_plr,0.94745,0.00297,5949,"NO-TE FTTransformerPLR (49 PLR nums + 38 cats, d=48, 2L) bf16 2 seeds, full refit 6ep",,
+v47_stack,0.95206,1e-05,0,lr_C0.5 on 16 members (added/swapped: v46_ftt_plr); Z1-Z3,,
+v48_xgb_lg4_note_pl10_gpu,0.94913,0.00471,1539,"Clean NO-TE GPU XGB lg4/4/5 10f (raw+eng+cents+60cnt, 0 high-card dkey) R2 PL w=0.5, full refit 3856",,
+v49_stack,0.95207,1e-05,0,lr_C0.2 on 16 members; Z1-Z3,,
+v50_realmlp_fp,0.94929,0.00351,2658,"PyTabKit RealMLP GPU 5f (20k orig_logit + orig_te + bal_cnt + d1 + profiles + 73 TE + glm_z, n_ens=8)",,
+v51_stack,0.95209,1e-05,0,lr_C0.2 on 17 members (v50_realmlp_fp); Z1-Z3,,
+v53_no_pl_wide_fp,0.95249,0.0,0,62m non-PL lr_C0.05 + Z1-4 (bare 0.952430),,
+v52_wide_fp,0.95256,0.0,0,64m (lr_C0.05 0.952515 bare) + Z1-4,,
+v54_tabm_fp,0.94988,0.00343,2430,"TabM_D_Classifier GPU 5f (20k orig_logit + orig_te + bal_cnt + d1 + profiles + 73 TE m20/m100 + glm_z, 10% holdout)",,
+v55_wide_fp_stack,0.95275,0.0,0,225m (lr_C0.01 bare 0.952704) + Z1-4; nn 0.951953,0.95291,0.94948
+v56_r3_pl10_xgb_gpu,0.95178,0.00443,1685,"R3 PL w=0.55 GLM-boost XGB GPU 10f lg5 + 20k FP/profiles + tree73 (CV teacher 0.95180, refit v55 0.95275), full refit",,
+v57_r3_pl10_lgb_tree73,0.95177,0.00442,1115,"R3 PL w=0.55 GLM-boost LGB 10f lg4 + 20k FP/profiles + tree73 (CV teacher 0.95180, refit v55 0.95275), full refit",,
+v58_wide_fp_stack,0.95277,0.0,0,"227m (lr_C0.008 bare 0.952719) + Z1-4; splits [0.952751, 0.952768, 0.952793]; gate vs v55 ref: FAIL",,
+v59_a_lr_C0.002,0.9527,1e-05,0,"meta search 227m + Z1-4; splits [0.952692, 0.952698, 0.952716]; gate vs v55_ref_lr_C0.01_z14: FAIL",,
+v59_a_lr_C0.005,0.95277,1e-05,0,"meta search 227m + Z1-4; splits [0.952752, 0.952765, 0.952787]; gate vs v55_ref_lr_C0.01_z14: FAIL",,
+v59_a_lr_C0.01,0.95277,2e-05,0,"meta search 227m + Z1-4; splits [0.952744, 0.952766, 0.952792]; gate vs v55_ref_lr_C0.01_z14: FAIL",,
+v59_a_lr_C0.02,0.95274,3e-05,0,"meta search 227m + Z1-4; splits [0.952707, 0.952746, 0.952778]; gate vs v55_ref_lr_C0.01_z14: FAIL",,
+v59_b_nn_lam0.0,0.93917,0.0,0,"meta search 227m + Z1-4; splits [0.939166, 0.939164, 0.939168]; gate vs v55_ref_lr_C0.01_z14: FAIL",,
+v59_b_nn_lam0.001,0.93918,0.0,0,"meta search 227m + Z1-4; splits [0.939177, 0.939175, 0.939178]; gate vs v55_ref_lr_C0.01_z14: FAIL",,
+v59_b_nn_lam0.01,0.93927,0.0,0,"meta search 227m + Z1-4; splits [0.939275, 0.939272, 0.939276]; gate vs v55_ref_lr_C0.01_z14: FAIL",,
+v59_c_hill,0.95226,1e-05,0,"meta search 227m + Z1-4; splits [0.952271, 0.952269, 0.952252]; gate vs v55_ref_lr_C0.01_z14: FAIL",,
+v59_d_lgb,0.95204,6e-05,0,"meta search 227m + Z1-4; splits [0.952113, 0.951972, 0.952028]; gate vs v55_ref_lr_C0.01_z14: FAIL",,
+v59_e_avg,0.95258,3e-05,0,"meta search 227m + Z1-4; splits [0.952607, 0.952539, 0.952587]; gate vs v55_ref_lr_C0.01_z14: FAIL",,
+v59b_zones_a_lr_C0.01,0.95277,2e-05,198,"validated zero-fraud tree zones on top of Z1-4 (0 rows/split); splits [0.952744, 0.952766, 0.952792]; gate vs v59_a_lr_C0.01_z14: FAIL",,
+v59c_catboost_fp_pilot_f0,0.94317,0.0,68,"CatBoost GPU d6 one-hot + 20k FP + orig w0.5, fold 0 only; stack on fold-0 rows 0.951422 -> 0.951435 (+0.000013)",,
+e1a_v55_nozones,0.952691,,0,"late: v55 rebuilt (225m, lr C0.01), no zones; S42 CV (S7 0.952708)",0.95287,0.94948
+e1b_v55_mrs128,0.952716,,0,"late: v55 rebuilt, only mrs<12.8; S42 CV (S7 0.952732); gate vs e1a PASS",0.95290,0.94951
+e1c_v55_zones_infold,0.952346,,0,"late: v55 rebuilt, Z1-4 shapes re-derived in each training fold; S42 (S7 0.952256); gate FAIL; not submitted",,
+e2_clean_cbag,0.952068,,295,"late: provenance-clean 69m (S42 5f, no ES on scored fold) LogReg C-bag {0.003..1} exact + mrs<12.8; S7 0.952121",0.95222,0.94962
+e3_laps_blend,0.952033,,845,late: pairwise fwd selection 16 seeds (4-5 members) 65/35 with E2 + mrs<12.8; S7 0.952084; gate vs E2 FAIL,0.95220,0.94949

@@ -1,0 +1,226 @@
+member,source,F42,F7,F10,fold_ids_match,es,es_evidence,stack,sig,keep,excluded_because
+fk_5546bd639f98c251,fk,59.28599639341519,0.35603271238636264,27.3939704287624,,yes,"fork 'LightGBM raw': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_10bad431843b4481,fk,355.88061907598774,0.5019498033622172,159.1773479765667,,yes,"fork 'LightGBM +features': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_278d2f3f2c3631c2,fk,75.7243294616959,0.49744137888258333,34.6555614286807,,yes,"fork 'LightGBM 4 leaves': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_750a3a13593f5e05,fk,30.797699183347902,0.48162728145071504,14.618708568426394,,yes,"fork 'LightGBM 4 leaves raw': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_b890168ab4ab0fdc,fk,81.47057876714973,0.47269721100127116,37.20200883028438,,yes,"fork 'LightGBM 4 leaves b': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_91652b3e9b245296,fk,114.5368865554265,0.4419324658372092,51.98453271365267,,yes,"fork 'LightGBM tuned': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_e0749b53ac73f63d,fk,231.30659290404532,0.7246626173432914,104.13018666714662,,yes,"fork 'LightGBM from original': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_spline_glm_88df84742d,fk,22.26621283388842,0.42401430996781203,10.842909858218384,,no,"fork 'Spline GLM': GLM / kNN, no early stopping",False,S42,True,
+fk_74dcf78882edd49f,fk,84.76081880474462,0.49845594490641193,38.842443323407586,,yes,"fork 'XGBoost': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_983fbb55a2b59a74,fk,251.11202411403607,0.5502827202982212,112.60203012430566,,yes,"fork 'XGBoost deep': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_a9fffc89ca5f057f,fk,57.97484646553933,0.4762014120363727,26.806725900030887,,yes,"fork 'XGBoost depth 2': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_30a64e99a4f93aee,fk,87.47781733120837,0.40971303350481353,39.74568907247115,,yes,"fork 'XGBoost depth 2 raw': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_772ddea4c3876dec,fk,108.10195027611775,0.37309126225317574,49.09635703513147,,yes,"fork 'XGBoost depth 1': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_9b95a64105ce0e91,fk,233.65203249631296,0.42070901806340133,104.93934197482805,,yes,"fork 'CatBoost': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_5160560b658e88f4,fk,243.50584347357287,0.45902389799036875,109.2351020639411,,yes,"fork 'CatBoost depth 3': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_888d3d64c3854ba8,fk,4765.574401666866,0.29085268194755604,2119.0777603072497,,yes,"fork 'RealMLP': X_val = scored fold, use_best_epoch=True",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_15d0d127372ea048,fk,4942.984580049766,0.43495782654337867,2197.6526078185757,,yes,"fork 'TabM': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_41998f38c106cf45,fk,67.63911008018408,0.43199440387548604,31.14202865163287,,yes,"fork 'XGBoost tuned': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_5c81dd1f0c458e52,fk,124.1195071718976,0.45256399493736865,56.03139317999273,,yes,"fork 'CatBoost tuned': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_d5bd0671dd68108f,fk,76.2145405583961,0.49253050216651023,34.91120486953203,,yes,"fork 'LightGBM 4 leaves plus': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_e13d1e5d005b82ad,fk,179.5504421921672,0.5291219318519701,80.869997703219,,yes,"fork 'XGBoost depth 2 plus': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_989e37e5bd1f1063,fk,13130.787343055303,0.2309788928812199,5836.130233620034,,no,"fork 'kNN rate': GLM / kNN, no early stopping",False,S42,True,
+fk_0958aef8e20ba93c,fk,34.934735602751005,0.48515592534542473,16.604059842335804,,yes,"fork 'XGBoost depth 2 bag3': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_ddfa69a32874765c,fk,38.20019961214756,0.3589732504213216,18.035082053420663,,yes,"fork 'XGBoost depth 1 bag3': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_37984c74f5880f09,fk,185.4534432997952,0.6193643306442767,83.3273854363955,,yes,"fork 'LightGBM 4 leaves digits': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_9d26cfb564230caa,fk,22.538084610499798,0.5889418304964094,11.064966857004435,,yes,"fork 'LightGBM 4 leaves digits s100': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_59abebeed6b8fa2d,fk,84.18676084737935,0.5976434724785109,38.36766562624719,,yes,"fork 'XGBoost depth 2 digits': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_42eb4cf755012e69,fk,7755.2912961237125,0.5522170684606709,3447.2756664990657,,yes,"fork 'RealMLP digits': X_val = scored fold, use_best_epoch=True",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_47ec80c2946cc751,fk,218.98878360228616,0.5612986372284063,98.21798678381055,,yes,"fork 'LightGBM 4 leaves digits, no pairs': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_581c04132b5940af,fk,72.88611396720361,0.5885818785427972,33.392095338848634,,yes,"fork 'XGBoost depth 2 digits, no pairs': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_e0f351ee76b3a71e,fk,33.64241708424178,0.5575805300788701,15.919129020685773,,no,"fork 'GLM on the encodings': GLM / kNN, no early stopping",False,S42,True,
+fk_ff71516344a5cf6a,fk,355.65633472222356,0.5358329534531999,158.9458722652927,,yes,"fork 'LightGBM 4 leaves, Part 3 recipe': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_21b4d1316c55b429,fk,155.26131379064947,0.5743776240791365,69.89368259011363,,yes,"fork 'LightGBM 3 leaves, Part 5 recipe': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_4188470eded4cdec,fk,112.28614922960764,0.5606011460593794,50.843171607261546,,yes,"fork 'LightGBM 3 leaves, Part 5 recipe, 5 encoder seeds': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_55b2e2d2f9b615b9,fk,61.99727746897339,0.5807971102917958,28.473054445671583,,yes,"fork 'XGBoost depth 2, Part 3 recipe': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_82e9a79659bdf9d8,fk,80.85766014536871,0.5723322599529616,36.8743049192625,,yes,"fork 'XGBoost depth 2, Part 3 recipe, 5 encoder seeds, full refit': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_29b8383a5886512b,fk,20.559163673308394,0.532752122653487,10.103026337087034,,no,"fork 'Joint GLM, full refit': GLM / kNN, no early stopping",False,S42,True,
+fk_00107284da228571,fk,9.704847187257148,0.5609340999705814,5.27486041683377,,yes,"fork 'XGBoost depth 2 boosted from the joint GLM, full refit': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_f9c597c5e452c78b,fk,132.3770241165194,0.6097395679876437,59.79691581642999,,yes,"fork 'LightGBM 4 leaves digits + GPT-2 tokens': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+fk_3d3b857be7461ed5,fk,51.28088060993838,0.5659147969320769,23.739572934509557,,yes,"fork 'LightGBM 4 leaves boosted from the joint GLM, full refit': eval_set=(Xb, yb) + early stopping (fork notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+pub_megayak_lm,pub,41.84593028450038,0.33036006027724263,19.44058819014485,,no,"language model, fixed epochs (README / lm_member.py)",False,S42,True,
+weni_weni_bpe_cat_d3,weni,18.51148632495879,0.5702111534378519,9.290118466733558,,unknown,no training code published,False,S42,False,early stopping not established
+weni_weni_bpe_cat_d5,weni,20.6447241040572,0.5778712362389733,10.244050397857595,,unknown,no training code published,False,S42,False,early stopping not established
+weni_weni_bpe_glm,weni,19.461839583576154,0.558860369481349,9.752677531132367,,no,GLM,False,S42,True,
+weni_weni_bpe_lgb_l4,weni,58.20368374041169,0.5439120248442798,26.962576861382527,,unknown,no training code published,False,S42,False,early stopping not established
+weni_weni_realmlp_bpe,weni,18787.27323069453,0.8724518995470897,8350.308120652813,,unknown,no training code published,False,S42,False,early stopping not established
+weni_weni_realmlp_bpe_v2,weni,21.89070619533808,0.5693787101592919,10.897365745619725,,unknown,no training code published,False,S42,False,early stopping not established
+weni_weni_tabm_bpe,weni,821.7823206175467,0.5039322275621656,365.9862345458148,,unknown,no training code published,False,S42,False,early stopping not established
+bp_lgb_g2_plaininit_l4,bp,15.606416103936414,0.5430423692014386,7.953107985323766,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_lgb_g2_plaininit_l3,bp,16.97103502105356,0.5193890370510793,8.544828217766572,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_lgb_g2_glminit_l4,bp,27.459319820455356,0.5693124221606382,13.17666543432422,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_lgb_g2_glminit_s50,bp,30.999120003916737,0.528127236278482,14.757561337166942,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_lgb_g2_glminit,bp,35.94446211488755,0.5501863286415888,16.949167646315445,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_lgb_g2_glminit_l7,bp,27.24636308902725,0.5573933640855906,13.08983004064535,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_lgb_g2_glminit_l4_hier,bp,30.511098054036793,0.5722819126015614,14.514042367682677,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_xgb_g2_glminit,bp,27.518128794052565,0.5788522647534687,13.201111765394074,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_lgb_dl3_g2c3,bp,109.94931138792015,0.5628589220020715,49.79357237951246,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_lgb_dl3,bp,135.47184025334226,0.5873631951033769,61.16342769526997,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_lgb_dl4_g2cc,bp,100.93003077315247,0.5393277003391587,45.73305399068969,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_lgb_dl4_g2,bp,140.37536825903564,0.5400383481434664,63.24891538592755,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_glm_plain_g2_s50,bp,19.92853884849953,0.5158145948906188,9.873032692714231,,no,GLM / EBM,False,S42,True,
+bp_lgb_dl3_cc,bp,118.47099856477826,0.5624912535719644,53.607761803197945,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_lgb_dl3_hier,bp,122.20275599739756,0.5811898936300851,55.27717561645844,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_lgb_dl3_trie,bp,120.18655435547191,0.5846096065948903,54.35320908765665,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_ebm_g2_glminit,bp,24.842020112086114,0.6805914623939517,12.128362422908193,,no,GLM / EBM,False,S42,True,
+bp_lgb_g2_glminit_l2,bp,34.18634124940827,0.5224081180617408,16.16027119932711,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_lgb_dl3_s10,bp,122.42385922601181,0.6161230590606527,55.300679379564876,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_lgb_dl4_hier,bp,165.87114004272834,0.5657972357829673,74.65872873381505,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_xgb_dl2,bp,74.79307326303442,0.6497512227428281,34.17185737775283,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_glm_plain_s50,bp,19.158033448099484,0.5390961333072471,9.5388551200746,,no,GLM / EBM,False,S42,True,
+bp_lgb_dl4,bp,46.06001469034023,0.5439015394229244,21.37055464189124,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_lgb_dl4_c3,bp,105.59190486248761,0.5232552545097554,47.78770822057831,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_lgb_dl3_s100,bp,230.57324353104667,0.5525208938203806,103.39393232736795,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_lgb_dl4_s100,bp,93.36258885818924,0.4713404538744285,42.3758671443534,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_lgb_dl4_s10,bp,149.08998221794687,0.5544654240028284,67.10518061146992,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_glm_ohk_g2_c0003_s50,bp,18.226577346762884,0.4739784411725296,9.009322662781823,,no,GLM / EBM,False,S42,True,
+bp_glm_ohk_g2_c0003_s100,bp,19.126627768059663,0.4418453319409821,9.387358326843515,,no,GLM / EBM,False,S42,True,
+bp_glm_ohk_g2_c0005_s50,bp,18.89308297849412,0.46882281397756886,9.324091344215308,,no,GLM / EBM,False,S42,True,
+bp_glm_ohk_g2_c0005_s100,bp,18.895501042683694,0.4480869517525886,9.30521141918864,,no,GLM / EBM,False,S42,True,
+bp_glm_ohk_g2_c0002_s50,bp,19.206905487069278,0.4535203715004233,9.424715794147874,,no,GLM / EBM,False,S42,True,
+bp_glm_ohk_g2_c0003,bp,19.509853723675334,0.47746758231107994,9.608535647330072,,no,GLM / EBM,False,S42,True,
+bp_glm_ohk_g2_c0005_m2,bp,19.760587798353743,0.4904259171147474,9.73326652098665,,no,GLM / EBM,False,S42,True,
+bp_lgb_dl2_hier,bp,119.14581450947041,0.4988551838150443,53.89164042837431,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_glm_ohk_g2x_c0005,bp,18.4579473631828,0.4770618207607336,9.118823191258983,,no,GLM / EBM,False,S42,True,
+bp_glm_ohk_c0005,bp,21.40748559647095,0.520139474476047,10.457477035186937,,no,GLM / EBM,False,S42,True,
+bp_ebm_dl,bp,86.23656352440909,0.7354954438118991,39.392679203866216,,no,GLM / EBM,False,S42,True,
+bp_ebm_dl_g2,bp,126.87613642750637,0.7161530991152808,57.504933775104654,,no,GLM / EBM,False,S42,True,
+bp_glm_ohk_c0002,bp,20.990121498442544,0.49549263008305844,10.222962224893093,,no,GLM / EBM,False,S42,True,
+bp_glm_ohk_g2_c001,bp,19.008405702640868,0.4967350188861135,9.421709872945941,,no,GLM / EBM,False,S42,True,
+bp_glm_ohk_c001,bp,20.012007939719588,0.5424987527727693,9.851908988782586,,no,GLM / EBM,False,S42,True,
+bp_tabm_dl,bp,456.580673823721,0.4735377623977465,203.77868541382955,,unknown,neural member: code not published,False,S42,False,early stopping not established
+bp_rmlp2_dl_hier,bp,314.7477504671852,0.4194194812099414,140.9620266909626,,unknown,neural member: code not published,False,S42,False,early stopping not established
+bp_rmlp2_dl,bp,755.7715260214148,0.5000638039220456,336.9119948067426,,unknown,neural member: code not published,False,S42,False,early stopping not established
+bp_glm_dl,bp,17.865569529009182,0.5433974248996959,8.84436338013411,,no,GLM / EBM,False,S42,True,
+bp_rmlp_dl,bp,631.3362677478028,0.40481916432372256,281.46594995433014,,unknown,neural member: code not published,False,S42,False,early stopping not established
+bp_slr_c003,bp,17.405936167128317,0.4542578477429225,8.572979967183013,,no,GLM / EBM,False,S42,True,
+bp_rmlp_dl_g2,bp,3259.4635609059687,0.6986797584623196,1449.2190359809204,,unknown,neural member: code not published,False,S42,False,early stopping not established
+bp_lgb_rawdig,bp,19.86444573721846,0.5155046747908473,9.810220822105125,,yes,"eval_set=[(Xb, yb)] + early_stopping(300) (token-keys notebook)",False,S42,False,early-stopped / epoch-selected on scored fold
+bp_tabm,bp,1183.9185924096876,1.0122794034489573,527.1117678632727,,unknown,neural member: code not published,False,S42,False,early stopping not established
+gd_gb_bag5,gd,23.343408950786326,0.5666936908328183,11.375774267068445,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_gbx_bag5,gd,17.97978318440568,0.5677561688829086,8.990476442462272,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_gbx_bag3,gd,15.707404608594665,0.564797744654681,7.991388912449531,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_gb_l3,gd,28.159719354645397,0.5472735030878537,13.59582050990602,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_gbc_bag3,gd,18.238439550699923,0.5412791779404911,9.081856228021847,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_gbn_bag5_w512,gd,38.308535418380174,0.5090456162959541,18.062260515045406,True,unknown,GLM-boost MLP: training code not published,False,S42,False,early stopping not established
+gd_gbn_bag5_w128,gd,23.679512859298338,0.5406799817252235,11.550966335532433,True,unknown,GLM-boost MLP: training code not published,False,S42,False,early stopping not established
+gd_gb_ohk,gd,26.900355624081243,0.49618735737580955,12.962625307749898,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_gbe_bag3,gd,21.089590123478267,0.5690875443829961,10.414345749602647,True,no,GLM / EBM (internal validation split),False,S42,True,
+gd_gbr_bag3,gd,39.6939604751307,0.4985752480139159,18.715515633643918,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_lgb_diglead_l3,gd,156.3079313818904,0.6366369450095751,70.38854263122566,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_lgb_diglead_l3_bag,gd,81.50503353564119,0.5717343193151633,37.126361484512444,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_lgb_diglead_bag5,gd,123.66322291765142,0.5225458466829678,55.8664528397315,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_lgb_diglead_bag,gd,161.5224516785965,0.5086678000890236,72.65630368486194,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_lgb_dig_s100_l3_bag,gd,91.02856602320934,0.5143979397493452,41.354458476252574,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_lgb_dig_s100_bag5,gd,119.88692444198281,0.5281847295383673,54.16505080299842,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_lgb_dig_s100_l3,gd,36.82381580319903,0.5408227496569498,17.28528154400779,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_glm_dl_bag,gd,19.739446445752197,0.5510332832451735,9.82604695659667,True,no,GLM / EBM (internal validation split),False,S42,True,
+gd_lgb_dig_s100_bag,gd,123.50772513631095,0.5062614011936717,55.75248785202696,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_lgb_diglead_l4,gd,346.91493254564097,0.5179955081939506,155.0788883627579,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_lgb_dig_l4,gd,152.86477405726643,0.5513635262376615,68.84244738819396,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_lgb_dig_s100,gd,25.42572851708401,0.48442607467599086,12.239073062013047,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_ebm_i25_bag,gd,121.12397096506483,0.7745777238262358,54.83564762291533,True,no,GLM / EBM (internal validation split),False,S42,True,
+gd_ebm_i25_bag4,gd,117.52475773634252,0.7925098772042514,53.2669887264751,True,no,GLM / EBM (internal validation split),False,S42,True,
+gd_xgb_dig_d2,gd,121.1386855116388,0.6172744946737072,54.7434827540714,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_ebm_lead4_bag,gd,125.32798197896547,0.7324939069329655,56.75141419574752,True,no,GLM / EBM (internal validation split),False,S42,True,
+gd_ebm_diglead_i25,gd,168.19313448813566,0.8088682119173657,75.78422032656485,True,no,GLM / EBM (internal validation split),False,S42,True,
+gd_lgb_diglead_l2,gd,118.11038782788833,0.4878505565886894,53.452360172934156,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_lgb_dig_l7,gd,180.11693568146626,0.5400072087728622,80.79624775142794,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_ebm_all_bag,gd,136.13089034256672,0.7323589878754456,61.56628855623818,True,no,GLM / EBM (internal validation split),False,S42,True,
+gd_ebm_diglead_bag,gd,143.68072128475686,0.7089092807154734,64.94181968869718,True,no,GLM / EBM (internal validation split),False,S42,True,
+gd_glm_ohk2,gd,20.305567550138207,0.5082681272829279,9.972419395625746,True,no,GLM / EBM (internal validation split),False,S42,True,
+gd_ebm_diglead_r11,gd,107.19468380453804,0.7153974039083731,48.76068133870207,True,no,GLM / EBM (internal validation split),False,S42,True,
+gd_ebm_diglead_r13,gd,188.33864734893382,0.6932490844562265,84.75263181404705,True,no,GLM / EBM (internal validation split),False,S42,True,
+gd_ebm_dig_r7,gd,210.7244570563749,0.7556855718390703,94.72151041466893,True,no,GLM / EBM (internal validation split),False,S42,True,
+gd_ebm_dig_bag,gd,149.71408095310966,0.7609105235295079,67.5786235403797,True,no,GLM / EBM (internal validation split),False,S42,True,
+gd_glm_ohk_c01,gd,23.841810239692457,0.5700783207371619,11.492023567742576,True,no,GLM / EBM (internal validation split),False,S42,True,
+gd_ebm_dig,gd,125.68887861495291,0.7722740643695809,56.868500530131264,True,no,GLM / EBM (internal validation split),False,S42,True,
+gd_glm_ohk,gd,21.01303917283471,0.6014346334622017,10.278979624974625,True,no,GLM / EBM (internal validation split),False,S42,True,
+gd_lgb_dk_l4,gd,81.72253781861083,0.6221450550022176,37.11524594701333,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_lgb_te_l4_s100,gd,166.21157450221136,0.48940067050414326,74.92366267971659,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_lgb_te_l4,gd,245.7979376134933,0.5415772764634428,110.24388846163376,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_xgb_te_d2,gd,105.8026417553821,0.45924880852669453,48.05244854330225,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_glm_dig,gd,22.15661687855291,0.5896426946169697,10.710628146735807,True,no,GLM / EBM (internal validation split),False,S42,True,
+gd_lgb_te_l4_s5,gd,197.15032115706043,0.5210670100125996,88.6001118422519,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_lgb_te_l4_s300,gd,406.9152520082792,0.5742895165948568,181.8811971029136,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_realmlp_dig_s2,gd,35.807017298618746,0.2684292974002771,16.76212104033459,True,yes,"pytabkit RealMLP with X_val = scored fold, use_best_epoch=True (Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_realmlp_dig_s100,gd,974.6592924404771,0.3318633850231481,434.23561056053984,True,yes,"pytabkit RealMLP with X_val = scored fold, use_best_epoch=True (Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_realmlp_dig,gd,422.1538520579185,0.4282222205347572,188.62256642538372,True,yes,"pytabkit RealMLP with X_val = scored fold, use_best_epoch=True (Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_lgb_rawdig_l4,gd,40.81118877895401,0.5366929178137183,19.13634017561102,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_lgb_raw_l4_cnt,gd,96.96501084413416,0.4955572508338801,43.94184390587499,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_lgb_raw_l4,gd,40.11102395602972,0.5256188075193868,18.675869129383194,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_realmlp_te,gd,100.24552052446856,0.48832057285526514,45.572777267930874,True,yes,"pytabkit RealMLP with X_val = scored fold, use_best_epoch=True (Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_realmlp_te_s2,gd,255.6482780388894,0.44411217251040647,114.73783120623358,True,yes,"pytabkit RealMLP with X_val = scored fold, use_best_epoch=True (Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_realmlp_te_cnt,gd,175.59985087618395,0.4459818190193727,78.989938835789,True,yes,"pytabkit RealMLP with X_val = scored fold, use_best_epoch=True (Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_xgb_raw_d3,gd,90.35191350940518,0.39093860292975585,41.02109345825455,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_lgb_raw_l31,gd,195.11037449901966,0.5068088828694467,87.66730022159395,True,yes,"GBDT eval_set=(Xb, yb) + early_stopping(300) (megayak recipe; Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_glm_te,gd,28.512528679504136,0.42386003833746483,13.548851558614924,True,no,GLM / EBM (internal validation split),False,S42,True,
+gd_realmlp_cnt,gd,114.26193877689629,0.4732688519635083,51.59253483779153,True,yes,"pytabkit RealMLP with X_val = scored fold, use_best_epoch=True (Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_realmlp_allcat,gd,811.1240304139253,0.515880352329661,361.53082206171496,True,yes,"pytabkit RealMLP with X_val = scored fold, use_best_epoch=True (Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_realmlp_rawdig,gd,73.78670650190335,0.5075606085384202,33.830905076588955,True,yes,"pytabkit RealMLP with X_val = scored fold, use_best_epoch=True (Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+gd_realmlp_v1,gd,160.67867103696838,0.4887817346061971,72.33268134675201,True,yes,"pytabkit RealMLP with X_val = scored fold, use_best_epoch=True (Part 12 code)",False,S42,False,early-stopped / epoch-selected on scored fold
+md_lazy_glm_joint_96key,md,19.379015954854953,0.4897529866313101,9.594240595585147,,no,GLM / EBM (internal validation_size=0.15),False,S42,True,
+md_lazy_lgb_l4_bag,md,193.97505885594515,0.4974463568358848,87.1413627117839,,yes,"eval_set=[(Xb, yb)] + early_stopping (lazyyeou / nilanjansaha123 notebooks)",False,S42,False,early-stopped / epoch-selected on scored fold
+md_lazy_lgb_rawview,md,44.41231190236311,0.5691992895884764,20.59645536547558,,yes,"eval_set=[(Xb, yb)] + early_stopping (lazyyeou / nilanjansaha123 notebooks)",False,S42,False,early-stopped / epoch-selected on scored fold
+md_lazy_lgb_s100_bag,md,188.51789297320374,0.4700252122820243,84.65856867063276,,yes,"eval_set=[(Xb, yb)] + early_stopping (lazyyeou / nilanjansaha123 notebooks)",False,S42,False,early-stopped / epoch-selected on scored fold
+md_lazy_xgb_d2_bag,md,101.56025195397783,0.5265654471693215,46.090802932789366,,yes,"eval_set=[(Xb, yb)] + early_stopping (lazyyeou / nilanjansaha123 notebooks)",False,S42,False,early-stopped / epoch-selected on scored fold
+md_lazy_xgb_l4_bag,md,77.43383566831393,0.5126686158308493,35.36422823689869,,yes,"eval_set=[(Xb, yb)] + early_stopping (lazyyeou / nilanjansaha123 notebooks)",False,S42,False,early-stopped / epoch-selected on scored fold
+md_nil_lgb_unified_96key_bag,md,110.68490957530591,0.4949190692422222,50.1195393065217,,yes,"eval_set=[(Xb, yb)] + early_stopping (lazyyeou / nilanjansaha123 notebooks)",False,S42,False,early-stopped / epoch-selected on scored fold
+md_nil_lgb_unified_l7,md,425.35547802588025,0.40960918506120186,190.01855884328063,,yes,"eval_set=[(Xb, yb)] + early_stopping (lazyyeou / nilanjansaha123 notebooks)",False,S42,False,early-stopped / epoch-selected on scored fold
+md_nil_lgb_unified_s100_bag,md,162.0574172372312,0.46466317042302635,72.9183355409068,,yes,"eval_set=[(Xb, yb)] + early_stopping (lazyyeou / nilanjansaha123 notebooks)",False,S42,False,early-stopped / epoch-selected on scored fold
+md_own_full_lgb_te20,md,42.57407906797561,0.49229320156278344,19.78362670347691,,yes,"megayak recipe OOF (eval_set=(Xb, yb) + early_stopping(300))",False,S42,False,early-stopped / epoch-selected on scored fold
+md_own_full_xgb_te20,md,42.320652688479655,0.589969356289387,19.75040879982576,,yes,"megayak recipe OOF (eval_set=(Xb, yb) + early_stopping(300))",False,S42,False,early-stopped / epoch-selected on scored fold
+md_own_full_lgb_raw,md,26.314032508569056,0.6355896309264133,12.638084804041865,,yes,"megayak recipe OOF (eval_set=(Xb, yb) + early_stopping(300))",False,S42,False,early-stopped / epoch-selected on scored fold
+md_own_joint_token,md,19.54543387268929,0.49378081247665456,9.657510599507212,,no,GLM / EBM (internal validation_size=0.15),False,S42,True,
+md_own_lgb_te_s100,md,188.26839311793208,0.5121973193545614,84.69393977889115,,yes,"earlier_base_training.py: eval_set=[(xb, y[b])] + early_stopping(250)",False,S42,False,early-stopped / epoch-selected on scored fold
+md_own_lgb_te_s20_cnt,md,160.39471644233421,0.4332670736844277,72.29522122180863,,yes,"earlier_base_training.py: eval_set=[(xb, y[b])] + early_stopping(250)",False,S42,False,early-stopped / epoch-selected on scored fold
+md_own_xgb_te_s20,md,116.1237413755186,0.5148649537168669,52.64731524524319,,yes,"earlier_base_training.py: eval_set=[(xb, y[b])] + early_stopping(250)",False,S42,False,early-stopped / epoch-selected on scored fold
+md_own_ebm_raw,md,19.159765119253294,0.6733285872187218,9.382258192996755,,no,GLM / EBM (internal validation_size=0.15),False,S42,True,
+md_own_lgb_enriched_s100,md,95.26000233513595,0.4448342301498637,43.539494217945396,,yes,"earlier_base_training.py: eval_set=[(xb, y[b])] + early_stopping(250)",False,S42,False,early-stopped / epoch-selected on scored fold
+md_own_xgb_enriched_d1_s100,md,24.197988625114412,0.3083708204949269,11.900711343121998,,yes,"earlier_base_training.py: eval_set=[(xb, y[b])] + early_stopping(250)",False,S42,False,early-stopped / epoch-selected on scored fold
+md_own_ebm_private_int5,md,20.03208589486851,0.7313600212353909,9.724960260161579,,no,GLM / EBM (internal validation_size=0.15),False,S42,True,
+wg_digit_pair_stump,wg,40.17049865541569,0.34536811020100117,18.881081138881424,True,no,rounds chosen on an inner held split of the training fold (notebook code),False,S42,True,
+wg_encoded_lightgbm,wg,38.997232898464354,0.4389539206060128,18.257656070335905,True,no,rounds chosen on an inner held split of the training fold (notebook code),False,S42,True,
+wg_encoded_xgboost,wg,18.27236422491201,0.4444459222384442,9.099197237739736,True,no,rounds chosen on an inner held split of the training fold (notebook code),False,S42,True,
+wg_oof_stack_reference,wg,78.49335904687794,0.435135772098441,35.88086298714377,True,n/a,stack output (not a base model),True,S42,False,stack output
+wg_raw_catboost,wg,50.806905505320664,0.3628669055362561,23.425799240965812,True,no,rounds chosen on an inner held split of the training fold (notebook code),False,S42,True,
+wg_raw_lightgbm,wg,22.22295643648004,0.436357900007857,10.658057627805738,True,no,rounds chosen on an inner held split of the training fold (notebook code),False,S42,True,
+wg_raw_xgboost,wg,29.445335987906084,0.3795262508171343,13.93179618757849,True,no,rounds chosen on an inner held split of the training fold (notebook code),False,S42,True,
+sd_raw_cat,sd,6.444507755017578,2.164236947960201,3.786081041364796,,unknown,raw_* GBDTs: rounds not documented,False,weak,False,early stopping not established
+sd_raw_lgb,sd,3.6276337305225743,2.315860424990654,2.593911883715791,,unknown,raw_* GBDTs: rounds not documented,False,weak,False,early stopping not established
+sd_raw_xgb,sd,7.994779243887866,0.7699505711732701,4.483568811652277,,unknown,raw_* GBDTs: rounds not documented,False,S42,False,early stopping not established
+sd_tabpfn_100k,sd,47.87865160520386,0.7558630588698835,22.237651894325612,,no,GLM / TabPFN (no training loop),False,S42,True,
+sd_tabpfn_50k,sd,109.40747993771647,0.6100078581018352,49.53431008493786,,no,GLM / TabPFN (no training loop),False,S42,True,
+sd_v4_cat_tuned,sd,52.610653128274066,0.4774046652497673,24.26821132974902,,no,README: fixed rounds,False,S42,True,
+sd_v4_lgb_h10,sd,23.873507522387253,0.4960371236930978,11.54392385461419,,no,README: fixed rounds,False,S42,True,
+sd_v4_lgb_tuned,sd,26.80005369698829,0.5667372809902591,12.880772537282938,,no,README: fixed rounds,False,S42,True,
+sd_v4_xgb_tuned,sd,19.112503837985127,0.5901509634478502,9.444218615882592,,no,README: fixed rounds,False,S42,True,
+sd_v5_glm,sd,14.8240013087506,0.6829263858324475,7.529082329676109,,no,GLM / TabPFN (no training loop),False,S42,True,
+sd_v6_gb_lgb,sd,1.2150310195475464,0.8275906381341901,1.5258685054745507,,n/a,10-fold member (README),False,weak,False,10-fold
+sd_v6_gb_xgb,sd,1.1280744462455352,0.7531174099613376,1.4555681773822744,,n/a,10-fold member (README),False,weak,False,10-fold
+sd_v6_glm10,sd,1.228396019876028,0.7779633531269997,1.546192123874074,,n/a,10-fold member (README),False,weak,False,10-fold
+mk_gpt2,mk,27.024677108997135,0.42207642152391806,12.775426154840488,True,no,"language model, fixed epochs (README / lm_member.py)",False,S42,True,
+mk_stack_v10,mk,148.44530187898712,0.47710902345789225,66.82114191456859,True,n/a,stack output (not a base model),True,S42,False,stack output
+mk_tabpack,mk,273.67369415141854,0.35693691301792957,122.42493250348468,True,no,inner 20% split of outer-rest selects checkpoints (provenance.json),False,S42,True,
+ax_glm_boost,ax,31.23521870436007,0.52135724455281,14.958715357971403,,yes,"megayak GLM-boost recipe (eval_set=(Xb, yb) + early_stopping)",False,S42,False,early-stopped / epoch-selected on scored fold
+ax_glm_boost_raw,ax,44.98236923824407,0.5010806425773597,21.08413247451066,,yes,"megayak GLM-boost recipe (eval_set=(Xb, yb) + early_stopping)",False,S42,False,early-stopped / epoch-selected on scored fold
+ax_glm_boost_xgb,ax,15.805300703683843,0.5399677056348569,8.099937404768188,,yes,"megayak GLM-boost recipe (eval_set=(Xb, yb) + early_stopping)",False,S42,False,early-stopped / epoch-selected on scored fold
+ax_glm_gen,ax,16.381959671805784,0.5158801035946942,8.35381516986593,,no,GLM,False,S42,True,
+our_v17_glm_lgb10,our,0.8626343106558778,0.9716285925670232,0.5801317457266286,,n/a,10-fold member,False,weak,False,10-fold
+our_v17b_glm_lgb10_s100,our,1.2253836039524737,0.9989898479982304,0.726475361850423,,n/a,10-fold member,False,weak,False,10-fold
+our_v28_glm_xgb10_gpu,our,1.3252631903020424,1.003673067492161,0.8572279753890578,,n/a,10-fold member,False,weak,False,10-fold
+our_v19_sparse_glm_10f,our,0.7347045154867082,1.1573720695839103,0.5345971360614783,,n/a,10-fold member,False,weak,False,10-fold
+our_v16_glm_lgb,our,1.157300264997473,0.9938726279333886,0.7035772688510863,,yes,early stopping on the scored fold (v16_glm_boost.py / p2_models.py / v50_realmlp_fp.py),False,weak,False,early-stopped / epoch-selected on scored fold
+our_v50_realmlp_fp,our,6.921948525978265,1.1149248534231126,3.269610971291398,,yes,early stopping on the scored fold (v16_glm_boost.py / p2_models.py / v50_realmlp_fp.py),False,S42,False,early-stopped / epoch-selected on scored fold
+our_v42_digit_attn,our,4.540859130190241,0.22876607696967513,3.3171098972640136,,no,inner holdout of the training fold,False,S42,True,
+our_v11_ebm,our,1.0086092927401822,0.9712071211872882,0.630648452638556,,no,spline GLM / EBM / LM with fixed epochs,False,weak,True,
+our_v22_lgb4_raw,our,0.798993485113136,1.1522232481323322,0.5624044861376326,,yes,early stopping on the scored fold (v16_glm_boost.py / p2_models.py / v50_realmlp_fp.py),False,weak,False,early-stopped / epoch-selected on scored fold
+our_v10_spline_logreg,our,1.255474919963558,0.8614977159634869,0.7600925295723882,,no,spline GLM / EBM / LM with fixed epochs,False,weak,True,
+our_v28_glm_only,our,0.8679359906507551,1.0288892486599883,0.6149103047085789,,n/a,10-fold member,False,weak,False,10-fold
+our_v25_gpt2,our,0.6297337643485915,0.38082974776635575,1.2882163167474996,,no,spline GLM / EBM / LM with fixed epochs,False,weak,True,
+our_v34_glm_lgb10_tree73,our,0.9989202038790556,0.9958295840530694,0.6483120401709005,,n/a,10-fold member,False,weak,False,10-fold
+our_v39_pl10_lgb_tree73,our,0.7487145775664037,1.0816635538314419,0.5487849616635818,,n/a,10-fold member,False,weak,False,10-fold
+our_v40_r2_pl10_xgb_gpu,our,0.9455653660113729,1.0991531509973784,0.6070045360130648,,n/a,10-fold member,False,weak,False,10-fold
+our_v46_ftt_plr,our,1.9519173967425452,0.2960578356418927,1.7158769210287756,,no,inner holdout of the training fold,False,weak,True,
+our_v54_tabm_fp,our,32.789054521533,1.286539614402987,14.711078079262823,,no,inner holdout of the training fold,False,S42,True,

@@ -29,8 +29,14 @@ Rules for every Kaggle Playground (and similar tabular) competition, learned the
 ## Stacking
 
 12. **Provenance-check every public member** row by row: same fold split, no 10-fold members, no early stopping on the scored fold. Other-split members leak into the stacker's CV and into anything fitted on OOF (distillation, zones, blends).
-13. **Stacker:** logistic regression on rank-logit (or probit-rank) members, averaged over a grid of C, solved exactly; plus pairwise forward selection with a bootstrap check over many seeds; blend the two. Group-penalise families of near-duplicates.
+    - *Confirmed by experiment (S6E11 E2):* the clean pool (69 of 225 members) had 65e-5 **lower** CV and a lower public score, yet 14e-5 **higher** private than the leaky pool. A leaky pool's CV can be wrong by ~8e-4, and the public board can agree with it. Never compare a clean pool's CV with a leaky pool's; clean first, then compare.
+    - What to look for in the code: `eval_set=[(X_valid_fold, y_valid_fold)]` with early stopping (the common public GBDT recipe); neural nets given the scored fold as `X_val` (pytabkit RealMLP keeps the best epoch by default, `use_best_epoch=True`, even with `use_early_stopping=False`); stack outputs used as members. GLMs and EBMs (internal validation split) are safe by construction.
+    - Check every shipped fold-id file against your split as a partition, and run a fold-signature test (variance of per-fold OOF means vs. a control split) on members without one.
+13. **Stacker:** logistic regression on rank-logit (or probit-rank) members, solved to convergence (check the gradient). Group-penalise families of near-duplicates.
+    - *Tested (S6E11 E2/E3):* averaging over a C grid gave nothing over the best single C (-0.9e-5, noise). Pairwise forward selection with a strict bootstrap check stopped at 4-5 members and lost to the logistic stacker (alone -15e-5; 65/35 blend -3.5e-5 CV, -13e-5 private). Try them, but only keep them if they pass the gate.
+    - Do not use a least-squares stacker (non-negative ridge / NNLS) for a rare binary target. It is a corner-solution trap, not a bug: S6E11 scored 0.939. If you need non-negative weights, use a logistic loss.
 14. **Zero-target zones must be derived inside each fold.** Thresholds found on the full training set and "validated" on it are in-sample. Keep only zones that stay pure in every fold (S6E11: one narrow zone survived; the wide public zones lost ~30e-5 in-fold).
+    - *Confirmed by experiment (S6E11 E1):* the wide zones read +5.2e-5 in-sample but scored 0 on private; derived in-fold they lose 34.5e-5. The narrow zone (`mrs < 12.8`, pure in every fold) passed the gate at +2.5e-5 and gained +3e-5 on private.
 
 ## The public leaderboard
 

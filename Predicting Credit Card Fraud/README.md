@@ -20,6 +20,21 @@ External original dataset (CC0-1.0, 20k rows): https://www.kaggle.com/datasets/u
 - **Selected `2/2`:** `v55_wide_fp_stack` (public `0.95291`, private **`0.94948`**, counted) and `submission_b504_wide05.csv` (public `0.95681`, private `0.94674`: a public-LB-fitted file that lost its whole lead).
 - Best private file we made: `blend_z14_60_v52_40.csv` (`0.94956`, not selected); `submission_best_z14.csv` scored `0.94953`. Full table and analysis: [HANDOVER.md](HANDOVER.md) section 9. **What we could have done better, compared with the published solutions: [POSTMORTEM.md](POSTMORTEM.md).**
 
+## Late submissions (after the close: scored, not ranked)
+
+Each experiment tests one [POSTMORTEM](POSTMORTEM.md) lesson. It is judged first by CV with the gate in `late_gate.py`, written before any run: beat a control, better on >= 4/5 folds, paired-bootstrap 95% lower bound > 0, and the same on a second split (seed 7). Files are submitted only to record whether CV predicted private. Nothing is chosen by private score. CV = stacker OOF AUC on `StratifiedKFold(5, shuffle=True, 42)`.
+
+| File | Experiment | CV (S42) | CV (S7) | Gate | Public | Private |
+|---|---|---|---|---|---|---|
+| `v55_wide_fp_stack` (reference) | 225 members, Z1-Z4 zones from the full train set (in-sample) | 0.952743 | 0.952759 | - | 0.95291 | 0.94948 |
+| `e1a_v55_nozones` | E1 (a): v55 rebuilt exactly, no zones | 0.952691 | 0.952708 | baseline | 0.95287 | 0.94948 |
+| `e1b_v55_mrs128` | E1 (b): only `merchant_risk_score < 12.8` | 0.952716 | 0.952732 | PASS vs (a) | 0.95290 | 0.94951 |
+| (not submitted) | E1 (c): Z1-Z4 shapes re-derived inside each training fold | 0.952346 | 0.952256 | FAIL (-34.5e-5) | - | - |
+| `e2_clean_cbag` | E2: provenance-clean pool (69 of 225 members), LogReg C-bag, exact solver, + mrs<12.8 | 0.952068 | 0.952121 | vs v55: FAIL (v55's CV is leaky) | 0.95222 | **0.94962** |
+| `e3_laps_blend` | E3: pairwise forward selection (16 seeds) 65/35 with E2 | 0.952033 | 0.952084 | FAIL vs E2 | 0.95220 | 0.94949 |
+
+`e2_clean_cbag` is the best private file of the whole project (+0.00014 over the counted v55; equal to the 41st-place finalist). Its CV is 65e-5 *below* v55 and its public score is lower too: v55's CV and public were both lifted by members that early-stopped on the fold they are scored on. Scripts: `e1_zones.py`, `e2_provenance.py` (member audit, `analysis/late/e2_provenance.csv`), `e2_stack.py`, `e3_laps.py`; logs `logs_e1.log`, `logs_e2*.log`, `logs_e3.log`.
+
 ## Iterations (shared Stratified 5-fold / 10-fold CV, seed 42)
 
 | Version | Script | Change | CV AUC | Public LB |
