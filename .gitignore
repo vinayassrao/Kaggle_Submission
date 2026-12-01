@@ -34,3 +34,6 @@ Predicting Credit Card Fraud/ref_notebooks/
 # Generalist Gaming Agent: local run artifacts (game frames, videos, traces)
 Generalist Gaming Agent/gga_eval/runs/
 !Predicting Credit Card Fraud/submissions/e2_clean_cbag.csv
+Predicting Credit Card Fraud/e5_lm/out/
+Predicting Credit Card Fraud/e5_lm/ckpt/
+Predicting Credit Card Fraud/e5_lm/cache*.npz

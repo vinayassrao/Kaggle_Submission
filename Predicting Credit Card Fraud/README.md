@@ -33,6 +33,7 @@ Each experiment tests one [POSTMORTEM](POSTMORTEM.md) lesson. It is judged first
 | `e2_clean_cbag` | E2: provenance-clean pool (69 of 225 members), LogReg C-bag, exact solver, + mrs<12.8 | 0.952068 | 0.952121 | vs v55: FAIL (v55's CV is leaky) | 0.95222 | **0.94962** |
 | `e3_laps_blend` | E3: pairwise forward selection (16 seeds) 65/35 with E2 | 0.952033 | 0.952084 | FAIL vs E2 | 0.95220 | 0.94949 |
 | (not submitted) | E4: E2 + 24 group-average columns from 48 clean GBDT variants (`e4_gbdt_bank.py`, `e4_stack.py`) | 0.952090 | 0.952168 | FAIL vs E2 (+2.2e-5, 3/5 folds, CI spans 0; beats the copy control) | - | - |
+| (not submitted) | E5a: E2 + replica GPT-2 trained only on the 20k original rows (60 epochs: overfit, AUC 0.690 alone) | 0.952061 | 0.952119 | FAIL vs E2 | - | - |
 
 `e2_clean_cbag` is the best private file of the whole project (+0.00014 over the counted v55; equal to the 41st-place finalist). Its CV is 65e-5 *below* v55 and its public score is lower too: v55's CV and public were both lifted by members that early-stopped on the fold they are scored on. Scripts: `e1_zones.py`, `e2_provenance.py` (member audit, `analysis/late/e2_provenance.csv`), `e2_stack.py`, `e3_laps.py`, `e4_gbdt_bank.py`, `e4_stack.py`; logs `logs_e1.log`, `logs_e2*.log`, `logs_e3.log`.
 
