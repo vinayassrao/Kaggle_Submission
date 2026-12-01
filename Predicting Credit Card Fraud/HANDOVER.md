@@ -1,4 +1,4 @@
-# Handover: Predicting Credit Card Fraud (S6E11), final day
+# Handover: Predicting Credit Card Fraud (S6E11), final day and outcome
 
 State as of **30 Nov 2026, 12:45 IST**. The competition closes **30 Nov 2026, 23:59 UTC (1 Dec 2026, 05:29 IST)**.
 
@@ -103,3 +103,37 @@ Gate: the same 3 x 5-fold splits (StratifiedKFold seeds 43/44/45), Z1-4 applied.
 Picks stay **v55_wide_fp_stack** (main, honest) + **submission_b504_wide05.csv** (second ticket). 0 of the 5 allowed submissions used today.
 - No candidate passed the gate, so a "v60 from everything that passed" is v55 itself, already submitted (0.95291).
 - v58 is the only stack with a higher nested CV. Its split-by-split gain over v55 is consistent (+0.000013 / +0.000016 / +0.000019 at C 0.008), but it is about 1/60 of the private-LB AUC sampling noise (~1e-3 on ~240k rows), and v58 ranks the test rows almost exactly like v55 (Spearman 0.99997). Submitting it would only measure public noise, and swapping picks has an expected effect of ~0. The gate rule decides: keep v55.
+
+## 9. Private LB outcome (competition closed 1 Dec 2026, 05:29 IST)
+
+**Final rank: #161 of 3,768 teams (top 4.3%), private AUC 0.94948** (from `v55_wide_fp_stack`), up 215 places from the final public rank. Winner: 0.95019 private (up 848 places from public).
+
+### Our submissions, private vs public
+
+| Submission | Kind | Public | Private | Selected |
+|---|---|---|---|---|
+| `blend_z14_60_v52_40.csv` | honest blend | 0.95287 | **0.94956** (best of ours) | no |
+| `submission_best_z14.csv` | honest wide stack (fork) | 0.95301 | 0.94953 | no (swapped out 30 Nov) |
+| `blend_z14_75_v44_25.csv` | honest blend | 0.95286 | 0.94953 | no |
+| `v55_wide_fp_stack` | honest wide stack (ours) | 0.95291 | **0.94948** | **yes (counted)** |
+| `v52_wide_fp.csv` | honest wide stack | 0.95246 | 0.94940 | no |
+| `v53_no_pl_wide_fp.csv` | honest wide stack | 0.95236 | 0.94937 | no |
+| `v51_stack.csv` / `v49_stack.csv` / `v44_stack.csv` | narrow stacks | 0.95170 / 0.95174 / 0.95174 | 0.94887 / 0.94886 / 0.94884 | no |
+| `v50_realmlp_fp.csv` | single model | 0.95064 | 0.94753 | no |
+| `blend_b504_85_v44_15.csv` | public-LB-fitted blend | 0.95652 | 0.94748 | no |
+| `submission_b504_wide05.csv` | public-LB-fitted (board model) | **0.95681** | **0.94674** | yes |
+
+### Was the ceiling call right?
+
+- **Yes.** Every honest stack fell by about 0.0034 from public to private (the private 80% is simply harder) and kept its order. The public-LB-fitted files fell about 3x as far: b504 lost 0.01007 and finished 0.00274 *below* v55. Its public lead was entirely public-row fitting.
+- **The public top collapsed.** Jason Seol, public #1 at 0.97051, finished **#1907** (0.94555). Dharun MK (public 0.96937) finished #190 (0.94945), below us. goodpjw2008, the author of the board model, finished #116 (0.94952) with an honest file, not the board file.
+- **The swap from best_z14 to v55 was a coin flip that landed against us.** z14 scored 0.94953 private vs v55's 0.94948 (+0.00005). That is inside sampling noise (~1e-3), but the field is so tightly packed that 0.00005 is worth roughly 45-50 places (goodpjw2008 is #116 at 0.94952). The best file we ever made (`blend_z14_60_v52_40`, 0.94956) was never selected; its public score (0.95287) gave no hint of that.
+- **Gap to the winner: 0.00071 private AUC.** Not reachable by adding more members to our pool: the final-day tests (sections 6-7) show the pool was saturated.
+
+### Takeaways for future Playground competitions
+
+1. Trust nested CV and ignore public-LB jumps that CV does not back. That rule moved us +215 places while public-LB-fitted teams fell hundreds or thousands.
+2. Between near-tied honest candidates, prefer the one with a clean, matching CV record. When two are within noise, the choice is a coin flip; do not expect to call it.
+3. Average near-tied honest stacks (a simple rank blend) rather than picking one: the blend was our best private file.
+
+The comparison with the published solutions, and what to do differently, is in [POSTMORTEM.md](POSTMORTEM.md).

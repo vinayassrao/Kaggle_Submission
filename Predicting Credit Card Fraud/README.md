@@ -14,13 +14,11 @@ python -m pip install pandas scikit-learn lightgbm xgboost catboost imbalanced-l
 Download the competition data from https://www.kaggle.com/competitions/playground-series-s6e11/data into `data/` (`train.csv`, `test.csv`, `sample_submission.csv`).
 External original dataset (CC0-1.0, 20k rows): https://www.kaggle.com/datasets/uditjain13/credit-card-fraud-detection-2026 → `orig_20k/credit_card_fraud_2026.csv` (explicitly allowed under Rules Section 2.6a/b). Run scripts from this folder.
 
-## Leaderboard & Selected Final Submissions (`2/2`)
+## Final Result
 
-- **Public standing (`Anaya Rao`, 30 Nov):** #322 at `0.95681`. About 100 teams are tied at `0.95687`, a public notebook fitted to public-leaderboard scores; expect a large shake-up on the private leaderboard. See [HANDOVER.md](HANDOVER.md).
-- **Selected `2/2` final submissions:**
-  1. `v55_wide_fp_stack` — **`0.95291` Public LB**, 15-fold nested CV **`0.95275`** (225-model honest wide stack: 208 public CC0 OOF banks + 17 own models, `lr_C0.01` + `Z1–Z4`). Main pick.
-  2. `submission_b504_wide05.csv` — **`0.95681` Public LB** (Fork V1: `0.95 * goodpjw2008 board model + 0.05 * wide stack` + `Z1–Z4`). Second ticket; its public gain comes from public-leaderboard fitting.
-- `submission_best_z14.csv` (`0.95301` Public LB) was the previous honest pick; it was replaced by `v55_wide_fp_stack` on 30 Nov (public scores tied, v55 has the larger pool and the higher CV).
+- **Private leaderboard: #161 of 3,768 teams (top 4.3%), private AUC `0.94948`** with `v55_wide_fp_stack`, up 215 places from the public leaderboard. The public top collapsed (public #1 at 0.97051 finished #1907); honest, CV-backed stacks held their order.
+- **Selected `2/2`:** `v55_wide_fp_stack` (public `0.95291`, private **`0.94948`**, counted) and `submission_b504_wide05.csv` (public `0.95681`, private `0.94674`: a public-LB-fitted file that lost its whole lead).
+- Best private file we made: `blend_z14_60_v52_40.csv` (`0.94956`, not selected); `submission_best_z14.csv` scored `0.94953`. Full table and analysis: [HANDOVER.md](HANDOVER.md) section 9. **What we could have done better, compared with the published solutions: [POSTMORTEM.md](POSTMORTEM.md).**
 
 ## Iterations (shared Stratified 5-fold / 10-fold CV, seed 42)
 
@@ -85,7 +83,8 @@ Key milestone submissions are committed under `submissions/` (`v4`, `v7`, `v15`,
 
 ## Reports & Guide
 
-- [HANDOVER.md](HANDOVER.md): **final-day state** — the 2/2 picks and why, the honest CV ceiling (~0.9527) versus public-leaderboard fitting, the final-day gated experiments (v57–v59c, none beat v55) and the 20k multi-column match test (no leak).
+- [POSTMORTEM.md](POSTMORTEM.md): **what to do differently**, from the 2nd- and 41st-place write-ups and the forum (the false ceiling, wide zones, leaky members, missing model families, stacking, final selection), plus the late-submission experiment list.
+- [HANDOVER.md](HANDOVER.md): **final-day state and private outcome** (section 9: private vs public for every submission, the shake-up, takeaways) — the 2/2 picks and why, the honest CV ceiling (~0.9527) versus public-leaderboard fitting, the final-day gated experiments (v57–v59c, none beat v55) and the 20k multi-column match test (no leak).
 - [PHASE5_REPORT.md](PHASE5_REPORT.md): **Latest summary (`v33`–`v53`)**, strategy reset, `20k` generator rule recovery, Fork V1 reproduction (`0.95681` / `0.95301`), `1M` fingerprint A/B proof (`v50_realmlp_fp +0.00125 LB`), `v52_wide_fp` (`0.95246` LB), and final `2/2` Kaggle picks.
 - Earlier phase reports: [RUNBOOK_REPORT.md](RUNBOOK_REPORT.md) (`v1–v15`), [PHASE2_REPORT.md](PHASE2_REPORT.md) (`v16–v23`), [PHASE3_REPORT.md](PHASE3_REPORT.md) (`v24–v30`), [PHASE4_REPORT.md](PHASE4_REPORT.md) (`P4.0–v32`), [DIAGNOSTICS_REPORT.md](DIAGNOSTICS_REPORT.md), and [KAGGLE_RUN_INSTRUCTIONS.md](KAGGLE_RUN_INSTRUCTIONS.md).
 - [guide/Credit_Card_Fraud_Beginner_Guide.md](guide/Credit_Card_Fraud_Beginner_Guide.md): a beginner's walkthrough of the iterations, dataset Q&A, and "Terms and techniques" (24 diagrams **embedded inside the file**). Rebuild with `python guide/build/build_guide.py` from `guide/build/guide_source.md`.

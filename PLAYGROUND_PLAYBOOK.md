@@ -1,0 +1,53 @@
+# Playground Playbook
+
+Rules for every Kaggle Playground (and similar tabular) competition, learned the hard way. Read before starting; re-read before choosing final submissions. Each rule links to the post-mortem that produced it.
+
+## Day 1: validation before models
+
+1. **Use the community's fold split from the start.** Check the forum for the split most public OOF files use (S6E11: `StratifiedKFold(5, shuffle=True, random_state=42)` on the target, in file order). Save the fold ids to a file and never change them. Public OOF/test files built on that split become free, leak-free stack members.
+2. **Run an adversarial validation** (train vs test AUC). If ~0.5, CV is a reliable guide.
+3. **Write the improvement rule down before any experiment**, and apply it to every change:
+   - beats a **copy control** (add a near-duplicate of an existing member; that alone reads a few e-6 to e-5);
+   - better on at least 4 of 5 folds;
+   - positive in a paired bootstrap (95%);
+   - holds on a **second split** (e.g. seed 7) for anything fitted on OOF (stackers, zones, blends).
+4. **Keep a run log** (one row per change: what changed, OOF, fold scores, public if submitted, keep/drop).
+
+## Data
+
+5. **Look for the generator's fingerprints.** Synthetic Playground data repeats exact values and digit patterns with their own target rates. In-fold target encoding of exact values and digits, then a GLM, then 2–4-leaf trees on top, beat every deep model family in S6E11.
+6. **Find out how the data was generated.** If rows were written by a language model label-first (GReaT-style), label-first LMs approximate the ideal scorer; that decides which families are worth training.
+7. **Use an original dataset as features, not rows.** Recovered rules and value matches helped (+0.0019 private); appending original rows to training hurt others.
+8. **Test leak hypotheses directly** (e.g. multi-column exact matching) before building on them.
+
+## Models
+
+9. **Price a family before training more of it.** Measure what the 1st, 2nd, 3rd member of a family add to the stack; stop when the curve flattens.
+10. **Diversity beats strength.** A slightly weaker member with low rank correlation to the stack is worth more than another strong, similar one. Families that paid off in S6E11: GLM-boost, label-first LMs (including a "replica" LM trained only on the original data), self-supervised transformers pretrained on train + test, many cheap GBDTs folded into group-average columns, target encodings at several smoothing strengths.
+11. **"The stack stopped improving" means the pool is saturated, not the data.** Change the kind of model before concluding there is a ceiling.
+
+## Stacking
+
+12. **Provenance-check every public member** row by row: same fold split, no 10-fold members, no early stopping on the scored fold. Other-split members leak into the stacker's CV and into anything fitted on OOF (distillation, zones, blends).
+13. **Stacker:** logistic regression on rank-logit (or probit-rank) members, averaged over a grid of C, solved exactly; plus pairwise forward selection with a bootstrap check over many seeds; blend the two. Group-penalise families of near-duplicates.
+14. **Zero-target zones must be derived inside each fold.** Thresholds found on the full training set and "validated" on it are in-sample. Keep only zones that stay pure in every fold (S6E11: one narrow zone survived; the wide public zones lost ~30e-5 in-fold).
+
+## The public leaderboard
+
+15. **The public board is a sanity check, not a target.** Public gaps under ~0.0005 are noise. Track the steady public − CV offset of honest files; a file far above that offset is fitted to the public rows.
+16. **Never fork, blend with or select "board model", "ladder" or "probe" notebooks**, or any public file whose score has no CV behind it. Read the notebook's own text: "measured on the public leaderboard only" means it will not survive private.
+17. **Watch the leaderboard's shape.** Hundreds of identical scores, or brand-new accounts at the top, signal copied public-fitted files.
+
+## Final selection
+
+18. **Choose finals by CV only.** Pick the best-CV honest stack, and as the second pick a *different* honest approach (or a rank-blend of near-tied honest stacks), never a public-fitted file.
+19. **Near-ties are coin flips; blend them instead of picking one.**
+20. **Lock the selection hours before the deadline.** No last-minute swaps on public scores.
+
+## Time
+
+21. **Start stacking in the first days**, with public OOF banks on the shared split, and spend the remaining time adding *different* members. Single-model polishing pays far less.
+22. **Keep docs light during the competition** (run log + README table); write reports and guides afterwards.
+
+---
+Source post-mortems: [Predicting Credit Card Fraud (S6E11)](Predicting%20Credit%20Card%20Fraud/POSTMORTEM.md).
