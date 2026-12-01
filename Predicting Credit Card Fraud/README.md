@@ -18,7 +18,9 @@ External original dataset (CC0-1.0, 20k rows): https://www.kaggle.com/datasets/u
 
 - **Private leaderboard: #161 of 3,768 teams (top 4.3%), private AUC `0.94948`** with `v55_wide_fp_stack`, up 215 places from the public leaderboard. The public top collapsed (public #1 at 0.97051 finished #1907); honest, CV-backed stacks held their order.
 - **Selected `2/2`:** `v55_wide_fp_stack` (public `0.95291`, private **`0.94948`**, counted) and `submission_b504_wide05.csv` (public `0.95681`, private `0.94674`: a public-LB-fitted file that lost its whole lead).
-- Best private file we made: `blend_z14_60_v52_40.csv` (`0.94956`, not selected); `submission_best_z14.csv` scored `0.94953`. Full table and analysis: [HANDOVER.md](HANDOVER.md) section 9. **What we could have done better, compared with the published solutions: [POSTMORTEM.md](POSTMORTEM.md).**
+- Best private file during the competition: `blend_z14_60_v52_40.csv` (`0.94956`, not selected); `submission_best_z14.csv` scored `0.94953`.
+- **After the close (late submission, unranked): `e2_clean_cbag` scored private `0.94962`**, the best file of the project: the same stack rebuilt from only the 69 provenance-clean members. See the Late submissions table below.
+- In-competition private table and analysis: [HANDOVER.md](HANDOVER.md) section 9. **What we could have done better, compared with the published solutions: [POSTMORTEM.md](POSTMORTEM.md).**
 
 ## Late submissions (after the close: scored, not ranked)
 
@@ -37,6 +39,10 @@ Each experiment tests one [POSTMORTEM](POSTMORTEM.md) lesson. It is judged first
 | (not submitted) | E5b: the same replica trained 8 epochs (AUC 0.931 alone), scored on Kaggle T4 | 0.952070 | 0.952125 | FAIL vs E2 (+0.2e-5, below the copy control +1.4e-5) | - | - |
 
 `e2_clean_cbag` is the best private file of the whole project (+0.00014 over the counted v55; equal to the 41st-place finalist). Its CV is 65e-5 *below* v55 and its public score is lower too: v55's CV and public were both lifted by members that early-stopped on the fold they are scored on. Scripts: `e1_zones.py`, `e2_provenance.py` (member audit, `analysis/late/e2_provenance.csv`), `e2_stack.py`, `e3_laps.py`, `e4_gbdt_bank.py`, `e4_stack.py`; logs `logs_e1.log`, `logs_e2*.log`, `logs_e3.log`.
+
+**Status (late experiments closed for now):** E1-E5 are done; E4 and E5 failed the gate and were not submitted.
+
+> **Parked for later (we will look at it when we have time):** E6, a self-supervised transformer pretrained on train + test (masked values) and then fine-tuned (2nd place's largest single gain, +7e-5; takes days), and the E5 label-last / label-anywhere LM variants. Run them on the provenance-clean E2 pool under the same gate (`late_gate.py`).
 
 ## Iterations (shared Stratified 5-fold / 10-fold CV, seed 42)
 
@@ -97,12 +103,12 @@ Each experiment tests one [POSTMORTEM](POSTMORTEM.md) lesson. It is judged first
 `analysis.py` answers the original dataset's questions: feature importance, PR-AUC (0.514) and threshold tuning, AI-scam detection, authentication (`analysis_results.txt`).
 `tune_lightgbm.py` is the settings search behind v4 (`tune_lightgbm_results.txt`).
 
-Key milestone submissions are committed under `submissions/` (`v4`, `v7`, `v15`, `v23`, `v30`, `v31`, `v32`, `v44`, `v50`, `v52`, `v53`). Large raw datasets (`data/`, `orig_20k/`), OOF shards (`oof/`, `parts/`, `parts_v37/`, `keys_cache.npz`), and downloaded third-party model banks (`fork_v1_out/`, `pub_banks/`) are excluded in `.gitignore`.
+Key milestone submissions are committed under `submissions/` (`v4`, `v7`, `v15`, `v23`, `v30`, `v31`, `v32`, `v44`, `v50`, `v52`, `v53`, `e2_clean_cbag`). Large raw datasets (`data/`, `orig_20k/`), OOF shards (`oof/`, `parts/`, `parts_v37/`, `keys_cache.npz`), and downloaded third-party model banks (`fork_v1_out/`, `pub_banks/`) are excluded in `.gitignore`.
 
 ## Reports & Guide
 
-- [POSTMORTEM.md](POSTMORTEM.md): **what to do differently**, from the 2nd- and 41st-place write-ups and the forum (the false ceiling, wide zones, leaky members, missing model families, stacking, final selection), plus the late-submission experiment list.
+- [POSTMORTEM.md](POSTMORTEM.md): **what to do differently**, from the 2nd- and 41st-place write-ups and the forum (the false ceiling, wide zones, leaky members, missing model families, stacking, final selection), plus the late-submission experiment list. Section 5 holds the late-submission results (E1-E5) and the parked E6.
 - [HANDOVER.md](HANDOVER.md): **final-day state and private outcome** (section 9: private vs public for every submission, the shake-up, takeaways) — the 2/2 picks and why, the honest CV ceiling (~0.9527) versus public-leaderboard fitting, the final-day gated experiments (v57–v59c, none beat v55) and the 20k multi-column match test (no leak).
 - [PHASE5_REPORT.md](PHASE5_REPORT.md): **Latest summary (`v33`–`v53`)**, strategy reset, `20k` generator rule recovery, Fork V1 reproduction (`0.95681` / `0.95301`), `1M` fingerprint A/B proof (`v50_realmlp_fp +0.00125 LB`), `v52_wide_fp` (`0.95246` LB), and final `2/2` Kaggle picks.
 - Earlier phase reports: [RUNBOOK_REPORT.md](RUNBOOK_REPORT.md) (`v1–v15`), [PHASE2_REPORT.md](PHASE2_REPORT.md) (`v16–v23`), [PHASE3_REPORT.md](PHASE3_REPORT.md) (`v24–v30`), [PHASE4_REPORT.md](PHASE4_REPORT.md) (`P4.0–v32`), [DIAGNOSTICS_REPORT.md](DIAGNOSTICS_REPORT.md), and [KAGGLE_RUN_INSTRUCTIONS.md](KAGGLE_RUN_INSTRUCTIONS.md).
-- [guide/Credit_Card_Fraud_Beginner_Guide.md](guide/Credit_Card_Fraud_Beginner_Guide.md): a beginner's walkthrough of the iterations, dataset Q&A, and "Terms and techniques" (24 diagrams **embedded inside the file**). Rebuild with `python guide/build/build_guide.py` from `guide/build/guide_source.md`.
+- [guide/Credit_Card_Fraud_Beginner_Guide.md](guide/Credit_Card_Fraud_Beginner_Guide.md): a beginner's walkthrough of the iterations, dataset Q&A, and "Terms and techniques" (27 diagrams **embedded inside the file**; Part B6 covers v54-v59, the private result and the late experiments E1-E5). Rebuild with `python guide/build/build_guide.py` from `guide/build/guide_source.md`.

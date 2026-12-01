@@ -58,4 +58,4 @@ Rules for every Kaggle Playground (and similar tabular) competition, learned the
 22. **Keep docs light during the competition** (run log + README table); write reports and guides afterwards.
 
 ---
-Source post-mortems: [Predicting Credit Card Fraud (S6E11)](Predicting%20Credit%20Card%20Fraud/POSTMORTEM.md).
+Source post-mortems: [Predicting Credit Card Fraud (S6E11)](Predicting%20Credit%20Card%20Fraud/POSTMORTEM.md). Rules 10, 12, 13 and 14 were tested with late submissions there (section 5); open item for later: E6, a self-supervised transformer pretrained on train + test.

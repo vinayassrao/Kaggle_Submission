@@ -1,5 +1,7 @@
 # Runbook implementation report: Kaggle Playground S6E11
 
+> **Update, 1 Dec 2026:** final result #161 of 3,768 (private 0.94948). Late experiments E1-E5 and the best file of the project (`e2_clean_cbag`, private 0.94962): see [README.md](README.md) "Late submissions" and [POSTMORTEM.md](POSTMORTEM.md) section 5. Parked for later: E6 (self-supervised transformer).
+
 > **Historical Phase 1 Snapshot (`v1–v15`):** See [README.md](README.md) and [PHASE5_REPORT.md](PHASE5_REPORT.md) for subsequent phases (`v16–v53`), `20k` generator recovery, and live Public LB scores (`0.95681` / `0.95301` / `0.95246`).
 
 Everything below was run on the same folds, `StratifiedKFold(5, shuffle=True, random_state=42)`, and summarised from artifacts on disk. Fold numbering is 0 to 4. "Concat" = AUC of the concatenated raw OOF probabilities. "Std-logit" = AUC of the OOF after within-fold standardised log-odds (= within-fold rank AUC to 5 decimals here). PR-AUC = average precision on the concatenated OOF.

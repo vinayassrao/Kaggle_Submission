@@ -1,5 +1,7 @@
 # Diagnostics report: Kaggle Playground S6E11 (reply to the follow-up request)
 
+> **Update, 1 Dec 2026:** final result #161 of 3,768 (private 0.94948). Late experiments E1-E5 and the best file of the project (`e2_clean_cbag`, private 0.94962): see [README.md](README.md) "Late submissions" and [POSTMORTEM.md](POSTMORTEM.md) section 5. Parked for later: E6 (self-supervised transformer).
+
 All numbers come from code in this folder: `diagnostics.py` (sections 1.3, 3, 4.1 coverage, 4.3, 5) and `diag_te.py` (sections 1.3 TE rows, 4.1 importance, 4.2). Same 5 folds everywhere: `StratifiedKFold(5, shuffle=True, random_state=42)`.
 
 **Note (Updated 2026-11-28):** Section 2 (original `20k` dataset) was subsequently completed—see [PHASE5_REPORT.md](PHASE5_REPORT.md) and [README.md](README.md) for the recovered `20k` generator rule (`LogReg 0.94521`), `1M` synthesis fingerprints, and live Public LB verification (`0.95681` Fork V1, `0.95301` pure honest wide stack, `0.95246` `v52_wide_fp`, `+0.00125` `v50_realmlp_fp` LB delta).

@@ -1,5 +1,7 @@
 # Running v25 (GPT-2 generative classifier) on Kaggle's 2× T4 GPUs
 
+> **Update, 1 Dec 2026:** final result #161 of 3,768 (private 0.94948). Late experiments E1-E5 and the best file of the project (`e2_clean_cbag`, private 0.94962): see [README.md](README.md) "Late submissions" and [POSTMORTEM.md](POSTMORTEM.md) section 5. Parked for later: E6 (self-supervised transformer).
+
 The script is `kaggle_v25_gpt2.py` in this folder. It's self-contained and runs unchanged locally or on Kaggle.
 
 1. **Create the notebook:** on kaggle.com, open the competition https://www.kaggle.com/competitions/playground-series-s6e11 → **Code** → **New Notebook**.

@@ -1,5 +1,7 @@
 # Phase 4 code appendix: Kaggle Playground S6E11
 
+> **Update, 1 Dec 2026:** final result #161 of 3,768 (private 0.94948). Late experiments E1-E5 and the best file of the project (`e2_clean_cbag`, private 0.94962): see [README.md](README.md) "Late submissions" and [POSTMORTEM.md](POSTMORTEM.md) section 5. Parked for later: E6 (self-supervised transformer).
+
 Exact source of the Phase 4 scripts, generated from the files on disk. `kaggle_v25_gpt2.py` is stored locally byte-for-byte as the version running on Kaggle (Version #1), so it isn't repeated here.
 
 ## Answer to the `_full` vs `_test` pairing question

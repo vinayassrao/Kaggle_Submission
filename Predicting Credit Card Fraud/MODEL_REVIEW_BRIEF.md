@@ -1,5 +1,7 @@
 # Model review brief: Kaggle Playground S6E11 "Predicting Credit Card Fraud"
 
+> **Update, 1 Dec 2026:** final result #161 of 3,768 (private 0.94948). Late experiments E1-E5 and the best file of the project (`e2_clean_cbag`, private 0.94962): see [README.md](README.md) "Late submissions" and [POSTMORTEM.md](POSTMORTEM.md) section 5. Parked for later: E6 (self-supervised transformer).
+
 > **Historical Snapshot (`v4–v7` / early `0.9474` ceiling analysis):** For later iterations (`v33–v53`), recovered `20k` generator rules, and live Public LB breakthroughs (`0.95681` / `0.95301` / `0.95246`), see [README.md](README.md) and [PHASE5_REPORT.md](PHASE5_REPORT.md).
 
 **Purpose of this document:** a complete technical summary of my work so far, so that you can suggest concrete ways to raise the score. Please read it all, then answer the questions in the final section.

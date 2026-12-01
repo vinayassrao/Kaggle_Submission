@@ -65,6 +65,12 @@ Every important idea has two explanations:
 - B5.1 Pseudo-labeling and diverse neural models (`v34` to `v49`)
 - B5.2 Cracking the `0.95174` LB ceiling: Fork V1 (`0.95681` / `0.95301`), the `20k` rule, `v50_realmlp_fp`, and `v52_wide_fp`
 
+**Part B6: The finish, the private result, and the late experiments (`v54` to `v59`, `E1` to `E5`)**
+- B6.1 The final days
+- B6.2 The private leaderboard (#161 of 3,768)
+- B6.3 Late submissions: zones, provenance-clean stack, forward selection, GBDT bank, replica LM
+- B6.4 Parked for later (E6)
+
 15. The whole journey on one page
 16. Four questions answered with the model
 17. Submitting to Kaggle
@@ -81,6 +87,7 @@ Every important idea has two explanations:
 - C9 Combining models: ensembles, rank averaging, weight search, correlation
 - C10 Kaggle-specific: public vs private leaderboard, synthetic data
 - C11 Advanced techniques: gates, negative vs non-negative stack weights, vocabulary slicing, 10-fold CV, smoothing views, GPU, embeddings, digit CNN, generative classifier, calibration, WoE, digit keys, splines, EBM, GLM-boost, tiny trees, sparse GLM, MLP, refits, seed bagging, rank-logit stacking, hill climbing, zero-fraud zones
+- C12 Honest stacking (late experiments): provenance check, early stopping on the scored fold, fold-signature test, copy control, paired bootstrap, second split, C-bag and exact solver, pairwise forward selection, group-average columns, replica LM, in-fold zones, public-board fitting
 
 **Extras**
 18. Common mistakes and how to fix them
@@ -687,6 +694,82 @@ Passing all `73` keys directly to trees (`v34_tree73.py`, `0.95166`), adding GPU
 5. **Benchmark expensive ideas first.** The GPT-2 plan looked great on paper but would have taken about 114 hours on this laptop.
 6. **Always study external wide baselines and the source generator.** Optimizing a narrow `16`-model stack stalled at `0.95174` LB despite CV reaching `0.95207`. Auditing the `20k` dataset lifted `RealMLP` `+0.00125` LB (`v50`), and combining across genuinely diverse model authors (`v52_wide_fp` -> `0.95246` LB; `submission_best_z14` -> `0.95301` LB; `submission_b504_wide05` -> `0.95681` LB) broke the plateau.
 
+
+# Part B6: The finish, the private result, and the late experiments (`v54` to `v59`, `E1` to `E5`)
+
+## B6.1 The final days (`v54` to `v59`)
+
+> **Explain like I'm 5:** By the last week we had a huge team of 225 "voters" (models). Adding more voters, or a smarter way of counting the votes, stopped changing the answer. That is what "saturated" looks like.
+
+| Version | What it did | CV | Kept? |
+|---|---|---|---|
+| `v54_tabm_fp` | TabM (a batch of small MLPs trained together) on the `v50` fingerprint features, early stopping on a 10% holdout of the training fold | 0.94988 | member |
+| `v55_wide_fp_stack` | Logistic-regression stack of **225** members (208 public OOF banks + 17 ours), `C = 0.01`, Z1-Z4 zones | **0.95275** nested CV | **submitted** (public 0.95291) |
+| `v56` / `v57` | Third-round pseudo-labelled 10-fold XGBoost / LightGBM | 0.95178 / 0.95177 | members, stack +0.00001 |
+| `v58_wide_fp_stack` | 227 members | 0.95277 | gate FAIL (+0.000016 < spread) |
+| `v59` | Meta-learner search: C grid, non-negative ridge, hill climbing, LightGBM on logits | at best 0.95277 | all FAIL |
+
+The final picks were `v55` (honest) and a public notebook's "board model" blend (`b504`, public 0.95681), kept as a second ticket.
+
+## B6.2 The private leaderboard
+
+> **Explain like I'm 5:** The public leaderboard is a small practice quiz (20% of the test rows). The private one is the real exam (the other 80%). Kids who memorised the practice answers did great on the quiz and badly on the exam.
+
+- **Our rank: #161 of 3,768 (top 4.3%)**, private AUC **0.94948** with `v55`, up 215 places from public.
+- Every honest stack lost about 0.0034 from public to private and kept its order. The public-board-fitted file (`b504`) lost 0.0101 and finished 0.0027 *below* `v55`. Public #1 (0.97051) finished #1907.
+- What we could have done better is written up in [POSTMORTEM.md](../POSTMORTEM.md), compared with the 2nd- and 41st-place solutions.
+
+## B6.3 Late submissions: testing each lesson (`E1` to `E5`)
+
+After the close, Kaggle still scores new files (public and private, without a rank). We used that to test each post-mortem lesson. **Every experiment was judged by CV first**, with a gate written down before running it (`late_gate.py`): beat a *copy control*, improve at least 4 of 5 folds, pass a *paired bootstrap*, and hold on a *second split* (seed 7). Files were then submitted only to see whether CV had predicted private correctly.
+
+![CV vs private for the late files](images/26_late_cv_vs_private.png)
+
+**E1: zero-fraud zones (`e1_zones.py`).**
+> **Explain like I'm 5:** We drew boxes around areas where we had never seen fraud and said "nothing here is fraud". But we drew the boxes while looking at all the answers. When we redrew them without peeking at the answers we were tested on, the wide boxes caught real fraud.
+
+`v55` rebuilt exactly (nested CV 0.952754 reproduced). No zones: CV 0.952691. Only the narrow zone `merchant_risk_score < 12.8`: **0.952716, gate PASS**. Z1-Z4 re-derived inside each training fold: **0.952346 (-34.5e-5), FAIL**. Private: no zones 0.94948, narrow zone **0.94951**, Z1-Z4 0.94948. CV called it right: the wide zones' +5.2e-5 had been in-sample.
+
+**E2: the provenance-clean stack (`e2_provenance.py`, `e2_stack.py`).**
+> **Explain like I'm 5:** Some voters had secretly peeked at the exam questions they were graded on, so their practice scores looked better than they really were. We checked every voter's homework and kept only the 69 who never peeked. The team looked weaker on practice tests, but did better on the real exam.
+
+![Provenance audit](images/27_provenance_audit.png)
+
+126 of the 225 members had been *early-stopped on the fold they are scored on* (the most common public GBDT recipe, plus RealMLPs that keep their best epoch on that fold). Kept: 69. The stacker (logistic regression, averaged over C from 0.003 to 1, solved to a gradient of 1e-11) scored CV **0.952068**, 65e-5 *below* `v55`, and public 0.95222, also lower. Private: **0.94962**, the best file of the whole project (`v55`: 0.94948). The leak had made the old CV look about 8e-4 too good, and the public board agreed with it.
+
+**E3: pairwise forward selection (`e3_laps.py`).**
+> **Explain like I'm 5:** Instead of letting a referee weigh all 69 voters, we picked voters two at a time, only keeping a pair if it helped in almost every re-shuffle of the data.
+
+It always stopped at 4-5 voters. CV 0.952033 (worse than E2), gate FAIL; private 0.94949 (worse, as CV said).
+
+**E4: a bank of cheap GBDTs (`e4_gbdt_bank.py`, `e4_stack.py`).**
+> **Explain like I'm 5:** We trained 48 quick, slightly different tree models and grouped them into 24 small committees, each with one vote.
+
+48 clean XGBoost models (depth 1-4, three encoding smoothings, plain or GLM-started, 2 seeds) folded into 24 group-average columns. Added to E2: +2.2e-5 (second split +4.7e-5), better than the copy control, but only 3/5 folds: FAIL, not submitted. The weaker plain half carried the gain.
+
+**E5: a "replica" language model (`e5_lm/e5_replica_lm.py`, `e5_stack.py`).**
+> **Explain like I'm 5:** We taught a small GPT to write rows like the 20,000 original transactions, label first. Then we asked it, for each competition row, "is this more like a fraud row or a normal row?" Trained too long, it just memorised the 20,000 rows.
+
+60 epochs: AUC 0.690 alone (overfit). 8 epochs: **0.931** alone, but it added only +0.2e-5 to E2, below the copy control: FAIL. The pool already had two label-first LMs trained on the competition rows.
+
+| File | CV (S42) | Gate | Public | Private |
+|---|---|---|---|---|
+| `v55` (submitted) | 0.952743 | - | 0.95291 | 0.94948 |
+| `e1b` narrow zone | 0.952716 | PASS | 0.95290 | 0.94951 |
+| `e2` clean stack | 0.952068 | (vs leaky v55: FAIL) | 0.95222 | **0.94962** |
+| `e3` forward selection | 0.952033 | FAIL | 0.95220 | 0.94949 |
+| `e4`, `e5` | 0.952090, 0.952070 | FAIL | not submitted | |
+
+## B6.4 Parked for later
+
+> **When we have time:** E6, a transformer pretrained on train + test without labels (masked values) and then fine-tuned, was 2nd place's largest single gain (+7e-5). It takes days. The label-last and label-anywhere LM variants of E5 were also not run. Both are listed in [POSTMORTEM.md](../POSTMORTEM.md) section 5 and in "What to try next" below.
+
+**Three more lessons**
+
+7. **Clean the pool before trusting its CV.** A member tuned on the fold it is scored on makes the whole stack's CV, and even the public board, look better than it is.
+8. **Derive post-processing rules inside each fold.** A rule found on all the answers always looks good on those same answers.
+9. **Price a family on your own pool.** A model that was another team's best member can be redundant in yours.
+
 ---
 
 ## 16. Four questions answered with the model
@@ -1268,6 +1351,69 @@ A language model's output layer scores every word in its vocabulary at every pos
 
 ---
 
+
+## C12. Honest stacking (used in the late experiments)
+
+### Provenance check
+> **Explain like I'm 5:** Before you trust a friend's homework, check how they did it.
+
+For every stack member, establish which fold split it was built on (ideally by comparing the shipped fold ids row by row with yours), how many folds it used, and whether anything was chosen on the fold it is scored on. Keep only members that pass. In this project, 156 of 225 failed.
+
+### Early stopping on the scored fold
+> **Explain like I'm 5:** Stopping your practice exactly when your score on the real test is highest, while peeking at the real test.
+
+Most public GBDT notebooks pass the validation fold as `eval_set` and stop when its AUC stops improving. That fold's OOF score is then slightly optimistic. One member's bias is small, but a stacker built on 100+ such members inherits all of it: here the CV was too high by about 8e-4. Use an inner split of the *training* fold instead. pytabkit's RealMLP keeps the best epoch on any `X_val` you give it (`use_best_epoch=True`), even with `use_early_stopping=False`.
+
+### Fold-signature test
+> **Explain like I'm 5:** Each fold's model has its own "accent". If a member's scores have the accent of your folds, it was trained on your folds.
+
+Compute the variance of the per-fold mean OOF score, divided by what pure chance would give (an F statistic). Members trained fold by fold on your split show F much bigger than 1 on your folds and about 1 on an unrelated split (seed 7). Useful when a source ships no fold ids.
+
+### Copy control
+> **Explain like I'm 5:** Adding a photocopy of a voter should not help. If your new voter helps only as much as a photocopy, it adds nothing.
+
+Add a near-duplicate of an existing member (or as many near-duplicates as the candidate adds columns) and measure the "gain". A real candidate must beat it. Here the controls read -3.1e-5 to +1.4e-5.
+
+### Paired bootstrap
+> **Explain like I'm 5:** Re-draw the test many times with replacement and see whether the new model wins almost every time.
+
+Resample rows (here: 1,000 Poisson-weighted resamples) and compute the AUC difference of the two files on the same resample. If the 2.5% quantile is above 0, the gain is unlikely to be luck.
+
+### Second split
+> **Explain like I'm 5:** Ask a second teacher to grade the same work.
+
+Anything fitted on OOF predictions (stackers, zones, blend weights) is re-scored on a different fold split (seed 7). A real gain shows on both.
+
+### C-bag and exact solver
+> **Explain like I'm 5:** Instead of picking one strictness setting, average several.
+
+Fit the logistic stacker for several regularisation strengths C (0.003 to 1) and average their rank predictions. Solve each fit to convergence (`newton-cholesky`, `tol=1e-10`) and check that the gradient is ~0. Here the C-bag tied the best single C. Do not use a least-squares (ridge / NNLS) stacker for a rare 0/1 target: it scored 0.939 here, a corner solution, not a bug.
+
+### Pairwise forward selection
+> **Explain like I'm 5:** Build the team by adding players two at a time, keeping a pair only if it wins in almost every re-shuffle.
+
+Start from the best member; repeatedly add the best single member or pair to an equal-weight average; accept a step only if it improves AUC in at least 27 of 30 bootstrap resamples; average the selected weights over 16 seeds. On this pool it stopped at 4-5 members and lost to the logistic stacker.
+
+### Group-average columns
+> **Explain like I'm 5:** Instead of 48 tiny voters, form 24 small committees and give each committee one vote.
+
+Train many cheap variants (seeds, depths, encoding smoothings), average them within groups of similar settings (in rank-logit space), and give the stacker one column per group. It keeps the diversity without 48 nearly identical columns.
+
+### Replica language model
+> **Explain like I'm 5:** A storyteller who only ever read the 20,000 original stories, asked whether a new story sounds like a fraud story.
+
+A GPT-2 trained label-first on the original dataset only, then used as a Bayes classifier on competition rows. Because it never sees a competition label, its scores are out-of-sample for every row. Stop training early: 60 epochs memorised the 20k rows (AUC 0.690); 8 epochs gave 0.931.
+
+### In-fold zones
+> **Explain like I'm 5:** Draw the "never fraud" boxes using only the training part, then check them on the part you hid.
+
+Zero-target rules must be re-derived inside each training fold and applied to its validation fold. The wide zones lost 34.5e-5 this way; the narrow `mrs < 12.8` zone (pure in every fold) gained 2.5e-5.
+
+### Public-board fitting ("board model")
+> **Explain like I'm 5:** Guessing the practice quiz's answer key from your many practice scores.
+
+A file tuned to many public-leaderboard scores fits the 20% public rows and carries no information about the private 80%. Here such a file was 0.0039 above our honest stack on public and 0.0027 below it on private.
+
 # Extras
 
 ## 18. Common mistakes and how to fix them
@@ -1283,9 +1429,14 @@ A language model's output layer scores every word in its vocabulary at every pos
 | Comparing versions on different folds | Unfair comparison | One shared CV function with fixed folds |
 | CV better, leaderboard worse | Public LB is a small sample | Trust CV; look for 5/5-fold wins |
 | Training takes forever | CatBoost on 700k rows / tiny learning rate | Start with LightGBM, use early stopping |
+| Stack CV much higher than private | Members early-stopped on the fold they are scored on | Provenance-check every member; early-stop on an inner split of the training fold |
+| "Zero-fraud" rule loses on new data | Thresholds found on all labelled rows | Derive the rule inside each training fold |
+| A new member "helps" by 1e-5 | Noise: a duplicate model does the same | Beat a copy control, 4/5 folds, bootstrap, second split |
 
 ## 19. What to try next
 
+- **Parked for later (when we have time): E6**, a self-supervised transformer pretrained on train + test (masked values), then fine-tuned. 2nd place's largest single gain (+7e-5). Also the E5 label-last / label-anywhere LM variants. Test both on the provenance-clean E2 pool, under the same gate (POSTMORTEM.md section 5).
+- **Start the next Playground competition from [PLAYGROUND_PLAYBOOK.md](../../PLAYGROUND_PLAYBOOK.md):** fix the community split on day 1, provenance-check every public member, and stack from the first week.
 - **Use `20k` generator rules + `1M` fingerprints:** Don't concatenate `orig_20k` raw rows naively; instead extract its `LogReg` log-odds (`orig_logit`), smoothed `orig_te`, balance match counts, and 1st-decimal features (already lifted `v50_realmlp_fp` by **`+0.00276` CV / `+0.00125` Public LB**).
 - **Widen `v52_wide_fp.py` from `64` to `~200` cross-author models:** Pull the remaining CC0 OOF banks (`masayakawamata` GPT-2, `sadamtorres` TabPFN, `busyaprime`, `DavutKursun`, `malyshevdanil`) locally and evaluate adding `v50_realmlp_fp` + `10`-fold `TabM`/`MLP-PLR` (`glm_z` skip + `v50` features) on 15-fold nested CV.
 - **Tighten Level-2 weights (`C=0.01`, probit, non-negative / residual consensus):** Reduce large collinear positive/negative cancellations before testing final blends after daily submission reset.
@@ -1330,7 +1481,13 @@ A language model's output layer scores every word in its vocabulary at every pos
 | Full refit | Retraining on all data after CV, for the final submission |
 | Rank-logit | Ranks turned into log-odds so every model has the same scale |
 | Calibration | Predicted probabilities matching real rates |
+| Provenance check | Verifying how each stack member was built (split, folds, early stopping) |
+| Copy control | A near-duplicate member added as a fake "improvement" to measure noise |
+| Paired bootstrap | Resampling rows to see if one file beats another almost every time |
+| Second split | Re-scoring on a different fold split to confirm a gain |
+| Late submission | A file scored after the competition closed (no rank) |
+| Replica LM | A language model trained only on the original dataset |
 
 ---
 
-*Data: Kaggle Playground Series S6E11 "Predicting Credit Card Fraud", generated from the CC0 dataset "Credit Card Fraud 2026" (20,000 synthetic transactions). All numbers in this guide come from running the code in this folder (`results.csv`, `v8_imbalance_results.csv`, `analysis_results.txt`).*
+*Data: Kaggle Playground Series S6E11 "Predicting Credit Card Fraud", generated from the CC0 dataset "Credit Card Fraud 2026" (20,000 synthetic transactions). All numbers in this guide come from running the code in this folder (`results.csv`, `v8_imbalance_results.csv`, `analysis_results.txt`, `analysis/late/`).*

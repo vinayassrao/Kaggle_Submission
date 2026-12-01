@@ -1,5 +1,7 @@
 # Phase 2 implementation report: Kaggle Playground S6E11
 
+> **Update, 1 Dec 2026:** final result #161 of 3,768 (private 0.94948). Late experiments E1-E5 and the best file of the project (`e2_clean_cbag`, private 0.94962): see [README.md](README.md) "Late submissions" and [POSTMORTEM.md](POSTMORTEM.md) section 5. Parked for later: E6 (self-supervised transformer).
+
 > **Historical Snapshot (`v16–v23`):** See [README.md](README.md) and [PHASE5_REPORT.md](PHASE5_REPORT.md) for current `v33–v53` results and live Public LB scores (`0.95681` / `0.95301` / `0.95246`).
 
 Reply to the "Phase 2 Review & Runbook". Everything below was run on CPU (16 cores) plus an RTX 3050 Laptop GPU (6 GB, only for v24). Heavy jobs ran **one at a time**. Base folds: `StratifiedKFold(5, shuffle=True, random_state=42)`, except v17, which uses `StratifiedKFold(10, …, 42)`. Its fold columns below are its OOF scored on the 5-fold seed-42 split, for comparability. All numbers come from OOF arrays on disk.

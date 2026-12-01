@@ -137,3 +137,23 @@ Picks stay **v55_wide_fp_stack** (main, honest) + **submission_b504_wide05.csv**
 3. Average near-tied honest stacks (a simple rank blend) rather than picking one: the blend was our best private file.
 
 The comparison with the published solutions, and what to do differently, is in [POSTMORTEM.md](POSTMORTEM.md).
+
+## 10. Late submissions after the close (1 Dec 2026)
+
+Each POSTMORTEM lesson was tested with a gate fixed before running (`late_gate.py`: copy control, >= 4/5 folds, paired bootstrap, second split seed 7), then submitted only to record whether CV predicted private. Full table: [README.md](README.md) "Late submissions"; details: [POSTMORTEM.md](POSTMORTEM.md) section 5.
+
+| Experiment | CV (S42) | Gate | Public | Private |
+|---|---|---|---|---|
+| E1a v55 rebuilt, no zones | 0.952691 | baseline | 0.95287 | 0.94948 |
+| E1b v55 rebuilt, only mrs < 12.8 | 0.952716 | PASS | 0.95290 | 0.94951 |
+| E1c Z1-Z4 re-derived in each fold | 0.952346 | FAIL | - | - |
+| **E2 provenance-clean stack (69 of 225 members)** | 0.952068 | vs leaky v55: FAIL | 0.95222 | **0.94962** |
+| E3 pairwise forward selection + E2 | 0.952033 | FAIL | 0.95220 | 0.94949 |
+| E4 E2 + 24 GBDT group columns | 0.952090 | FAIL | - | - |
+| E5 E2 + replica LM (8 epochs, AUC 0.931 alone) | 0.952070 | FAIL | - | - |
+
+- **Main finding:** 126 of v55's 225 members were early-stopped or epoch-selected on the fold they are scored on. Dropping them lowered CV by 65e-5 and public by 69e-5 but raised private by 14e-5: v55's CV (and its public score) were inflated by that leak.
+- The narrow zone helped (+3e-5 private, as CV said); the in-sample wide zones did not.
+- Kaggle GPU used: 77 min on T4 x2 (E5 scoring). Local runs were stopped three times by low system memory; all resumed from checkpoints.
+
+> **Parked for later (we will look at it when we have time):** E6, a self-supervised transformer pretrained on train + test (masked values) and then fine-tuned (2nd place's largest single gain, +7e-5; takes days), and the E5 label-last / label-anywhere LM variants. Run them on the provenance-clean E2 pool under the same gate (`late_gate.py`).

@@ -1,5 +1,7 @@
 # Phase 5 Report: Post-Phase 4 Expansion, Strategy Reset & Live LB Breakthrough (`v33`–`v53`)
 
+> **Update, 1 Dec 2026:** final result #161 of 3,768 (private 0.94948). Late experiments E1-E5 and the best file of the project (`e2_clean_cbag`, private 0.94962): see [README.md](README.md) "Late submissions" and [POSTMORTEM.md](POSTMORTEM.md) section 5. Parked for later: E6 (self-supervised transformer).
+
 > **Scope:** Covers all work after [PHASE4_REPORT.md](PHASE4_REPORT.md) (`v33` through `v53`), the `20k` generator rule recovery, reproduction of the public `0.9550` notebook (`0.95681` / `0.95301` live LB), `1M` fingerprint modeling (`v50_realmlp_fp` -> `+0.00125` LB), and our updated `2/2` Kaggle selections (**#215** at `0.95681`, vs prior #1046 at `0.95174`).
 
 ---
