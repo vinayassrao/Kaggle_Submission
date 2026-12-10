@@ -13,3 +13,9 @@ the rule it produced, and where the evidence is.
   Rule: every reader pins a fixed sha256 recorded in the code.
 - 2026-11-27: cavebots (Go WASM) has no reader yet. Rule: cavebots is not scored locally; any
   reported local mean says it excludes cavebots.
+- 2026-12-11: Two-minute calibration finished sequentially on Windows. Valid episodes were 55/58
+  idle, 104/116 random, and 102/116 explorer. Cavebots has no reader. After three retries, 2 idle,
+  10 random, and 12 explorer episodes still ran below 0.95x real time. Star Crasher ran at
+  0.160-0.174x with random and explorer across both seeds. Exclude failed units when computing
+  floors, references, or paired comparisons. The exact game/seed exclusions and speeds are in
+  each local gga_eval/runs/cal_*_2m/gate.txt. All 290 episode records are saved locally.
