@@ -36,6 +36,7 @@ import compat  # noqa: E402
 
 compat.setup()
 import registry  # noqa: E402
+from gate import MIN_SPEED  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 FIELDS = ["agent", "game", "seed", "minutes", "status", "steps", "action_errors", "raw_best", "floor",
@@ -62,9 +63,21 @@ def normalize(game: str, raw):
     """(score, floor, reference); score None when the game has no calibration yet."""
     m = registry.meta(game)
     floor, ref = m.get("floor"), m.get("reference")
-    if raw is None or floor is None or ref is None or ref <= floor:
+    if not m.get("scorable", True) or raw is None or floor is None or ref is None or ref <= floor:
         return None, floor, ref
     return min(1.0, max(0.0, (raw - floor) / (ref - floor))), floor, ref
+
+
+def score_episode(game: str, meta: dict):
+    raw = meta.get("raw_best")
+    reading = meta.get("reading") or {}
+    if raw is None and reading.get("state") == "menu" and reading.get("value") == 0:
+        raw = 0
+    speed = (meta.get("render_stats") or {}).get("speed")
+    if (meta.get("status") != "ok" or meta.get("action_errors") != 0 or not meta.get("has_reader")
+            or speed is None or not float(speed) >= MIN_SPEED):
+        raw = None
+    return normalize(game, raw)
 
 
 def _num(v):
@@ -163,7 +176,7 @@ def main() -> None:
             for i, (seed, g) in enumerate(todo):
                 meta = run_episode(g, session, a.minutes, out / seed / g, None if seed == "default" else seed,
                                    a.frames_every)
-                score, floor, ref = normalize(g, meta.get("raw_best"))
+                score, floor, ref = score_episode(g, meta)
                 row = {"agent": a.label or Path(agent).stem, "game": g, "seed": seed, "minutes": a.minutes,
                        "status": meta.get("status"), "steps": meta.get("steps"),
                        "action_errors": meta.get("action_errors"), "raw_best": meta.get("raw_best"),

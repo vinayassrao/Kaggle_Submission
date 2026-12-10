@@ -92,6 +92,23 @@ There is no K-fold CV here: local runs report no score, and the public LB covers
 3. **No game-specific scripts for the sample games.** Several public notebooks (around 0.34 on the public LB) hand-script the 4 sample games by `game_id`. That lifts the public score (4 of its 16 games) but adds nothing to the private LB, which has no sample games. Every agent here plays all 32 games with the same general policy, so its public score is an honest estimate of its private score.
 4. A change counts as better only if it improves the proxy on the sample games by more than the run-to-run noise **and** does not overfit to one game (the private LB is entirely unseen games).
 
+## Frozen local calibration and game split (2026-12-11)
+
+[The game registry](gga_eval/suite.json) lists the floor, reference, source, genre, split and scoring eligibility for all 58 games. These values apply to the two-minute local benchmark. The four host samples retain their published references for ten-minute competition episodes.
+
+| Split | Assigned games | Games with a usable scale |
+|---|---:|---:|
+| Development | 41 | 23 (3 host samples and 20 jam games) |
+| Holdout | 17 | 9 (all jam games) |
+
+Use `run_suite.py --games dev` during development and `--games holdout` at milestones. Report the host samples separately (`--games sample`). The jam copy of Off Line shares the development split with the host original. The other jam games were grouped by scoring eligibility, then genre. One third of each eligibility group was allocated to holdout, with genre quotas rounded by largest remainder and ties between games settled by a fixed SHA-256 ordering.
+
+Only episodes with status OK, zero refused actions, a reader and speed of at least 0.95× real time contribute evidence. The floor is the validated idle agent's best reading on seed A. An episode that stayed at a zero-valued menu earns zero. A missing reading during loading supplies no floor. On host games the published floor (default zero) also applies. Cavebots retains its host scale but needs a reader before it can contribute a score.
+
+For jam games, the reference is twice the highest validated random or explorer reading across seeds A and B, provided it beats the floor. This is a local proxy. Each game's entry names the agent and seed that set it. Of the 25 jam games without a usable scale, 19 had no measured gain over idle, three lacked a validated idle floor and three lacked a usable active reading. They keep their split and can still produce raw diagnostics.
+
+To reproduce the registry from the saved runs, run `python gga_eval/build_calibration.py` from the competition folder. Normalized scores use `clip((raw - floor) / (reference - floor), 0, 1)`. Local calibration summaries now contain scores for 32 idle, 64 random and 61 explorer episodes. These counts reflect both the game scale and the validity of each episode.
+
 ## Iterations
 
 | Version | Script | Change | Local proxy | Public LB |

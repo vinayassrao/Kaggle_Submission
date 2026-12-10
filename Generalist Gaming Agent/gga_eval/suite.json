@@ -1,0 +1,586 @@
+{
+  "minutes": 2,
+  "games": {
+    "asteroid_capitalist": {
+      "source": "sample",
+      "genre": "Action",
+      "split": "dev",
+      "floor": 0,
+      "floor_basis": "host floor (default zero) combined with idle: menu",
+      "reference": 5760,
+      "reference_basis": "published host reference",
+      "scorable": true
+    },
+    "backout": {
+      "source": "jam",
+      "genre": "Sports",
+      "split": "dev",
+      "floor": null,
+      "floor_basis": "no validated idle reading",
+      "reference": null,
+      "reference_basis": "no validated idle floor",
+      "scorable": false
+    },
+    "backspace_figadore": {
+      "source": "jam",
+      "genre": "Platformer",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": null,
+      "reference_basis": "no validated active reading",
+      "scorable": false
+    },
+    "bittrip": {
+      "source": "jam",
+      "genre": "Platformer",
+      "split": "holdout",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 322.0,
+      "reference_basis": "2 x 161.0 from random/b",
+      "scorable": true
+    },
+    "blarglike": {
+      "source": "sample",
+      "genre": "Adventure",
+      "split": "dev",
+      "floor": 1,
+      "floor_basis": "host floor (default zero) combined with idle: raw",
+      "reference": 902,
+      "reference_basis": "published host reference",
+      "scorable": true
+    },
+    "blast_13kb": {
+      "source": "jam",
+      "genre": "Shooter",
+      "split": "holdout",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 4.0,
+      "reference_basis": "2 x 2.0 from explorer/a",
+      "scorable": true
+    },
+    "boing_kat": {
+      "source": "jam",
+      "genre": "Platformer",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 356.0,
+      "reference_basis": "2 x 178.0 from explorer/a, explorer/b",
+      "scorable": true
+    },
+    "bridge_the_gap": {
+      "source": "jam",
+      "genre": "Arcade",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 4.0,
+      "reference_basis": "2 x 2.0 from explorer/a, explorer/b",
+      "scorable": true
+    },
+    "captain_katamov": {
+      "source": "jam",
+      "genre": "Strategy",
+      "split": "dev",
+      "floor": 0,
+      "floor_basis": "menu",
+      "reference": null,
+      "reference_basis": "no validated active reading",
+      "scorable": false
+    },
+    "cat_out": {
+      "source": "jam",
+      "genre": "Adventure",
+      "split": "holdout",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 48.0,
+      "reference_basis": "2 x 24.0 from explorer/a",
+      "scorable": true
+    },
+    "cavebots": {
+      "source": "sample",
+      "genre": "Strategy",
+      "split": "dev",
+      "floor": 0,
+      "floor_basis": "host floor (default zero) combined with idle: no validated idle reading",
+      "reference": 600,
+      "reference_basis": "published host reference",
+      "scorable": false,
+      "exclusion": "no local score reader"
+    },
+    "deserter": {
+      "source": "jam",
+      "genre": "Action",
+      "split": "holdout",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": null,
+      "reference_basis": "validated active readings did not beat idle",
+      "scorable": false
+    },
+    "dive_and_pick": {
+      "source": "jam",
+      "genre": "Arcade",
+      "split": "holdout",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 6.0,
+      "reference_basis": "2 x 3.0 from random/b",
+      "scorable": true
+    },
+    "dodge_that_shit": {
+      "source": "jam",
+      "genre": "Arcade",
+      "split": "dev",
+      "floor": null,
+      "floor_basis": "no validated idle reading",
+      "reference": null,
+      "reference_basis": "no validated idle floor",
+      "scorable": false
+    },
+    "domination": {
+      "source": "jam",
+      "genre": "Strategy",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": null,
+      "reference_basis": "validated active readings did not beat idle",
+      "scorable": false
+    },
+    "falling_down": {
+      "source": "jam",
+      "genre": "Platformer",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 16.0,
+      "reference_basis": "2 x 8.0 from explorer/b",
+      "scorable": true
+    },
+    "far_from_ground_control": {
+      "source": "jam",
+      "genre": "Action",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": null,
+      "reference_basis": "validated active readings did not beat idle",
+      "scorable": false
+    },
+    "fat_kids_trampoline": {
+      "source": "jam",
+      "genre": "Sports",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 4.0,
+      "reference_basis": "2 x 2.0 from random/a, random/b",
+      "scorable": true
+    },
+    "gauntlet_13c": {
+      "source": "jam",
+      "genre": "Action",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 20.0,
+      "reference_basis": "2 x 10.0 from random/a, random/b, explorer/a, explorer/b",
+      "scorable": true
+    },
+    "glitch_blob": {
+      "source": "jam",
+      "genre": "Platformer",
+      "split": "holdout",
+      "floor": 130.0,
+      "floor_basis": "raw",
+      "reference": null,
+      "reference_basis": "validated active readings did not beat idle",
+      "scorable": false
+    },
+    "glitched_15": {
+      "source": "jam",
+      "genre": "Puzzle",
+      "split": "holdout",
+      "floor": 1.0,
+      "floor_basis": "raw",
+      "reference": 8.0,
+      "reference_basis": "2 x 4.0 from random/b, explorer/a, explorer/b",
+      "scorable": true
+    },
+    "goblin_tower": {
+      "source": "jam",
+      "genre": "Platformer",
+      "split": "holdout",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 120.0,
+      "reference_basis": "2 x 60.0 from random/a",
+      "scorable": true
+    },
+    "gravity_golf": {
+      "source": "jam",
+      "genre": "Sports",
+      "split": "dev",
+      "floor": 1.0,
+      "floor_basis": "raw",
+      "reference": null,
+      "reference_basis": "validated active readings did not beat idle",
+      "scorable": false
+    },
+    "hyperspace": {
+      "source": "jam",
+      "genre": "Arcade",
+      "split": "dev",
+      "floor": 12.0,
+      "floor_basis": "raw",
+      "reference": null,
+      "reference_basis": "validated active readings did not beat idle",
+      "scorable": false
+    },
+    "jam_off_line": {
+      "source": "jam",
+      "genre": "Arcade",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 798.0,
+      "reference_basis": "2 x 399.0 from explorer/b",
+      "scorable": true
+    },
+    "junojs": {
+      "source": "jam",
+      "genre": "Shooter",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 4374.0,
+      "reference_basis": "2 x 2187.0 from random/a",
+      "scorable": true
+    },
+    "lazer_car": {
+      "source": "jam",
+      "genre": "Racing",
+      "split": "dev",
+      "floor": 0,
+      "floor_basis": "menu",
+      "reference": 1106.0,
+      "reference_basis": "2 x 553.0 from random/a",
+      "scorable": true
+    },
+    "lost_parents": {
+      "source": "jam",
+      "genre": "Puzzle",
+      "split": "dev",
+      "floor": 0,
+      "floor_basis": "menu",
+      "reference": null,
+      "reference_basis": "validated active readings did not beat idle",
+      "scorable": false
+    },
+    "lovely_drive": {
+      "source": "jam",
+      "genre": "Racing",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 2.0,
+      "reference_basis": "2 x 1.0 from random/a, random/b",
+      "scorable": true
+    },
+    "master_13k_suns": {
+      "source": "jam",
+      "genre": "Clicker",
+      "split": "holdout",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": null,
+      "reference_basis": "validated active readings did not beat idle",
+      "scorable": false
+    },
+    "nine_lives": {
+      "source": "jam",
+      "genre": "Arcade",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": null,
+      "reference_basis": "validated active readings did not beat idle",
+      "scorable": false
+    },
+    "off_line": {
+      "source": "sample",
+      "genre": "Racing",
+      "split": "dev",
+      "floor": 0,
+      "floor_basis": "host floor (default zero) combined with idle: menu",
+      "reference": 781,
+      "reference_basis": "published host reference",
+      "scorable": true
+    },
+    "petty_kingdoms": {
+      "source": "jam",
+      "genre": "Strategy",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 2.0,
+      "reference_basis": "2 x 1.0 from random/a",
+      "scorable": true
+    },
+    "protect_the_base": {
+      "source": "jam",
+      "genre": "Strategy",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": null,
+      "reference_basis": "validated active readings did not beat idle",
+      "scorable": false
+    },
+    "pulse": {
+      "source": "jam",
+      "genre": "Action",
+      "split": "holdout",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 58.0,
+      "reference_basis": "2 x 29.0 from explorer/b",
+      "scorable": true
+    },
+    "radius_raid": {
+      "source": "jam",
+      "genre": "Shooter",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 200.0,
+      "reference_basis": "2 x 100.0 from explorer/a",
+      "scorable": true
+    },
+    "rainbow_dash": {
+      "source": "jam",
+      "genre": "Racing",
+      "split": "holdout",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 18600.0,
+      "reference_basis": "2 x 9300.0 from explorer/b",
+      "scorable": true
+    },
+    "rainbow_right_there": {
+      "source": "jam",
+      "genre": "Clicker",
+      "split": "dev",
+      "floor": 31.0,
+      "floor_basis": "raw",
+      "reference": null,
+      "reference_basis": "validated active readings did not beat idle",
+      "scorable": false
+    },
+    "ranger_down": {
+      "source": "jam",
+      "genre": "Action",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 12.0,
+      "reference_basis": "2 x 6.0 from random/b",
+      "scorable": true
+    },
+    "refuel_factory": {
+      "source": "jam",
+      "genre": "Arcade",
+      "split": "holdout",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": null,
+      "reference_basis": "validated active readings did not beat idle",
+      "scorable": false
+    },
+    "reverse_ground_battle": {
+      "source": "jam",
+      "genre": "Shooter",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 2200.0,
+      "reference_basis": "2 x 1100.0 from random/a, explorer/b",
+      "scorable": true
+    },
+    "road_frogger": {
+      "source": "jam",
+      "genre": "Arcade",
+      "split": "holdout",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": null,
+      "reference_basis": "validated active readings did not beat idle",
+      "scorable": false
+    },
+    "roads": {
+      "source": "jam",
+      "genre": "Racing",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 1832.0,
+      "reference_basis": "2 x 916.0 from explorer/b",
+      "scorable": true
+    },
+    "rogue_reversal": {
+      "source": "jam",
+      "genre": "Adventure",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 8.0,
+      "reference_basis": "2 x 4.0 from random/b",
+      "scorable": true
+    },
+    "sciara_of_colors": {
+      "source": "jam",
+      "genre": "Puzzle",
+      "split": "holdout",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": null,
+      "reference_basis": "validated active readings did not beat idle",
+      "scorable": false
+    },
+    "shapeblocks": {
+      "source": "jam",
+      "genre": "Puzzle",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": null,
+      "reference_basis": "validated active readings did not beat idle",
+      "scorable": false
+    },
+    "sopwith_back": {
+      "source": "jam",
+      "genre": "Shooter",
+      "split": "dev",
+      "floor": 0,
+      "floor_basis": "menu",
+      "reference": 1400.0,
+      "reference_basis": "2 x 700.0 from random/b",
+      "scorable": true
+    },
+    "space_invaders_reimagined": {
+      "source": "jam",
+      "genre": "Shooter",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": null,
+      "reference_basis": "validated active readings did not beat idle",
+      "scorable": false
+    },
+    "star_crasher": {
+      "source": "jam",
+      "genre": "Action",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": null,
+      "reference_basis": "no validated active reading",
+      "scorable": false
+    },
+    "starship_toggle": {
+      "source": "jam",
+      "genre": "Shooter",
+      "split": "holdout",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 6576.0,
+      "reference_basis": "2 x 3288.0 from explorer/a",
+      "scorable": true
+    },
+    "stay_off_the_line": {
+      "source": "jam",
+      "genre": "Arcade",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 1254.0,
+      "reference_basis": "2 x 627.0 from random/b",
+      "scorable": true
+    },
+    "super_bunny": {
+      "source": "jam",
+      "genre": "Platformer",
+      "split": "dev",
+      "floor": null,
+      "floor_basis": "no validated idle reading",
+      "reference": null,
+      "reference_basis": "no validated idle floor",
+      "scorable": false
+    },
+    "super_section": {
+      "source": "jam",
+      "genre": "Shooter",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 4604.0,
+      "reference_basis": "2 x 2302.0 from explorer/b",
+      "scorable": true
+    },
+    "terraform": {
+      "source": "jam",
+      "genre": "Puzzle",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 126.0,
+      "reference_basis": "2 x 63.0 from explorer/a",
+      "scorable": true
+    },
+    "theos_escape": {
+      "source": "jam",
+      "genre": "Platformer",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": null,
+      "reference_basis": "validated active readings did not beat idle",
+      "scorable": false
+    },
+    "tir": {
+      "source": "jam",
+      "genre": "Adventure",
+      "split": "dev",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": 2.0,
+      "reference_basis": "2 x 1.0 from random/a, random/b, explorer/a, explorer/b",
+      "scorable": true
+    },
+    "unicorn_castle_defense": {
+      "source": "jam",
+      "genre": "Strategy",
+      "split": "holdout",
+      "floor": 0.0,
+      "floor_basis": "raw",
+      "reference": null,
+      "reference_basis": "validated active readings did not beat idle",
+      "scorable": false
+    },
+    "unicorns_trial": {
+      "source": "jam",
+      "genre": "Shooter",
+      "split": "holdout",
+      "floor": 1640.0,
+      "floor_basis": "raw",
+      "reference": null,
+      "reference_basis": "validated active readings did not beat idle",
+      "scorable": false
+    }
+  }
+}
