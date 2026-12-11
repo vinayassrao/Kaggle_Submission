@@ -109,6 +109,33 @@ For jam games, the reference is twice the highest validated random or explorer r
 
 To reproduce the registry from the saved runs, run `python gga_eval/build_calibration.py` from the competition folder. Normalized scores use `clip((raw - floor) / (reference - floor), 0, 1)`. Local calibration summaries now contain scores for 32 idle, 64 random and 61 explorer episodes. These counts reflect both the game scale and the validity of each episode.
 
+## Development seed noise and episode duration (2026-12-11)
+
+The two-minute noise estimate pairs the saved A and B scores by game and agent, using only development games with two validated scores. Each game has equal weight. SD is the sample standard deviation of the two suite means. The last column measures the typical size of a game-level change before positive and negative changes cancel in the suite mean.
+
+| Agent and development games | Paired games | Mean A | Mean B | SD of means | Mean absolute A–B gap per game |
+|---|---:|---:|---:|---:|---:|
+| Random, all | 23 | 0.2891 | 0.3024 | 0.0094 | 0.1352 |
+| Random, jam only | 20 | 0.3286 | 0.3430 | 0.0102 | 0.1545 |
+| Random, host samples | 3 | 0.0258 | 0.0320 | 0.0044 | 0.0062 |
+| Explorer, all | 22 | 0.2835 | 0.3071 | 0.0166 | 0.0377 |
+| Explorer, jam only | 19 | 0.3225 | 0.3497 | 0.0192 | 0.0425 |
+| Explorer, host samples | 3 | 0.0366 | 0.0370 | 0.0003 | 0.0072 |
+
+Explorer lacks a valid Sopwith Back result for seed B. Idle has only seed A. Two seeds give one observed difference per suite and agent, so these estimates are descriptive. They include game randomness, timing and any agent-state differences between episodes.
+
+The duration study ran the same explorer sequentially for ten minutes on each of four development games and both seeds. All eight final episodes passed the speed, reader and action checks. The table averages the two seeds on the same frozen scale at both durations. The middle column uses the ten-minute episode's own minute-two checkpoint, which controls for timing differences between separate runs.
+
+| Game | Saved 2-minute mean | Minute 2 of long run | Final 10-minute mean |
+|---|---:|---:|---:|
+| Asteroid Capitalist (host sample) | 0.0677 | 0.0677 | 0.1111 |
+| Roads | 0.4951 | 0.4951 | 0.7017 |
+| Super Section | 0.4294 | 0.4278 | 1.0000 |
+| Terraform | 0.4524 | 0.4921 | 0.7183 |
+| **Four-game mean** | **0.3611** | **0.3707** | **0.6328** |
+
+The explorer improved after minute two in all eight long episodes. Super Section hit the normalized ceiling on both seeds, with raw values of 12,407 and 14,555 against a reference of 4,604. Use two minutes for inexpensive development screening and confirm promising changes at ten minutes. This one-agent study measures score growth; comparing the ranking of candidate agents across durations requires another agent. The local evidence is in `gga_eval/runs/cal_random_2m`, `cal_explorer_2m` and `duration_explorer_10m` under the same runs directory.
+
 ## Iterations
 
 | Version | Script | Change | Local proxy | Public LB |
