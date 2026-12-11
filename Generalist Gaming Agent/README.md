@@ -143,3 +143,16 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v1 | `v1_drex_baseline.py` | Official Drex Max decision-model starter, unchanged: 255 fixed options (wait, 59 keys, 15x13 click grid), most probable option each turn, 1.25 s per reply | - | 0.062 (starter reference: 0.058; notebook `anayarao/gga-v1-drex-baseline`, startup 177 s of the 900 s allowed) |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
+## Does two-minute screening preserve the agent ranking?
+
+The random agent ran the same four development games, both seeds, sequentially for ten minutes. Seven episodes passed validation. Asteroid Capitalist seed B exhausted the three retries at a final speed of 0.915x. The comparison below uses the identical seven game/seed pairs for both agents at both durations. Seeds are averaged within game, then each of the four games receives equal weight.
+
+| Score on common valid pairs | Random | Explorer |
+|---|---:|---:|
+| Saved standalone two-minute runs | 0.2015 | 0.3598 |
+| Minute two inside the ten-minute runs | 0.4513 | 0.3694 |
+| Final ten-minute scores | 0.5941 | 0.6328 |
+
+Explorer leads in both standalone benchmarks. Its lead shrinks from 0.1583 to 0.0387. At ten minutes it leads on Asteroid Capitalist, Roads and Terraform; both agents reach the score ceiling on Super Section. The early checkpoint in the same long episodes ranks random first, so two-minute screening alone is unreliable here. The random agent seeds its RNG at construction and carries it across games. The calibration suite and the four-game suite have different game histories even with matching game seeds.
+
+Across all eight planned pairs, the explorer ten-minute mean is 0.6328. The missing random score would need to exceed about 0.362 to reverse the full ranking. The matched comparison above excludes that episode.
