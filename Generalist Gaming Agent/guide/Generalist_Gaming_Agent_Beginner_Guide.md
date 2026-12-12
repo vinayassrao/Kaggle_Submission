@@ -112,3 +112,24 @@ Inspect `episodes.csv` for refused actions, speed and missing values. Use the pe
 ## Glossary
 
 **Agent** — the program that chooses moves. **Episode** — one timed game. **Frame** — one screen image. **Reader** — evaluator code that measures a game. **Floor** — baseline used for zero. **Reference** — raw value mapped to one. **Proxy** — a local approximation of the competition evaluation. **Seed** — a repeatable source of randomness. **Gate** — a program that checks an explicit acceptance rule. **Public leaderboard** — Kaggle's score on the public game split.
+
+
+## 7. Build v3 from the traces
+
+> **Explain like I'm 5.** If someone pauses to read a board, give them time. If they have been sitting there a while, try a button from the instructions. When the instructions say to hold it down, give it a longer press.
+
+A trace is a time-ordered record of the observation time, the action, and occasional evaluator readings. Read several seconds before the first increase in the score. On Lovely Drive seed A, v2 tapped S at 75.2 seconds, the explorer then kept selecting throttle inputs, and the first point appeared at 79.2 seconds. Seed B shows the same sequence at 53.6 and 57.2 seconds. The original explorer finished at zero twice. On Boing Kat, v2 instead tried 72 extra recovery Space taps per seed. Its best value fell from 178 to 38. These observations suggest an explanation; the score reader observes outcomes and cannot identify which individual press caused them.
+
+V3 starts from the original explorer. It allows 27 consecutive quiet observations (about 5.4 seconds), keeps its ordinary opener actions, then probes every ninth quiet observation if more than one candidate key is available. It puts an explicitly named hold key first and presses it for 500 milliseconds. Other probes last 150 milliseconds. The quiet counter clears when the screen moves. See `v3_stall_recovery.py`.
+
+To reproduce the two-minute screen, use a fresh output directory and the same original-explorer reference used for v2:
+
+~~~powershell
+& $py gga_eval/run_suite.py --agent v3_stall_recovery.py --games dev --minutes 2 --seeds a,b --out gga_eval/runs/repeat_v3
+& $py gga_eval/gate.py run gga_eval/runs/repeat_v3
+& $py gga_eval/gate.py compare gga_eval/runs/repeat_v3 gga_eval/runs/repeat_explorer --games dev
+~~~
+
+Complete flagged retries as in section 5. Compare scores on identical game/seed pairs and inspect the mean gain with the largest winner removed.
+
+V3 scored **0.3457** against **0.2863** for the original explorer. There were 43 scored pairs across 22 games. Boing Kat and Gauntlet recovered their original scores on both seeds, and Lovely Drive reached the score ceiling twice. Four games improved, one declined and 17 tied. Removing Lovely Drive left an average gain of 0.0146. The overall paired 95% interval crossed zero, so the comparison did not qualify for ten-minute confirmation.
