@@ -141,6 +141,7 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | Version | Script | Change | Local proxy | Public LB |
 |---|---|---|---|---|
 | v1 | `v1_drex_baseline.py` | Official Drex Max decision-model starter, unchanged: 255 fixed options (wait, 59 keys, 15x13 click grid), most probable option each turn, 1.25 s per reply | - | 0.062 (starter reference: 0.058; notebook `anayarao/gga-v1-drex-baseline`, startup 177 s of the 900 s allowed) |
+| v2 | `v2_brief_recovery.py` | Explorer with brief-directed key probes on quiet screens | 0.3154 vs original explorer 0.2863 on 22 paired dev games; gate failed | Unsubmitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -156,3 +157,10 @@ The random agent ran the same four development games, both seeds, sequentially f
 Explorer leads in both standalone benchmarks. Its lead shrinks from 0.1583 to 0.0387. At ten minutes it leads on Asteroid Capitalist, Roads and Terraform; both agents reach the score ceiling on Super Section. The early checkpoint in the same long episodes ranks random first, so two-minute screening alone is unreliable here. The random agent seeds its RNG at construction and carries it across games. The calibration suite and the four-game suite have different game histories even with matching game seeds.
 
 Across all eight planned pairs, the explorer ten-minute mean is 0.6328. The missing random score would need to exceed about 0.362 to reverse the full ranking. The matched comparison above excludes that episode.
+
+
+## V2 development result (2026-12-12)
+
+Both agents played all 41 DEV games on two seeds, one suite at a time. Each had 70 valid episodes out of 82 under the existing retry cap. Comparison used 44 scored pairs across 22 games. The three scored host samples averaged 0.0370 for explorer and 0.0400 for v2. The 19 scored jam games averaged 0.3256 and 0.3589. The equal-game mean difference was +0.0291, with a paired 95% interval from −0.0834 to +0.1416. Seven games improved, seven declined and eight tied. Lovely Drive gained 1.0000; removing it changes the mean difference to approximately −0.0171. Boing Kat lost 0.393 and Gauntlet 13C lost 0.250. The current explorer remains the comparison baseline. The ten-minute confirmation condition was unmet.
+
+The input change was motivated by the existing explorer's repetitive menu actions on quiet boards. Participants reported false restart detections in slow games and large score spreads on repeat public runs. Another traced the next-grid response budget to approximately 99–199 ms depending on handout timing. These are participant observations. Our policy continues to use the supplied brief, frames and action history. [Restart experiments](https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766295) · [Repeated public runs](https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766900) · [Latency measurements](https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/762744) · [Original CPU explorer](https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/761740)

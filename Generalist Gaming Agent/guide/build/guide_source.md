@@ -1,0 +1,114 @@
+# Play unfamiliar games with a Python agent
+
+> **Explain like I'm 5.** Imagine someone hands you a new game. You can see the screen and try the buttons. The game keeps going while you think.
+
+Build one player for 32 browser games. On each turn its Python method receives a picture, the instructions, and information about earlier actions. It returns one mouse or keyboard action. The evaluator plays each game for ten game minutes. Four published examples let us inspect what the player does. The private leaderboard uses different games.
+
+## 1. Set up and play a first episode
+
+> **Explain like I'm 5.** First make sure the playground opens. Then try moving one toy before testing a whole box.
+
+Use PowerShell from the competition folder. Put the [competition dataset](https://www.kaggle.com/competitions/generalist-gaming-agent/data) in `data/generalist-gaming-agent/` and the [community game set](https://www.kaggle.com/datasets/alexchilton/gga-open-jam-games-test-set) in `data/gga-open-jam-games-test-set/`. Each contains its own game registry. The existing Windows virtual environment has NumPy, Pillow, SciPy, Matplotlib and Playwright. On a new machine install those packages in a virtual environment and install the Playwright Chromium browser matching the harness.
+
+~~~powershell
+Set-Location 'E:\Kaggle\Generalist Gaming Agent'
+$py = 'E:\envs\kaggle\Scripts\python.exe'
+$env:PLAYWRIGHT_BROWSERS_PATH = 'E:\envs\ms-playwright'
+& $py gga_eval/play.py --game off_line --agent gga_eval/agents/idle.py --minutes 1
+~~~
+
+Look for status `ok` and zero refused actions. The four original one-minute smoke tests each delivered 299 decisions and 1,196 frames. The local wrapper handles Windows-specific harness setup. Keep a single browser episode running at once.
+
+## 2. Read the scoring scale
+
+> **Explain like I'm 5.** Earning ten coins can be easy in one game and amazing in another. Give each game its own ruler.
+
+For the local scored games compute `(best raw value - floor) / (reference - floor)`, clipped between zero and one. Asteroid Capitalist has a zero floor and a reference of 5,760 dollars. A best value of 360 gives 0.0625 for that game. An agent observes pixels and instructions. A separate reader inside the evaluator measures the score. Reader information is reserved for evaluation.
+
+Idle, random and explorer calibration produced 290 two-minute episodes. Of these 261 passed the validity checks. The 58-game local registry assigns 41 games to development and 17 to holdout. The usable scoring scales cover 23 and 9 respectively. A jam game's floor comes from idle play. Its reference is twice the best valid active reading provided that reading beats idle. The sample games use published references. This local proxy measures progress against a fixed yardstick. Kaggle's public score uses a different collection of games and references.
+
+## 3. Start with v1
+
+> **Explain like I'm 5.** Give a player a picture and a sheet of possible moves. It picks the move it thinks fits best.
+
+The official Drex Max decision model uses pretrained weights to choose among 255 options, including keys and a click grid. The baseline takes the most likely action and uses a 1.25-second reply cadence. The real-time game can advance several decision points between replies. The v1 notebook earned **0.062 on the public leaderboard**. Its local proxy was never measured, so the project has no paired v1-to-v2 score difference.
+
+To reproduce the notebook setup, attach the competition input and the Drex Max weights named in `notebooks/v1_drex_baseline.ipynb`. Select its GPU setup, disable internet and run the notebook. The final cell starts the inference server.
+
+## 4. Understand the explorer and v2
+
+> **Explain like I'm 5.** If the screen sits still, you might be at a menu. You could also be playing a board game that waits for you to move a piece.
+
+The CPU explorer reads the controls and tries available actions. It learns which actions cause visual change or reveal unfamiliar scenes. On a quiet screen it cycles through generic menu actions. In one saved two-minute Rogue Reversal trace, the explorer sent 114 single-key presses, including 39 Enter, 38 Space and 28 R presses.
+
+V2 inherits that explorer. Once the existing detector judges the screen static, alternate recovery attempts take a key from the parsed brief, hold it for 150 milliseconds and release it. The other attempts use the original opener sequence. Cycling through the keys lets a turn-based game receive a movement input even when it looks like a frozen menu. State resets between games. See `v2_brief_recovery.py` for the change and `gga_eval/agents/external/cpu_explorer.py` for the original.
+
+## 5. Reproduce the development comparison
+
+> **Explain like I'm 5.** Give both players the same games and the same starting chances. Count the differences game by game.
+
+Run these commands one at a time. New output folders keep the original records available.
+
+~~~powershell
+& $py gga_eval/run_suite.py --agent gga_eval/agents/ext_cpu_explorer.py --games dev --minutes 2 --seeds a,b --out gga_eval/runs/repeat_explorer
+& $py gga_eval/gate.py run gga_eval/runs/repeat_explorer
+& $py gga_eval/run_suite.py --agent v2_brief_recovery.py --games dev --minutes 2 --seeds a,b --out gga_eval/runs/repeat_v2
+& $py gga_eval/gate.py run gga_eval/runs/repeat_v2
+& $py gga_eval/gate.py compare gga_eval/runs/repeat_v2 gga_eval/runs/repeat_explorer --games dev
+~~~
+
+When a validity check writes fixable pairs to `redo.txt`, repeat that agent's run command with `--resume --redo "@gga_eval/runs/<run>/redo.txt"`, then check again. Three failed retries leave a documented exclusion. The comparison uses valid common seeds within each game and then weights the games equally. In the scatter plot, a point above the diagonal favors v2. Overlapping points can represent different games or seeds.
+
+![Matched two-minute scores](images/paired_scores.png)
+
+In the completed test, v2 averaged **0.3154** against **0.2863** for the starting explorer on 44 valid pairs across 22 games. The paired gain was **+0.0291** with a 95% interval of **−0.0834 to +0.1416**. Seven games improved and seven declined. Lovely Drive alone gained a full point. The interval crosses zero, so the original explorer remains the comparison baseline and the conditional ten-minute confirmation was skipped.
+
+## 6. Choose the episode length
+
+> **Explain like I'm 5.** A player who is ahead after two minutes may be behind when the game ends.
+
+The four-game duration study used seven common valid pairs. Explorer led random on separate two-minute runs (0.3598 versus 0.2015) and ten-minute runs (0.6328 versus 0.5941). Inside the ten-minute runs, random led at minute two. Use short runs to screen changes, and confirm a promising change at ten minutes before relying on it.
+
+![Scores under different episode lengths](images/duration.png)
+
+## Terms and techniques
+
+### Observation, action and latency
+
+> **Explain like I'm 5.** Look, decide, press a button. The time between looking and pressing matters.
+
+An observation includes a JPEG frame, a controls brief, elapsed game time and recent actions. The harness advances 20 frames per second and schedules decisions every four frames. Latency includes image decoding and the decision itself. A late response acts on a later frame. A sequence schedules inputs, while skip allows the current program to continue.
+
+### Downsampling and novelty
+
+> **Explain like I'm 5.** A small black-and-white drawing can tell you whether the big picture moved.
+
+The explorer reduces each frame to a 96 by 60 grayscale image. It measures the mean absolute pixel difference for responsiveness and hashes a coarser version for novelty. Screen motion can come from animation even when the player makes no progress. The game reader supplies an independent outcome for evaluating this idea.
+
+### Bandit and recovery
+
+> **Explain like I'm 5.** Try buttons you have never tried, but return to buttons that helped before.
+
+A bandit chooses among candidate actions called arms. Upper confidence bound scoring combines average reward with an exploration bonus for less-tested arms. Here rewards favor responsive and unfamiliar screens. A decay factor of 0.92 discounts earlier observations for each selected arm. After repeated changes below the static threshold of 0.15, the explorer tries recovery inputs. V2 changes which inputs it tries in that branch.
+
+### Development, holdout and seeds
+
+> **Explain like I'm 5.** Practice with one stack of games. Save another stack for a surprise test.
+
+Development games can inform changes. Holdout games are reserved for milestone checks. A seed determines the game's starting randomness. Both agents get the same salt and game ID, combined into a reproducible integer. Scheduling and action arrival times can still vary. On the original two-minute calibration, the explorer's two development means differed by 0.0235 over 22 complete game pairs.
+
+### Paired uncertainty and validity checks
+
+> **Explain like I'm 5.** If one player wins one game by a lot but loses many others, check how sure you are before calling them better.
+
+The gate averages the valid seed differences within each game, then calculates a mean and a 95% t interval across games. A lower bound above zero supports an improvement under that test. Also compare the size of the gain to measured seed noise. A speed below 0.95 times real time, refused actions, a failed episode or an absent reader can invalidate a measurement. Missing scores stay missing. A measured zero is a real score.
+
+## Common mistakes and next steps
+
+> **Explain like I'm 5.** Check the ruler and the clock before you blame the player.
+
+Inspect `episodes.csv` for refused actions, speed and missing values. Use the per-game `steps.jsonl` to see what the agent actually pressed. Count a raw high score only on the calibrated scale for that game. Keep the original run and its seeds when repeating a comparison. A strong local change earns a longer paired test. The notebook must write its agent and start the inference server with internet off.
+
+## Glossary
+
+**Agent** — the program that chooses moves. **Episode** — one timed game. **Frame** — one screen image. **Reader** — evaluator code that measures a game. **Floor** — baseline used for zero. **Reference** — raw value mapped to one. **Proxy** — a local approximation of the competition evaluation. **Seed** — a repeatable source of randomness. **Gate** — a program that checks an explicit acceptance rule. **Public leaderboard** — Kaggle's score on the public game split.

@@ -20,3 +20,5 @@ the rule it produced, and where the evidence is.
   floors, references, or paired comparisons. The exact game/seed exclusions and speeds are in
   each local gga_eval/runs/cal_*_2m/gate.txt. All 290 episode records are saved locally.
 - 2026-12-11: Random-agent Asteroid Capitalist seed B at ten minutes finished below the speed cutoff on the original attempt and all three retries (final speed 0.915x). Exclude this unit from paired duration comparisons. The final verdict is in gga_eval/runs/duration_random_10m/gate.txt.
+
+- 2026-12-12: The two fresh development runs each passed 70/82 episodes after retries. Exclude failed pairs from the comparison. Retain the game/seed evidence and exhausted retry reasons in `gga_eval/runs/v2_dev_{explorer,v2}_2m/gate.txt`. The +1.0000 on Lovely Drive outweighed the total v2 gain, so a higher pooled mean alone cannot justify promotion.

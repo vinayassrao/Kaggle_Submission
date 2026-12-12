@@ -1,2 +1,3 @@
 version,script,description,local_proxy,public_lb,date
 v1,v1_drex_baseline.py,Drex Max starter unchanged (baseline),,0.062,2026-11-27
+v2,v2_brief_recovery.py,Explorer with brief-directed quiet-screen probes; 22 paired dev games; delta +0.0291 (95% CI -0.0834 to +0.1416); gate red,0.3154,,2026-12-12
