@@ -133,3 +133,17 @@ To reproduce the two-minute screen, use a fresh output directory and the same or
 Complete flagged retries as in section 5. Compare scores on identical game/seed pairs and inspect the mean gain with the largest winner removed.
 
 V3 scored **0.3457** against **0.2863** for the original explorer. There were 43 scored pairs across 22 games. Boing Kat and Gauntlet recovered their original scores on both seeds, and Lovely Drive reached the score ceiling twice. Four games improved, one declined and 17 tied. Removing Lovely Drive left an average gain of 0.0146. The overall paired 95% interval crossed zero, so the comparison did not qualify for ten-minute confirmation.
+
+## 8. Test v4 on pointer-only games
+
+> **Explain like I'm 5.** When the instructions say to click, try different spots. Watch whether a click opens something or earns a point.
+
+V4 starts with the original explorer. During recovery it checks the controls for mouse-only wording. It downsamples the picture into a 16 by 10 layout and compares average brightness changes to recognize scenes. For each scene it first tries high-contrast regions that resemble buttons and then a grid, favoring less-visited regions. Its memory holds up to 32 layouts. Layout recognition is approximate and only runs during recovery.
+
+Run the small test with the following command. Check validity with `gate.py run` on its output directory and compare the same six episodes to the saved original explorer results.
+
+~~~powershell
+& $py gga_eval/run_suite.py --agent v4_pointer_recovery.py --games petty_kingdoms,rogue_reversal,roads --seeds a,b --minutes 2 --out gga_eval/runs/repeat_v4_screen
+~~~
+
+All six episodes passed. Both target games scored zero on both seeds, although the agent tried 52 distinct click coordinates in Petty Kingdoms and 49 in Rogue Reversal. The detector saw one recovery layout per episode. The three-game mean rose from 0.1650 to 0.1739 entirely through Roads, the control. V4 stopped at the screen. The full-suite v3 average covers a different set of games and cannot be compared directly with this three-game mean.

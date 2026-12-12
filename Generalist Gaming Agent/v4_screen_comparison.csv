@@ -1,0 +1,7 @@
+game,seed,explorer_raw,v4_raw,explorer_score,v4_score,v4_speed,pointer_recovery_clicks,distinct_recovery_targets,recognized_recovery_layouts
+petty_kingdoms,a,0,0,0.0,0.0,0.996,199,52,1
+petty_kingdoms,b,0,0,0.0,0.0,0.996,200,52,1
+roads,a,898,956,0.4902,0.5218,0.991,1,1,1
+roads,b,916,955,0.5,0.5213,0.988,1,1,1
+rogue_reversal,a,0,0,0.0,0.0,0.998,200,49,1
+rogue_reversal,b,0,0,0.0,0.0,0.998,200,49,1
