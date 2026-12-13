@@ -145,7 +145,7 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v3 | `v3_stall_recovery.py` | Delay extra key probes until sustained stillness | 0.3457 vs explorer 0.2863 on 22 paired dev games; gate failed | Unsubmitted |
 | v4 | `v4_pointer_recovery.py` | Click distinct visual targets during pointer-only recovery | Three-game screen 0.1739 vs 0.1650; both target games stayed at zero | Unsubmitted |
 | v5 | `v5_visual_buttons.py` | Locate filled, text-bearing regions in menu screenshots | 0.2205 on the two-game screen; both target seeds stayed at zero | Unsubmitted |
-| v5b | `v5b_text_buttons.py` | Search text-line centres after normal openers stall | 0.7475 vs original explorer 0.2476 on the same two games | Unsubmitted |
+| v5b | `v5b_text_buttons.py` | Search text-line centres after normal openers stall | Two-game screen 0.7475 vs 0.2476. Full paired DEV 0.3681 vs 0.2896 | Unsubmitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -194,3 +194,12 @@ On both Petty Kingdoms seeds v5b clicked (877, 444) at 7.4 seconds, inside the i
 The local harness serves the pinned entry HTML with its stylesheet link pointing at the supplied `css/game.css`. The original dataset stays intact. Inside the lockstep harness, Forward rendered at 64 by 64 pixels and a diagnostic click increased the raw reader value to one. Runs on this rendering carry the asset revision `stylesheet-v2`. The comparison gate pairs only matching revisions and resume checks reject mixed builds.
 
 Two-minute baselines ran sequentially following the original seed schedule. Idle seed A scored zero at 0.999x speed. Random scored four on both seeds at 0.989x and 0.985x. Explorer reached 28 and 29 raw on its final attempts; speeds of 0.946x and 0.947x missed the 0.95x cutoff after three retries per seed. Those observations are excluded from calibration. The corrected floor is zero and the reference is eight, twice the valid random peak. All other registry entries and the DEV/HOLDOUT assignment are preserved. [Corrected baseline measurements](gga_eval/rogue_reversal_stylesheet_v2.csv)
+
+
+## V5b full development comparison, 13 December 2026
+
+The original explorer ran first, then v5b. Both played 41 development games with seeds A and B at two minutes per episode using the corrected Rogue Reversal build. After up to three retries, 68 of 82 explorer episodes and 65 of 82 v5b episodes passed validation. The frozen scales and common valid seeds gave 41 scored pairs across 21 games. Blarglike contributed one seed. [All episode scores, render speeds and text-target clicks](v5b_dev_comparison.csv)
+
+Averaging matched seeds within each game first gave explorer 0.2896 and v5b 0.3681. The paired gain was +0.0785, with a 95% t interval of −0.0264 to +0.1835. Four games improved, two declined and 15 tied. Restricting to the 20 games with both seeds gave 0.3039 vs 0.3864. Excluding Petty Kingdoms alone reduced the gain to +0.0325.
+
+The new text-target action appeared on two scored games, Petty Kingdoms (+1.0000) and Radius Raid (+0.1875). Bridge the Gap and Fat Kids Trampoline also improved without using that action, so the total difference includes variation unrelated to the new clicks. Roads tied on both seeds. The confidence interval includes zero, so the original explorer remains the baseline and ten-minute confirmation was skipped.

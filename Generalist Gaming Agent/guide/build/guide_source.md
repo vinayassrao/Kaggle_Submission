@@ -166,3 +166,17 @@ V5 scored 0.2205 on the two-game screen. V5b reached 0.7475. Both located-button
 > **Explain like I'm 5.** If the game's buttons were invisible yesterday, play it again with visible buttons before comparing players.
 
 The corrected Rogue Reversal harness uses the stylesheet supplied with the game. Its Forward button now occupies 64 by 64 pixels and a click produced one point. On the repaired version idle scored zero and random scored four on both seeds, yielding a floor of zero and reference of eight. Explorer reached 28 and 29, but both final episodes missed the speed cutoff after three retries. The comparison gate uses the asset revision to keep old and corrected measurements distinct. Rebuild the scale with `python gga_eval/build_calibration.py` once the original calibration runs and the saved corrected baseline measurements are available.
+
+### Test the button detector across development games
+
+> **Explain like I'm 5.** If the player wins a game without using the new button trick, that win cannot tell us whether the trick helped.
+
+Run the original explorer and v5b sequentially on the corrected suite. Apply the validity and retry steps from section 5 to each run before comparing.
+
+~~~powershell
+& $py gga_eval/run_suite.py --agent gga_eval/agents/ext_cpu_explorer.py --games dev --seeds a,b --minutes 2 --out gga_eval/runs/repeat_v5b_base
+& $py gga_eval/run_suite.py --agent v5b_text_buttons.py --games dev --seeds a,b --minutes 2 --out gga_eval/runs/repeat_v5b_dev
+& $py gga_eval/gate.py compare gga_eval/runs/repeat_v5b_dev gga_eval/runs/repeat_v5b_base --games dev
+~~~
+
+The original explorer averaged 0.2896 and v5b averaged 0.3681 on 41 common scored pairs across 21 games. Averaging each game's seeds first gives Blarglike the same weight even though it had only one valid pair. The gain was 0.0785, with a 95% interval from −0.0264 to +0.1835. Removing Petty Kingdoms reduced the gain to 0.0325. Of the four wins, only Petty Kingdoms and Radius Raid used the new text-target clicks. The interval crossed zero, so the project kept the original explorer as the reference and skipped the longer test.
