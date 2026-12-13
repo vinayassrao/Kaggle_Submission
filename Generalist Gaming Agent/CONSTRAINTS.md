@@ -24,3 +24,5 @@ the rule it produced, and where the evidence is.
 - 2026-12-12: The two fresh development runs each passed 70/82 episodes after retries. Exclude failed pairs from the comparison. Retain the game/seed evidence and exhausted retry reasons in `gga_eval/runs/v2_dev_{explorer,v2}_2m/gate.txt`. The +1.0000 on Lovely Drive outweighed the total v2 gain, so a higher pooled mean alone cannot justify promotion.
 
 - 2026-12-12: V3 dev retained 70/82 valid episodes. Use only 43 matched scored pairs and average by game, since Blarglike seed B exhausted retries. See `gga_eval/runs/v3_dev_2m/gate.txt` and `v3_dev_comparison.csv`.
+
+- Rogue Reversal stylesheet-v2: the corrected explorer baselines failed the 0.95x speed gate after three retries per seed (0.946x and 0.947x). The raw values of 28 and 29 are diagnostic only. Use validated corrected baselines and match asset revisions when comparing episodes.

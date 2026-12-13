@@ -21,6 +21,7 @@ DATA = COMP / "data"
 HOST = DATA / "generalist-gaming-agent"
 JAM = DATA / "gga-open-jam-games-test-set" / "data" / "extra_games"
 SUITE_JSON = Path(__file__).resolve().parent / "suite.json"
+ASSET_REVISIONS = {"rogue_reversal": "stylesheet-v2"}
 JAM_RENAME = {"off_line": "jam_off_line"}       # the jam copy of the host's sample game
 PLACEHOLDER = {"metric": "reader_value", "direction": "maximize", "reference": 1.0}
 

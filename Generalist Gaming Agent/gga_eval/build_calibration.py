@@ -59,6 +59,58 @@ def assign_holdout(entries):
                 entries[game]["split"] = "holdout"
 
 
+def calibrate(game, spec, idle, agents):
+    floor, basis = idle[game].get("a", (None, "no validated idle reading"))
+    best = [(v, name + "/" + seed) for name, run in agents.items()
+            for seed, (v, _) in run[game].items()]
+    reference = None
+    reason = "no validated active reading"
+    if spec.split == "sample":
+        floor = max(spec.scoring.get("floor", 0), floor or 0)
+        basis = "host floor (default zero) combined with idle: " + basis
+        reference = spec.scoring["reference"]
+        reason = "published host reference"
+    elif floor is None:
+        reason = "no validated idle floor"
+    elif best:
+        peak = max(v for v, _ in best)
+        if peak > floor:
+            reference = 2 * peak
+            reason = "2 x " + str(peak) + " from " + ", ".join(k for v, k in best if v == peak)
+        else:
+            reason = "validated active readings did not beat idle"
+    entry = dict(source=spec.split, genre=spec.genre, split="dev", floor=floor,
+                         floor_basis=basis, reference=reference, reference_basis=reason,
+                         scorable=reference is not None and game != "cavebots")
+    if game == "cavebots":
+        entry["exclusion"] = "no local score reader"
+    return entry
+
+
+def corrected_rogue_entry(spec):
+    game = "rogue_reversal"
+    readings = {name: defaultdict(dict) for name in ("idle", "random", "explorer")}
+    with (ROOT / "rogue_reversal_stylesheet_v2.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    expected = {(name, seed) for name in readings for seed in ("a" if name == "idle" else "ab")}
+    if len(rows) != len(expected) or {(r["baseline"], r["seed"]) for r in rows} != expected:
+        raise ValueError("Incomplete corrected Rogue Reversal calibration")
+    for r in rows:
+        if (r["game"] != game or r["asset_revision"] != registry.ASSET_REVISIONS[game]
+                or float(r["minutes"]) != 2):
+            raise ValueError("Mismatched corrected baseline")
+        if (r["status"] == "ok" and r["has_reader"] == "True" and r["action_errors"] == "0"
+                and float(r["speed"]) >= MIN_SPEED and r["raw_best"]):
+            value = float(r["raw_best"])
+            if not math.isfinite(value):
+                raise ValueError("Non-finite corrected reading")
+            readings[r["baseline"]][game][r["seed"]] = (value, "raw")
+    idle = readings.pop("idle")
+    entry = calibrate(game, spec, idle, readings)
+    entry["asset_revision"] = registry.ASSET_REVISIONS[game]
+    return entry
+
+
 def main():
     compat.setup()
     games = registry.load_all()
@@ -66,31 +118,11 @@ def main():
     agents = {name: load_run(name, "ab", games) for name in ("random", "explorer")}
     entries = {}
     for game, spec in sorted(games.items()):
-        floor, basis = idle[game].get("a", (None, "no validated idle reading"))
-        best = [(v, name + "/" + seed) for name, run in agents.items()
-                for seed, (v, _) in run[game].items()]
-        reference = None
-        reason = "no validated active reading"
-        if spec.split == "sample":
-            floor = max(spec.scoring.get("floor", 0), floor or 0)
-            basis = "host floor (default zero) combined with idle: " + basis
-            reference = spec.scoring["reference"]
-            reason = "published host reference"
-        elif floor is None:
-            reason = "no validated idle floor"
-        elif best:
-            peak = max(v for v, _ in best)
-            if peak > floor:
-                reference = 2 * peak
-                reason = "2 x " + str(peak) + " from " + ", ".join(k for v, k in best if v == peak)
-            else:
-                reason = "validated active readings did not beat idle"
-        entries[game] = dict(source=spec.split, genre=spec.genre, split="dev", floor=floor,
-                             floor_basis=basis, reference=reference, reference_basis=reason,
-                             scorable=reference is not None and game != "cavebots")
-        if game == "cavebots":
-            entries[game]["exclusion"] = "no local score reader"
+        entries[game] = calibrate(game, spec, idle, agents)
     assign_holdout(entries)
+    corrected = corrected_rogue_entry(games["rogue_reversal"])
+    corrected["split"] = entries["rogue_reversal"]["split"]
+    entries["rogue_reversal"] = corrected
     tmp = registry.SUITE_JSON.with_suffix(".json.tmp")
     tmp.write_text(json.dumps({"minutes": 2, "games": entries}, indent=2) + "\n", encoding="utf-8")
     tmp.replace(registry.SUITE_JSON)

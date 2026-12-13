@@ -40,7 +40,7 @@ from gate import MIN_SPEED  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 FIELDS = ["agent", "game", "seed", "minutes", "status", "steps", "action_errors", "raw_best", "floor",
-          "reference", "score", "speed", "wall_s", "has_reader"]
+          "reference", "score", "speed", "wall_s", "has_reader", "asset_revision"]
 
 
 def select_games(spec: str, games: dict) -> list[str]:
@@ -62,6 +62,8 @@ def select_games(spec: str, games: dict) -> list[str]:
 def normalize(game: str, raw):
     """(score, floor, reference); score None when the game has no calibration yet."""
     m = registry.meta(game)
+    if m.get("asset_revision", "") != registry.ASSET_REVISIONS.get(game, ""):
+        return None, None, None
     floor, ref = m.get("floor"), m.get("reference")
     if not m.get("scorable", True) or raw is None or floor is None or ref is None or ref <= floor:
         return None, floor, ref
@@ -151,6 +153,8 @@ def main() -> None:
     seeds = a.seeds.split(",")
     csv_path = out / "episodes.csv"
     rows = list(csv.DictReader(csv_path.open())) if (a.resume and csv_path.exists()) else []
+    if any((r.get("asset_revision") or "") != registry.ASSET_REVISIONS.get(r["game"], "") for r in rows):
+        sys.exit("The saved run uses a different game build. Use a new output folder.")
     if a.redo:
         spec = Path(a.redo[1:]).read_text().split() if a.redo.startswith("@") else a.redo.split(",")
         units = {tuple(u.split(":", 1)) for u in spec if u}
@@ -182,7 +186,8 @@ def main() -> None:
                        "action_errors": meta.get("action_errors"), "raw_best": meta.get("raw_best"),
                        "floor": floor, "reference": ref, "score": None if score is None else round(score, 4),
                        "speed": (meta.get("render_stats") or {}).get("speed"), "wall_s": meta.get("wall_s"),
-                       "has_reader": meta.get("has_reader")}
+                       "has_reader": meta.get("has_reader"),
+                       "asset_revision": registry.ASSET_REVISIONS.get(g, "")}
                 row = {k: "" if v is None else v for k, v in row.items()}
                 w.writerow(row)
                 f.flush()

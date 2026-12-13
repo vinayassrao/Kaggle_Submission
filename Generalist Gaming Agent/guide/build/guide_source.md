@@ -147,3 +147,22 @@ Run the small test with the following command. Check validity with `gate.py run`
 ~~~
 
 All six episodes passed. Both target games scored zero on both seeds, although the agent tried 52 distinct click coordinates in Petty Kingdoms and 49 in Rogue Reversal. The detector saw one recovery layout per episode. The three-game mean rose from 0.1650 to 0.1739 entirely through Roads, the control. V4 stopped at the screen. The full-suite v3 average covers a different set of games and cannot be compared directly with this three-game mean.
+
+## 9. Find a menu control from pixels
+
+> **Explain like I'm 5.** A button can look like a box, but sometimes its writing is easier to spot. Try clicking where the writing is and watch whether the game begins.
+
+V5 groups similarly coloured pixels and looks for rectangles with a contrasting interior. It missed Start on both Petty Kingdoms seeds. V5b uses OpenCV Canny edge detection, which highlights sharp brightness changes. Morphological closing with a horizontal kernel joins nearby letter edges into word-sized shapes. Their centres become click candidates. It tries a fresh region after each stall, without knowing the game's name or the button coordinates. It requires OpenCV in addition to the base explorer dependencies.
+
+V5 scored 0.2205 on the two-game screen. V5b reached 0.7475. Both located-button runs reached the first owned region at 8 seconds, then peaked at 10 and 6. Roads matched the original explorer. These two games were used to choose the method; the screen cannot measure performance on unseen games.
+
+~~~powershell
+& $py gga_eval/run_suite.py --agent v5_visual_buttons.py --games petty_kingdoms,roads --seeds a,b --minutes 2 --out gga_eval/runs/repeat_v5
+& $py gga_eval/run_suite.py --agent v5b_text_buttons.py --games petty_kingdoms,roads --seeds a,b --minutes 2 --out gga_eval/runs/repeat_v5b
+~~~
+
+### Why fixing a game requires new baselines
+
+> **Explain like I'm 5.** If the game's buttons were invisible yesterday, play it again with visible buttons before comparing players.
+
+The corrected Rogue Reversal harness uses the stylesheet supplied with the game. Its Forward button now occupies 64 by 64 pixels and a click produced one point. On the repaired version idle scored zero and random scored four on both seeds, yielding a floor of zero and reference of eight. Explorer reached 28 and 29, but both final episodes missed the speed cutoff after three retries. The comparison gate uses the asset revision to keep old and corrected measurements distinct. Rebuild the scale with `python gga_eval/build_calibration.py` once the original calibration runs and the saved corrected baseline measurements are available.

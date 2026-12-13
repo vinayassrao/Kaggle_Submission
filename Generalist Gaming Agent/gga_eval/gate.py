@@ -86,7 +86,7 @@ def gate_compare(new: Path, best: Path, games: set | None) -> bool:
         for r in _rows(run):
             s = _num(r["score"])
             if s is not None and r["status"] == "ok" and (games is None or r["game"] in games):
-                out.setdefault(r["game"], {})[r["seed"]] = s
+                out.setdefault(r["game"], {})[(r["seed"], r.get("asset_revision") or "")] = s
         return out
     a, b = per_game(new), per_game(best)
     common = sorted(g for g in a if g in b and set(a[g]) & set(b[g]))

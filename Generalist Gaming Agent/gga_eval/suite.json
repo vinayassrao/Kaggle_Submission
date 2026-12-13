@@ -439,8 +439,9 @@
       "floor": 0.0,
       "floor_basis": "raw",
       "reference": 8.0,
-      "reference_basis": "2 x 4.0 from random/b",
-      "scorable": true
+      "reference_basis": "2 x 4.0 from random/a, random/b",
+      "scorable": true,
+      "asset_revision": "stylesheet-v2"
     },
     "sciara_of_colors": {
       "source": "jam",

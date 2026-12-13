@@ -3,3 +3,5 @@ v1,v1_drex_baseline.py,Drex Max starter unchanged (baseline),,0.062,2026-11-27
 v2,v2_brief_recovery.py,Explorer with brief-directed quiet-screen probes; 22 paired dev games; delta +0.0291 (95% CI -0.0834 to +0.1416); gate red,0.3154,,2026-12-12
 v3,v3_stall_recovery.py,Delayed quiet-screen recovery; 22 paired dev games; delta +0.0594 (95% CI -0.0367 to +0.1555); gate red,0.3457,,2026-12-12
 v4,v4_pointer_recovery.py,Pointer-only visual target recovery; three-game screen only; no gain on either target,0.1739,,2026-12-12
+v5,v5_visual_buttons.py,Filled-button segmentation missed Start; 2-game screen,0.2205,,2026-12-12
+v5b,v5b_text_buttons.py,Text-line centres during menu recovery; 2-game screen,0.7475,,2026-12-12

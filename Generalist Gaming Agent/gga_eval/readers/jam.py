@@ -21,6 +21,7 @@ PINS = {
     'Action/ranger_down/browser.js': 'bab23ce2673ece48b43386ff677189837ffd556f61a7c89bad60f92c7b5115b8',
     'Action/star_crasher/scripts/star-crasher.js': 'ff793452d60e23c4d8ae572fa43abde5ab3f15efd04856a7d912bbb9bb5f0343',
     'Adventure/cat_out/build/index.js': '6ed7c076d27a13570b3ba3c417e53c8bf46bf5b96c6e2bc6de5a42a065f3a0bf',
+    'Adventure/rogue_reversal/index.html': '17b91b7a9962f91874e982da6c4f37a38e66f32ffb69622d7e4b07e97326927c',
     'Adventure/rogue_reversal/js/game.js': 'a4db43a61c5d20fa844f7f42d7d9385e04f97ffabb52db8a01a1574ae0eeedba',
     'Adventure/tir/index.html': '22ea0327076527aa80932b8ebbcdb391099839797558ff5f964d05ea46ba107f',
     'Arcade/bridge_the_gap/dist/game.min.js': '517e8042dc2da7010cc81f864af8edd3bfc5860d489fb82821a6ce6c03cc43f3',
@@ -268,7 +269,8 @@ _reader("bittrip", "Platformer/bittrip/game.js",
         "GAME.SCORE of the top-level `var GAME` in src/game.js:16-18 (+1 per 25 ms tick while playing at :59, reset at :77, drawn as Score at :190)")
 _reader("rogue_reversal", "Adventure/rogue_reversal/js/game.js",
         f"return {{{_PLAY}, value: Number(Score.total()) || 0}};",
-        "Score.total() of the top-level `var Score` module (js/game.js:62-96; increment per forward/backward step at :1132/:1146, rendered into #score)")
+        "Score.total() of the top-level `var Score` module (js/game.js:62-96; increment per forward/backward step at :1132/:1146, rendered into #score)",
+        more=(("Adventure/rogue_reversal/index.html", (('href="css/game.min.css"', 'href="css/game.css"'),)),))
 _reader("fat_kids_trampoline", "Sports/fat_kids_trampoline/bundle.js",
         "const g = globalThis.__ourFK; if (!g || !g.score) return {state: 'loading', value: 0};"
         f"return {{{_PLAY}, value: Math.max(Number(g.score[1]) || 0, Number(g.score[2]) || 0)}};",

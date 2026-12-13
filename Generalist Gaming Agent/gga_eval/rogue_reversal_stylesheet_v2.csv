@@ -1,0 +1,6 @@
+baseline,game,seed,minutes,status,action_errors,raw_best,speed,has_reader,asset_revision
+idle,rogue_reversal,a,2.0,ok,0,0,0.999,True,stylesheet-v2
+random,rogue_reversal,a,2.0,ok,0,4,0.989,True,stylesheet-v2
+random,rogue_reversal,b,2.0,ok,0,4,0.985,True,stylesheet-v2
+explorer,rogue_reversal,a,2.0,ok,0,28,0.946,True,stylesheet-v2
+explorer,rogue_reversal,b,2.0,ok,0,29,0.947,True,stylesheet-v2

@@ -1,0 +1,5 @@
+game,seed,explorer_raw,v5_raw,v5b_raw,explorer_score,v5_score,v5b_score,v5b_speed,v5b_first_positive_s
+petty_kingdoms,a,0,0,10,0.0,0.0,1.0,0.951,8.0
+petty_kingdoms,b,0,0,6,0.0,0.0,1.0,0.961,8.0
+roads,a,898,660,898,0.4902,0.3603,0.4902,0.975,6.2
+roads,b,916,956,916,0.5,0.5218,0.5,0.981,6.2
