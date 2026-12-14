@@ -180,3 +180,19 @@ Run the original explorer and v5b sequentially on the corrected suite. Apply the
 ~~~
 
 The original explorer averaged 0.2896 and v5b averaged 0.3681 on 41 common scored pairs across 21 games. Averaging each game's seeds first gives Blarglike the same weight even though it had only one valid pair. The gain was 0.0785, with a 95% interval from −0.0264 to +0.1835. Removing Petty Kingdoms reduced the gain to 0.0325. Of the four wins, only Petty Kingdoms and Radius Raid used the new text-target clicks. The interval crossed zero, so the project kept the original explorer as the reference and skipped the longer test.
+
+## 10. Follow the controls in v6
+
+> **Explain like I'm 5.** A button can work like a piano key or a doorbell. Sometimes you must keep pressing it. Sometimes you must let go before it works again.
+
+Read the controls field before choosing a recovery action. V6 builds on v5b. It accepts intervening words in a click instruction like “Click the Let's start! button”. When a game asks for a specific held key, it tries a 500 millisecond hold after 27 quiet observations. For games with explicit key-release instructions, a movement sequence holds for 150 milliseconds and then clears the keys. The agent uses the brief and images. The score reader is reserved for evaluation.
+
+Run each command separately. Check each suite and finish flagged retries using section 5 before comparing.
+
+~~~powershell
+& $py gga_eval/run_suite.py --agent gga_eval/agents/ext_cpu_explorer.py --games dev --seeds a,b --minutes 2 --out gga_eval/runs/repeat_v6_base
+& $py gga_eval/run_suite.py --agent v6_control_semantics.py --games dev --seeds a,b --minutes 2 --out gga_eval/runs/repeat_v6
+& $py gga_eval/gate.py compare gga_eval/runs/repeat_v6 gga_eval/runs/repeat_v6_base --games dev
+~~~
+
+V6 averaged 0.3984 against the fresh explorer's 0.2837 across 22 games. V5b's earlier comparison covered 21 games, so a direct difference between the headline means mixes agent changes with a different game set. Lovely Drive went from zero on both v5b seeds to 19 and 21 raw. Lost Parents rose from zero to 1 and 4 without a calibrated scale. Ranger Down still scored zero. The overall gain of 0.1147 shrinks to 0.0262 without Lovely Drive and Petty Kingdoms. The 95% interval for the full comparison included zero, so the short test ended without a ten-minute confirmation.

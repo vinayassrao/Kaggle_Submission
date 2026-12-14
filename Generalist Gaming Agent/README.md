@@ -146,6 +146,7 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v4 | `v4_pointer_recovery.py` | Click distinct visual targets during pointer-only recovery | Three-game screen 0.1739 vs 0.1650; both target games stayed at zero | Unsubmitted |
 | v5 | `v5_visual_buttons.py` | Locate filled, text-bearing regions in menu screenshots | 0.2205 on the two-game screen; both target seeds stayed at zero | Unsubmitted |
 | v5b | `v5b_text_buttons.py` | Search text-line centres after normal openers stall | Two-game screen 0.7475 vs 0.2476. Full paired DEV 0.3681 vs 0.2896 | Unsubmitted |
+| v6 | `v6_control_semantics.py` | Menu text, explicit holds and discrete key releases | 0.3984 vs original explorer 0.2837 on 22 paired DEV games | Unsubmitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -203,3 +204,12 @@ The original explorer ran first, then v5b. Both played 41 development games with
 Averaging matched seeds within each game first gave explorer 0.2896 and v5b 0.3681. The paired gain was +0.0785, with a 95% t interval of −0.0264 to +0.1835. Four games improved, two declined and 15 tied. Restricting to the 20 games with both seeds gave 0.3039 vs 0.3864. Excluding Petty Kingdoms alone reduced the gain to +0.0325.
 
 The new text-target action appeared on two scored games, Petty Kingdoms (+1.0000) and Radius Raid (+0.1875). Bridge the Gap and Fat Kids Trampoline also improved without using that action, so the total difference includes variation unrelated to the new clicks. Roads tied on both seeds. The confidence interval includes zero, so the original explorer remains the baseline and ten-minute confirmation was skipped.
+
+
+## V6 full development comparison, 14 December 2026
+
+V5b logged 29 Space taps per seed on Lovely Drive while the brief called for a held throttle. Lost Parents used “Let's start!” and never triggered the original menu pattern. Ranger Down asked for a key release for each move, yet the explorer mostly sent held sequences. All three games scored zero on both v5b seeds. V6 extends v5b to recognize intervening words in click instructions, try a 500 ms hold after sustained stillness and release movement keys after 150 ms when the controls describe release events.
+
+The original explorer ran first and v6 second on all 41 DEV games with seeds A and B, two minutes each. The validity gate accepted 70 and 68 episodes respectively after retries. The paired comparison covered 44 scored episodes per agent across 22 games. Explorer averaged 0.2837 and v6 averaged 0.3984. The mean gain of +0.1147 had a paired 95% interval of −0.0148 to +0.2442. Six games improved, 16 tied and none fell. The interval includes zero, so the ten-minute confirmation condition was unmet.
+
+Lovely Drive reached 19 and 21 raw, Petty Kingdoms reached 10 and 6, and the normalized scores for both games reached the ceiling twice. Excluding those games, the remaining 20 averaged 0.3121 vs 0.3382 (+0.0262). Bridge the Gap and Stay Off the Line improved without any new action firing, which limits attribution. Lost Parents reached raw values of 1 and 4 but lacks a reference. Ranger Down stayed at zero despite 99 and 101 explicit releases. [Episode scores and action counts](v6_dev_comparison.csv)

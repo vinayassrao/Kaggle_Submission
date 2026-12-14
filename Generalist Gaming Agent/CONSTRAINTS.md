@@ -28,3 +28,5 @@ the rule it produced, and where the evidence is.
 - Rogue Reversal stylesheet-v2: the corrected explorer baselines failed the 0.95x speed gate after three retries per seed (0.946x and 0.947x). The raw values of 28 and 29 are diagnostic only. Use validated corrected baselines and match asset revisions when comparing episodes.
 
 - 2026-12-13: V5b full development comparison retained 68/82 explorer and 65/82 candidate episodes. Use matched valid seeds and game revisions. Two wins occurred with zero text-target clicks, so check action traces before attributing score changes to the detector. See v5b_dev_comparison.csv.
+
+- 2026-12-14: V6 issued 99 and 101 explicit release sequences on Ranger Down with zero score both times. Inspect movement and item collection separately before treating a release event as evidence of progress. See v6_dev_comparison.csv.
