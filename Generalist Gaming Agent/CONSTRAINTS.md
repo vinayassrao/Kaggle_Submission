@@ -30,3 +30,5 @@ the rule it produced, and where the evidence is.
 - 2026-12-13: V5b full development comparison retained 68/82 explorer and 65/82 candidate episodes. Use matched valid seeds and game revisions. Two wins occurred with zero text-target clicks, so check action traces before attributing score changes to the detector. See v5b_dev_comparison.csv.
 
 - 2026-12-14: V6 issued 99 and 101 explicit release sequences on Ranger Down with zero score both times. Inspect movement and item collection separately before treating a release event as evidence of progress. See v6_dev_comparison.csv.
+
+- 2026-12-14: Upload the complete notebook from notebooks/ for competition runs. The standalone v6 Python file failed on Kaggle because v5b_text_buttons was missing. Verify the server loads Agent and the run produces submission.parquet before submitting.
