@@ -196,3 +196,7 @@ Run each command separately. Check each suite and finish flagged retries using s
 ~~~
 
 V6 averaged 0.3984 against the fresh explorer's 0.2837 across 22 games. V5b's earlier comparison covered 21 games, so a direct difference between the headline means mixes agent changes with a different game set. Lovely Drive went from zero on both v5b seeds to 19 and 21 raw. Lost Parents rose from zero to 1 and 4 without a calibrated scale. Ranger Down still scored zero. The overall gain of 0.1147 shrinks to 0.0262 without Lovely Drive and Petty Kingdoms. The 95% interval for the full comparison included zero, so the short test ended without a ten-minute confirmation.
+
+> **Explain like I'm 5** We practiced on one set of games and then played a different set at the tournament. The scores come from different tests.
+
+Kaggle scored v6 at 0.071 on the public games, up 0.009 from v1's 0.062. That single comparison cannot separate agent improvements from run-to-run variability. The local score of 0.3984 uses different games and reference values. Upload the complete notebook in `notebooks/` because the standalone Python file imports earlier versions that Kaggle does not have.

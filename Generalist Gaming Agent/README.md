@@ -146,7 +146,7 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v4 | `v4_pointer_recovery.py` | Click distinct visual targets during pointer-only recovery | Three-game screen 0.1739 vs 0.1650; both target games stayed at zero | Unsubmitted |
 | v5 | `v5_visual_buttons.py` | Locate filled, text-bearing regions in menu screenshots | 0.2205 on the two-game screen; both target seeds stayed at zero | Unsubmitted |
 | v5b | `v5b_text_buttons.py` | Search text-line centres after normal openers stall | Two-game screen 0.7475 vs 0.2476. Full paired DEV 0.3681 vs 0.2896 | Unsubmitted |
-| v6 | `v6_control_semantics.py` | Menu text, explicit holds and discrete key releases | 0.3984 vs original explorer 0.2837 on 22 paired DEV games | [Notebook version 2](https://www.kaggle.com/code/anayarao/v6-control-semantics-ipynb), submitted 2026-12-14 (59847714), score pending |
+| v6 | `v6_control_semantics.py` | Menu text, explicit holds and discrete key releases | 0.3984 vs original explorer 0.2837 on 22 paired DEV games | [Notebook version 2](https://www.kaggle.com/code/anayarao/v6-control-semantics-ipynb), submitted 2026-12-14 (59847714), public 0.071 |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?

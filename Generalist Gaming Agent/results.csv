@@ -6,4 +6,4 @@ v4,v4_pointer_recovery.py,Pointer-only visual target recovery; three-game screen
 v5,v5_visual_buttons.py,Filled-button segmentation missed Start; 2-game screen,0.2205,,2026-12-12
 v5b,v5b_text_buttons.py,Text-line centres during menu recovery; 2-game screen,0.7475,,2026-12-12
 v5b,v5b_text_buttons.py,"Full DEV, 41 matched episodes over 21 games vs explorer 0.2896, gain +0.0785 (95% CI -0.0264 to +0.1835), gate red",0.3681,,2026-12-13
-v6,v6_control_semantics.py,"Full DEV against explorer 0.2837 on 22 games, delta +0.1147 (95% CI -0.0148 to +0.2442), gate red",0.3984,,2026-12-14
+v6,v6_control_semantics.py,"Full DEV against explorer 0.2837 on 22 games, delta +0.1147 (95% CI -0.0148 to +0.2442), gate red",0.3984,0.071,2026-12-14
