@@ -226,3 +226,24 @@ The seven-game average rose from 0.5047 to 0.6263. On 22 scored development game
 > **Explain like I'm 5** A player who starts faster may get overtaken in a longer race.
 
 Repeat the seven-game commands with `--minutes 10` and new output folders. Compare raw values too. The two-minute reference caps each normalized score at 1, so Lovely Drive's 26 vs 42 on seed A counts as a tie. At ten minutes v7 averaged 0.7649 against v6's 0.8502. Fat Kids Trampoline fell from 4 and 5 to 1 and 2. The cooldown appeared on 14 decisions in Ranger Down seed B only. The seven-game difference has a wide 95% interval from −0.3168 to +0.1462. Keep v6 until another version demonstrates a reliable gain.
+
+## V8a and v8b — Choosing controls and asking for visual advice
+
+> **Explain like I'm 5** The pause button is useful, but pressing it while trying to move interrupts the game.
+
+V8a starts from v6. It separates pause, reset and mute controls from ordinary moves, filters recovery actions, and removes keyboard actions for pointer-only games. A reset named in the brief can still be tried after sustained stillness. On seven games the mean rose from 0.5047 to 0.5872. Fat Kids Trampoline improved from 0 to 3 on seed A, while Roads fell on both seeds.
+
+> **Explain like I'm 5** A helper looks at a picture while you keep playing. If the picture is too old, ignore the suggestion.
+
+V8b sends screenshots and the control brief to Qwen3-VL 2B through Ollama on the same PC. A background thread waits for one answer at a time. The agent checks the game, elapsed time, screen changes and allowed inputs before applying a suggestion. Median reply time was 1.727 seconds. It used 83 of 157 replies. V8b averaged 0.6162, up 0.0290 over v8a. Both versions have wide uncertainty intervals. Petty Kingdoms fell from 2 twice with v8a to 1 twice with v8b. Neither has completed full DEV.
+
+From the competition folder run these one at a time. Finish validity checks and retries before starting the next run. Use the v6 seven-game scores as the comparison. Ollama must be running locally for v8b. Check the replies column or vision metadata to detect a silent fallback to v8a.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+$games = 'ranger_down,bridge_the_gap,fat_kids_trampoline,lovely_drive,petty_kingdoms,roads,radius_raid'
+& $py gga_eval/run_suite.py --agent v8a_control_filter.py --games $games --seeds a,b --minutes 2 --out gga_eval/runs/check_v8a
+ollama show qwen3-vl:2b
+& $py gga_eval/run_suite.py --agent v8b_vision_coach.py --games $games --seeds a,b --minutes 2 --out gga_eval/runs/check_v8b
+ollama stop qwen3-vl:2b
+~~~

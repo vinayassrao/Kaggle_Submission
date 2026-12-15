@@ -148,6 +148,8 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v5b | `v5b_text_buttons.py` | Search text-line centres after normal openers stall | Two-game screen 0.7475 vs 0.2476. Full paired DEV 0.3681 vs 0.2896 | Unsubmitted |
 | v6 | `v6_control_semantics.py` | Menu text, explicit holds and discrete key releases | 0.3984 vs original explorer 0.2837 on 22 paired DEV games | [Notebook version 2](https://www.kaggle.com/code/anayarao/v6-control-semantics-ipynb), submitted 2026-12-14 (59847714), public 0.071 |
 | v7 | [v7_action_memory.py](v7_action_memory.py) | Delayed visual feedback and faster key-release decisions | 0.4541 vs v6 0.3984 and explorer 0.2837 on 22 paired DEV games | [Notebook version 1](https://www.kaggle.com/code/anayarao/v7-action-memory), submitted 2026-12-15 (59909439), score pending |
+| v8a | [v8a_control_filter.py](v8a_control_filter.py) | Filter gameplay and recovery controls in v6 | 0.5872 vs v6 0.5047 on seven games | Unsubmitted |
+| v8b | [v8b_vision_coach.py](v8b_vision_coach.py) | V8a with asynchronous local Qwen3-VL 2B | 0.6162 vs v6 0.5047 on seven games | Local Ollama required |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -222,3 +224,9 @@ The [seven-game test](v7_screen_comparison.csv) averaged 0.6263 vs 0.5047 for v6
 The paired gain over v6 was +0.0557 (95% interval −0.0163 to +0.1277, 7 wins, 6 ties and 9 losses). The gain over the original explorer was +0.1704 (+0.0248 to +0.3160). Ranger Down and Bridge the Gap improved on both seeds. Boing Kat fell by 0.1489 on both. The cooldown never activated in the saved DEV runs, so the improvement cannot be credited to avoiding repeated actions. Delayed feedback and shorter pauses after releases changed together. The [standalone notebook](notebooks/v7_action_memory.ipynb) bundles the inherited classes.
 
 The [ten-minute comparison](v7_10m_comparison.csv) replayed the original seven games with both seeds and both agents sequentially. All 28 final episodes passed after one v6 retry. With the same two-minute calibration, v7 averaged 0.7649 vs 0.8502 for v6 (difference −0.0853, 95% interval −0.3168 to +0.1462). V7 gained on Ranger Down and Bridge the Gap, lost on Fat Kids Trampoline and Roads, and tied on three capped games. Only Ranger Down seed B logged cooldown decisions (14). Retain v6. This targeted subset overlaps DEV and does not estimate holdout performance.
+
+## V8 control filtering and vision
+
+[Control-only results](v8a_screen_2m.csv) and [vision results](v8b_screen_2m.csv) cover both seeds on seven DEV games, two minutes per episode. All 28 passed the validity checks. Paired gains over saved v6 were +0.0826 (95% interval −0.1056 to +0.2708) and +0.1115 (−0.2187 to +0.4417). V8b gained 0.0290 over v8a (−0.2082 to +0.2661). The smoke test for the [v8a notebook](notebooks/v8a_control_filter.ipynb) validated 1,680 actions. V8b requires a local Ollama server with qwen3-vl:2b and cannot run unchanged on Kaggle.
+
+Qwen returned 157 plans with median latency 1.727 s. The agent applied 83, rejected 61 incompatible replies and nine changed scenes, and saw four abstentions. Both candidates improved Fat Kids Trampoline on seed A. V8b improved Roads on both seeds but scored 1 twice in Petty Kingdoms vs 10 and 6 for v6. Full DEV and ten-minute testing are pending. Resume each candidate sequentially with --games dev --seeds a,b --minutes 2 --resume --frames-every 5 using its existing gga_eval/runs/v8a_dev_2m or gga_eval/runs/v8b_dev_2m directory.
