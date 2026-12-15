@@ -227,6 +227,8 @@ The seven-game average rose from 0.5047 to 0.6263. On 22 scored development game
 
 Repeat the seven-game commands with `--minutes 10` and new output folders. Compare raw values too. The two-minute reference caps each normalized score at 1, so Lovely Drive's 26 vs 42 on seed A counts as a tie. At ten minutes v7 averaged 0.7649 against v6's 0.8502. Fat Kids Trampoline fell from 4 and 5 to 1 and 2. The cooldown appeared on 14 decisions in Ranger Down seed B only. The seven-game difference has a wide 95% interval from −0.3168 to +0.1462. Keep v6 until another version demonstrates a reliable gain.
 
+Kaggle scored v7 at 0.059, down 0.012 from v6. The seven-game long test and the public score both favored v6.
+
 ## V8a and v8b — Choosing controls and asking for visual advice
 
 > **Explain like I'm 5** The pause button is useful, but pressing it while trying to move interrupts the game.

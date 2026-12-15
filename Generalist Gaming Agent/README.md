@@ -147,7 +147,7 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v5 | `v5_visual_buttons.py` | Locate filled, text-bearing regions in menu screenshots | 0.2205 on the two-game screen; both target seeds stayed at zero | Unsubmitted |
 | v5b | `v5b_text_buttons.py` | Search text-line centres after normal openers stall | Two-game screen 0.7475 vs 0.2476. Full paired DEV 0.3681 vs 0.2896 | Unsubmitted |
 | v6 | `v6_control_semantics.py` | Menu text, explicit holds and discrete key releases | 0.3984 vs original explorer 0.2837 on 22 paired DEV games | [Notebook version 2](https://www.kaggle.com/code/anayarao/v6-control-semantics-ipynb), submitted 2026-12-14 (59847714), public 0.071 |
-| v7 | [v7_action_memory.py](v7_action_memory.py) | Delayed visual feedback and faster key-release decisions | 0.4541 vs v6 0.3984 and explorer 0.2837 on 22 paired DEV games | [Notebook version 1](https://www.kaggle.com/code/anayarao/v7-action-memory), submitted 2026-12-15 (59909439), score pending |
+| v7 | [v7_action_memory.py](v7_action_memory.py) | Delayed visual feedback and faster key-release decisions | 0.4541 vs v6 0.3984 and explorer 0.2837 on 22 paired DEV games | [Notebook version 1](https://www.kaggle.com/code/anayarao/v7-action-memory), submitted 2026-12-15 (59909439), public 0.059 |
 | v8a | [v8a_control_filter.py](v8a_control_filter.py) | Filter gameplay and recovery controls in v6 | 0.5872 vs v6 0.5047 on seven games | Unsubmitted |
 | v8b | [v8b_vision_coach.py](v8b_vision_coach.py) | V8a with asynchronous local Qwen3-VL 2B | 0.6162 vs v6 0.5047 on seven games | Local Ollama required |
 
