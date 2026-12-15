@@ -32,3 +32,5 @@ the rule it produced, and where the evidence is.
 - 2026-12-14: V6 issued 99 and 101 explicit release sequences on Ranger Down with zero score both times. Inspect movement and item collection separately before treating a release event as evidence of progress. See v6_dev_comparison.csv.
 
 - 2026-12-14: Upload the complete notebook from notebooks/ for competition runs. The standalone v6 Python file failed on Kaggle because v5b_text_buttons was missing. Verify the server loads Agent and the run produces submission.parquet before submitting.
+
+- 2026-12-15: V7 logged zero decisions with a cooldown across 82 DEV episodes. Test whether the same screen and action recur before using memory to explain gains. Both seeds of Star Crasher, Far From Ground Control, Dodge That Shit, Backspace Figadore, Captain Katamov and Rogue Reversal stayed below 0.95 speed after three retries. Exclude their slow runs.

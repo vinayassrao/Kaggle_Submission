@@ -1,0 +1,15 @@
+game,seed,asset_revision,explorer_score,v6_score,v7_score,delta_vs_v6,v6_raw,v7_raw,v7_speed,cooldown_decisions,releases
+bridge_the_gap,a,,0.0,0.0,0.5,0.5,0,2,0.998,0,0
+bridge_the_gap,b,,0.25,0.5,0.75,0.25,2,3,0.996,0,0
+fat_kids_trampoline,a,,0.0,0.0,0.0,0.0,0,0,0.984,0,0
+fat_kids_trampoline,b,,0.25,0.25,0.25,0.0,1,1,0.984,0,0
+lovely_drive,a,,0.0,1.0,1.0,0.0,19,17,1.0,0,0
+lovely_drive,b,,0.0,1.0,1.0,0.0,21,23,1.0,0,0
+petty_kingdoms,a,,0.0,1.0,1.0,0.0,10,8,0.999,0,0
+petty_kingdoms,b,,0.0,1.0,1.0,0.0,6,7,0.999,0,0
+radius_raid,a,,0.5,0.6,0.55,-0.05,120,110,1.0,0,0
+radius_raid,b,,0.45,0.725,0.75,0.025,145,150,1.0,0,0
+ranger_down,a,,0.0,0.0,0.5,0.5,0,6,1.0,0,130
+ranger_down,b,,0.0,0.0,0.5,0.5,0,6,1.0,0,163
+roads,a,,0.4902,0.4902,0.4902,0.0,898,898,1.0,0,0
+roads,b,,0.5,0.5,0.4782,-0.0218,916,876,1.0,0,0

@@ -147,6 +147,7 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v5 | `v5_visual_buttons.py` | Locate filled, text-bearing regions in menu screenshots | 0.2205 on the two-game screen; both target seeds stayed at zero | Unsubmitted |
 | v5b | `v5b_text_buttons.py` | Search text-line centres after normal openers stall | Two-game screen 0.7475 vs 0.2476. Full paired DEV 0.3681 vs 0.2896 | Unsubmitted |
 | v6 | `v6_control_semantics.py` | Menu text, explicit holds and discrete key releases | 0.3984 vs original explorer 0.2837 on 22 paired DEV games | [Notebook version 2](https://www.kaggle.com/code/anayarao/v6-control-semantics-ipynb), submitted 2026-12-14 (59847714), public 0.071 |
+| v7 | [v7_action_memory.py](v7_action_memory.py) | Delayed visual feedback and faster key-release decisions | 0.4541 vs v6 0.3984 and explorer 0.2837 on 22 paired DEV games | Unsubmitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -213,3 +214,11 @@ V5b logged 29 Space taps per seed on Lovely Drive while the brief called for a h
 The original explorer ran first and v6 second on all 41 DEV games with seeds A and B, two minutes each. The validity gate accepted 70 and 68 episodes respectively after retries. The paired comparison covered 44 scored episodes per agent across 22 games. Explorer averaged 0.2837 and v6 averaged 0.3984. The mean gain of +0.1147 had a paired 95% interval of −0.0148 to +0.2442. Six games improved, 16 tied and none fell. The interval includes zero, so the ten-minute confirmation condition was unmet.
 
 Lovely Drive reached 19 and 21 raw, Petty Kingdoms reached 10 and 6, and the normalized scores for both games reached the ceiling twice. Excluding those games, the remaining 20 averaged 0.3121 vs 0.3382 (+0.0262). Bridge the Gap and Stay Off the Line improved without any new action firing, which limits attribution. Lost Parents reached raw values of 1 and 4 but lacks a reference. Ranger Down stayed at zero despite 99 and 101 explicit releases. [Episode scores and action counts](v6_dev_comparison.csv)
+
+## V7 delayed feedback
+
+The [seven-game test](v7_screen_comparison.csv) averaged 0.6263 vs 0.5047 for v6. Reused these 14 episodes in [full DEV](v7_dev_comparison.csv), finishing all 82 episodes sequentially. After retries 68 passed validation, with 44 calibrated pairs across 22 games. We compared the same seed and asset revision with saved v6 and explorer runs. No holdout games were used.
+
+The paired gain over v6 was +0.0557 (95% interval −0.0163 to +0.1277, 7 wins, 6 ties and 9 losses). The gain over the original explorer was +0.1704 (+0.0248 to +0.3160). Ranger Down and Bridge the Gap improved on both seeds. Boing Kat fell by 0.1489 on both. The cooldown never activated in the saved DEV runs, so the improvement cannot be credited to avoiding repeated actions. Delayed feedback and shorter pauses after releases changed together. The [standalone notebook](notebooks/v7_action_memory.ipynb) bundles the inherited classes.
+
+The [ten-minute comparison](v7_10m_comparison.csv) replayed the original seven games with both seeds and both agents sequentially. All 28 final episodes passed after one v6 retry. With the same two-minute calibration, v7 averaged 0.7649 vs 0.8502 for v6 (difference −0.0853, 95% interval −0.3168 to +0.1462). V7 gained on Ranger Down and Bridge the Gap, lost on Fat Kids Trampoline and Roads, and tied on three capped games. Only Ranger Down seed B logged cooldown decisions (14). Retain v6. This targeted subset overlaps DEV and does not estimate holdout performance.

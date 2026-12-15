@@ -200,3 +200,29 @@ V6 averaged 0.3984 against the fresh explorer's 0.2837 across 22 games. V5b's ea
 > **Explain like I'm 5** We practiced on one set of games and then played a different set at the tournament. The scores come from different tests.
 
 Kaggle scored v6 at 0.071 on the public games, up 0.009 from v1's 0.062. That single comparison cannot separate agent improvements from run-to-run variability. The local score of 0.3984 uses different games and reference values. Upload the complete notebook in `notebooks/` because the standalone Python file imports earlier versions that Kaggle does not have.
+
+## V7 — Waiting to see what an action did
+
+> **Explain like I'm 5** When you press a button, give the game a moment to react. If the same button keeps doing nothing in the same place, try another button for a little while.
+
+V6 rewarded changes between successive pictures. V7 checks a gameplay action after two observations, about 400 milliseconds after choosing it at the normal pace. It subtracts an estimate of recent background motion so a blinking sign earns less credit. Visual change is still an imperfect measure of progress. For controls that work on key release, it also chooses again sooner.
+
+> **Explain like I'm 5** Remember a room by its big shapes. Two rooms with the same wallpaper can still be different.
+
+The screen signature is a 6 by 8 grid of average brightness values grouped into eight shades. After two nearly motionless responses to the same action in a matching view within 100 decisions, the agent temporarily avoids that choice for 30 decisions when alternatives exist. That pause is called a cooldown. A later visible response can clear the memory. A screen match can miss a real repeat if a moving object changes one tile.
+
+To repeat the test, run the following from the competition folder. Use a fresh output folder for each version. Run each command separately and apply section 5's validity checks and retries before comparing. For the full suite change the games argument to dev for both agents and choose new output folders.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+$games = 'ranger_down,bridge_the_gap,fat_kids_trampoline,lovely_drive,petty_kingdoms,roads,radius_raid'
+& $py gga_eval/run_suite.py --agent v6_control_semantics.py --games $games --seeds a,b --minutes 2 --out gga_eval/runs/check_v6
+& $py gga_eval/run_suite.py --agent v7_action_memory.py --games $games --seeds a,b --minutes 2 --out gga_eval/runs/check_v7
+& $py gga_eval/gate.py compare gga_eval/runs/check_v7 gga_eval/runs/check_v6 --games dev
+~~~
+
+The seven-game average rose from 0.5047 to 0.6263. On 22 scored development games it rose from 0.3984 to 0.4541. The 95% interval for the gain spans −0.0163 to +0.1277, so the improvement over v6 remains uncertain. The cooldown count was zero. A useful follow-up is to test delayed feedback and faster key decisions separately. Keep the evaluation score reader outside the agent.
+
+> **Explain like I'm 5** A player who starts faster may get overtaken in a longer race.
+
+Repeat the seven-game commands with `--minutes 10` and new output folders. Compare raw values too. The two-minute reference caps each normalized score at 1, so Lovely Drive's 26 vs 42 on seed A counts as a tie. At ten minutes v7 averaged 0.7649 against v6's 0.8502. Fat Kids Trampoline fell from 4 and 5 to 1 and 2. The cooldown appeared on 14 decisions in Ranger Down seed B only. The seven-game difference has a wide 95% interval from −0.3168 to +0.1462. Keep v6 until another version demonstrates a reliable gain.
