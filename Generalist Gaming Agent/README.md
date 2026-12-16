@@ -150,6 +150,7 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v7 | [v7_action_memory.py](v7_action_memory.py) | Delayed visual feedback and faster key-release decisions | 0.4541 vs v6 0.3984 and explorer 0.2837 on 22 paired DEV games | [Notebook version 1](https://www.kaggle.com/code/anayarao/v7-action-memory), submitted 2026-12-15 (59909439), public 0.059 |
 | v8a | [v8a_control_filter.py](v8a_control_filter.py) | Filter gameplay and recovery controls in v6 | 0.4309 vs v6 0.4346 on 20 paired DEV games | Unsubmitted |
 | v8b | [v8b_vision_coach.py](v8b_vision_coach.py) | V8a with asynchronous local Qwen3-VL 2B | 0.4210 vs v6 0.4346 on 20 paired DEV games | Local Ollama required |
+| v9a | [v9a_control_roles.py](v9a_control_roles.py) | V6 with context-aware control parsing | 0.4085 vs matched v6 0.4132 on 20 DEV games | Unsubmitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -242,3 +243,11 @@ The [v8a comparison](v8a_dev_2m.csv) and [v8b comparison](v8b_dev_2m.csv) each c
 | v8b | 0.4510 | 0.3909 | 0.4210 | −0.0136 | −0.1401 to +0.1129 |
 
 V8b averaged 0.0099 below v8a (95% interval −0.0949 to +0.0750). Across the 82 retained episode logs, 510 of 1,076 replies were applied, with median reply latency 1.73 s. On Super Section both agents filtered out Space, required to start as well as restart. Neither version sent Space in either seed. On Terraform, v8b applied 33 suggestions and scored zero twice. On Petty Kingdoms 19 of 24 applied suggestions were the same click. These traces motivate testing context-aware key handling and repeated-click suppression separately. Neither candidate beat v6 on the paired mean, so no ten-minute runs were triggered. Retain v6. Holdout unchanged.
+
+## V9a control roles
+
+The [CPU notebook](notebooks/v9a_control_roles.ipynb) bundles v6 and the revised parser. Both script and notebook passed 1,680 synthetic actions each. Controls are parsed separately from the goal. Negated mouse and keyboard input, unavailable directional controls, player numbers and time quantities are filtered. A key that starts and restarts a game stays available.
+
+The [revised seven-game screen](v9a_screen_2m.csv) retained six games after retries. Super Section failed the speed cutoff on both seeds, even though the agent sent Space and avoided mouse clicks. V9a averaged 0.6115 vs 0.5742 for v6 on the remaining six. The [full DEV comparison](v9a_dev_2m.csv) included these same runs. Both seeds were attempted sequentially on 41 games. Of 82 episodes, 16 stayed below 0.95 speed, two had no reader, and 40 of the 64 validated episodes had a calibrated paired score. This comparison excludes Super Section and Sopwith Back from the original 22 scored games.
+
+V9a averaged 0.4085 vs v6 0.4132, a paired change of −0.0047 (95% interval −0.0437 to +0.0342). Four games improved, seven fell and nine tied. Fat Kids Trampoline gained on both seeds, while Jam Off Line, Terraform and Roads lost on both. Keep v6. No ten-minute confirmation, v9b, holdout or submission.

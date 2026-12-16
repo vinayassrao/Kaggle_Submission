@@ -1,0 +1,15 @@
+game,seed,revision,v6_raw,v9a_raw,v6_score,v9a_score,delta,speed,space_commands,clicks,start_probes
+bridge_the_gap,a,,0,1,0.0,0.25,0.25,0.992,0,202,0
+bridge_the_gap,b,,2,2,0.5,0.5,0.0,0.992,0,191,0
+fat_kids_trampoline,a,,0,1,0.0,0.25,0.25,1.0,1,1,0
+fat_kids_trampoline,b,,1,2,0.25,0.5,0.25,1.0,1,1,0
+lovely_drive,a,,19,16,1.0,1.0,0.0,1.0,21,21,0
+lovely_drive,b,,21,16,1.0,1.0,0.0,0.997,22,22,0
+petty_kingdoms,a,,10,2,1.0,1.0,0.0,0.999,0,181,0
+petty_kingdoms,b,,6,2,1.0,1.0,0.0,0.997,0,186,0
+roads,a,,898,674,0.4902,0.3679,-0.1223,1.0,0,124,0
+roads,b,,916,876,0.5,0.4782,-0.0218,1.0,0,124,0
+super_section,a,,1652,1612,0.3588,,,0.939,70,0,14
+super_section,b,,2302,0,0.5,,,0.93,115,0,67
+terraform,a,,78,73,0.619,0.5794,-0.0396,1.0,8,131,0
+terraform,b,,67,52,0.5317,0.4127,-0.119,1.0,7,124,0

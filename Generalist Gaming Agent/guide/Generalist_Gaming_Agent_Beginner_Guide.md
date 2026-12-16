@@ -266,3 +266,23 @@ Each version had 40 matched scores on 20 games across both seeds. V6 averaged 0.
 > **Explain like I'm 5** One button can have two jobs. If you hide the restart button, you might also hide the start button.
 
 Super Section uses Space for starting and restarting. The filter removed it everywhere. Neither candidate scored on either seed. A future test should separate menu actions from gameplay actions and count how often the advisor repeats a click without making progress.
+
+## V9a — Reading controls in context
+
+> **Explain like I'm 5** If a sign says “no mouse,” we should leave the mouse alone. If Space starts the game and also restarts it, we still need it to start.
+
+V9a starts from v6. The parser checks which inputs the game explicitly rules out and keeps keys that have both a starting and a recovery role. It treats the 8 in an eight-second countdown differently from a command to press 8. Both versions of the code, the script and the bundled notebook, passed 1,680 synthetic action checks each. A legal action can still miss its timing.
+
+> **Explain like I'm 5** Winning the practice round is encouraging. The bigger test tells us whether the idea works across more games.
+
+Use the competition folder and finish one command before starting another. Follow section 5 for retries. To reproduce the comparison, use the same commands with v6_control_semantics.py and a separate output folder for v6.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+$games = 'super_section,terraform,petty_kingdoms,roads,bridge_the_gap,fat_kids_trampoline,lovely_drive'
+& $py gga_eval/run_suite.py --agent v9a_control_roles.py --games $games --seeds a,b --minutes 2 --frames-every 5 --out gga_eval/runs/check_v9a
+& $py gga_eval/run_suite.py --agent v9a_control_roles.py --games dev --seeds a,b --minutes 2 --frames-every 5 --out gga_eval/runs/check_v9a --resume
+& $py gga_eval/gate.py compare gga_eval/runs/check_v9a gga_eval/runs/check_v6_roles --games dev
+~~~
+
+Six games passed the initial comparison. V9a scored 0.6115 versus v6 at 0.5742. Super Section was too slow to include. On full DEV, v9a scored 0.4085 against 0.4132 for v6 across 20 matched games. The difference fell inside the uncertainty range. V8 and v9a each scored 20 games but their game lists differed, so their headline means cannot rank them directly. Retain v6. A useful next diagnostic is to check when each start input arrives relative to the title prompt.
