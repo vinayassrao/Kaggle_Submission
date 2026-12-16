@@ -237,7 +237,7 @@ V8a starts from v6. It separates pause, reset and mute controls from ordinary mo
 
 > **Explain like I'm 5** A helper looks at a picture while you keep playing. If the picture is too old, ignore the suggestion.
 
-V8b sends screenshots and the control brief to Qwen3-VL 2B through Ollama on the same PC. A background thread waits for one answer at a time. The agent checks the game, elapsed time, screen changes and allowed inputs before applying a suggestion. Median reply time was 1.727 seconds. It used 83 of 157 replies. V8b averaged 0.6162, up 0.0290 over v8a. Both versions have wide uncertainty intervals. Petty Kingdoms fell from 2 twice with v8a to 1 twice with v8b. Neither has completed full DEV.
+V8b sends screenshots and the control brief to Qwen3-VL 2B through Ollama on the same PC. A background thread waits for one answer at a time. The agent checks the game, elapsed time, screen changes and allowed inputs before applying a suggestion. Median reply time was 1.727 seconds. It used 83 of 157 replies. V8b averaged 0.6162, up 0.0290 over v8a. Both versions have wide uncertainty intervals. Petty Kingdoms fell from 2 twice with v8a to 1 twice with v8b. The larger test below shows why a small test can give a misleading lead.
 
 From the competition folder run these one at a time. Finish validity checks and retries before starting the next run. Use the v6 seven-game scores as the comparison. Ollama must be running locally for v8b. Check the replies column or vision metadata to detect a silent fallback to v8a.
 
@@ -249,3 +249,20 @@ ollama show qwen3-vl:2b
 & $py gga_eval/run_suite.py --agent v8b_vision_coach.py --games $games --seeds a,b --minutes 2 --out gga_eval/runs/check_v8b
 ollama stop qwen3-vl:2b
 ~~~
+
+### Checking all 41 development games
+
+> **Explain like I'm 5** Compare runners on the same tracks. If a track is closed for one runner, leave it out for everyone.
+
+Repeat the two commands with `--games dev` in new output folders. Use section 5 to retry failed runs, then compare each with the same v6 run. For example, from the competition folder after completing those runs, use the actual saved paths below.
+
+~~~powershell
+& $py gga_eval/gate.py compare gga_eval/runs/v8a_dev_2m gga_eval/runs/v6_dev_candidate_2m --games dev
+& $py gga_eval/gate.py compare gga_eval/runs/v8b_dev_2m gga_eval/runs/v6_dev_candidate_2m --games dev
+~~~
+
+Each version had 40 matched scores on 20 games across both seeds. V6 averaged 0.4346 on that subset. V8a averaged 0.4309 and v8b averaged 0.4210. Both gained on seed A and lost more on seed B. Both confidence intervals included zero. Neither advanced to ten minutes. The earlier v6 average of 0.3984 used 22 games and would give the wrong ranking here.
+
+> **Explain like I'm 5** One button can have two jobs. If you hide the restart button, you might also hide the start button.
+
+Super Section uses Space for starting and restarting. The filter removed it everywhere. Neither candidate scored on either seed. A future test should separate menu actions from gameplay actions and count how often the advisor repeats a click without making progress.

@@ -34,3 +34,5 @@ the rule it produced, and where the evidence is.
 - 2026-12-14: Upload the complete notebook from notebooks/ for competition runs. The standalone v6 Python file failed on Kaggle because v5b_text_buttons was missing. Verify the server loads Agent and the run produces submission.parquet before submitting.
 
 - 2026-12-15: V7 logged zero decisions with a cooldown across 82 DEV episodes. Test whether the same screen and action recur before using memory to explain gains. Both seeds of Star Crasher, Far From Ground Control, Dodge That Shit, Backspace Figadore, Captain Katamov and Rogue Reversal stayed below 0.95 speed after three retries. Exclude their slow runs.
+
+- 2026-12-16: V8a and v8b blocked Space on Super Section because it restarts the game, although it also starts play. Check dual-use keys before suppressing menu inputs. Petty Kingdoms received 19 identical clicks from 24 applied Qwen suggestions. Blarglike and Sopwith Back were too slow on both seeds for both agents, so use the 20-game paired v6 score of 0.4346 for this comparison.

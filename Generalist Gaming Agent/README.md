@@ -148,8 +148,8 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v5b | `v5b_text_buttons.py` | Search text-line centres after normal openers stall | Two-game screen 0.7475 vs 0.2476. Full paired DEV 0.3681 vs 0.2896 | Unsubmitted |
 | v6 | `v6_control_semantics.py` | Menu text, explicit holds and discrete key releases | 0.3984 vs original explorer 0.2837 on 22 paired DEV games | [Notebook version 2](https://www.kaggle.com/code/anayarao/v6-control-semantics-ipynb), submitted 2026-12-14 (59847714), public 0.071 |
 | v7 | [v7_action_memory.py](v7_action_memory.py) | Delayed visual feedback and faster key-release decisions | 0.4541 vs v6 0.3984 and explorer 0.2837 on 22 paired DEV games | [Notebook version 1](https://www.kaggle.com/code/anayarao/v7-action-memory), submitted 2026-12-15 (59909439), public 0.059 |
-| v8a | [v8a_control_filter.py](v8a_control_filter.py) | Filter gameplay and recovery controls in v6 | 0.5872 vs v6 0.5047 on seven games | Unsubmitted |
-| v8b | [v8b_vision_coach.py](v8b_vision_coach.py) | V8a with asynchronous local Qwen3-VL 2B | 0.6162 vs v6 0.5047 on seven games | Local Ollama required |
+| v8a | [v8a_control_filter.py](v8a_control_filter.py) | Filter gameplay and recovery controls in v6 | 0.4309 vs v6 0.4346 on 20 paired DEV games | Unsubmitted |
+| v8b | [v8b_vision_coach.py](v8b_vision_coach.py) | V8a with asynchronous local Qwen3-VL 2B | 0.4210 vs v6 0.4346 on 20 paired DEV games | Local Ollama required |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -229,4 +229,16 @@ The [ten-minute comparison](v7_10m_comparison.csv) replayed the original seven g
 
 [Control-only results](v8a_screen_2m.csv) and [vision results](v8b_screen_2m.csv) cover both seeds on seven DEV games, two minutes per episode. All 28 passed the validity checks. Paired gains over saved v6 were +0.0826 (95% interval −0.1056 to +0.2708) and +0.1115 (−0.2187 to +0.4417). V8b gained 0.0290 over v8a (−0.2082 to +0.2661). The smoke test for the [v8a notebook](notebooks/v8a_control_filter.ipynb) validated 1,680 actions. V8b requires a local Ollama server with qwen3-vl:2b and cannot run unchanged on Kaggle.
 
-Qwen returned 157 plans with median latency 1.727 s. The agent applied 83, rejected 61 incompatible replies and nine changed scenes, and saw four abstentions. Both candidates improved Fat Kids Trampoline on seed A. V8b improved Roads on both seeds but scored 1 twice in Petty Kingdoms vs 10 and 6 for v6. Full DEV and ten-minute testing are pending. Resume each candidate sequentially with --games dev --seeds a,b --minutes 2 --resume --frames-every 5 using its existing gga_eval/runs/v8a_dev_2m or gga_eval/runs/v8b_dev_2m directory.
+Qwen returned 157 plans with median latency 1.727 s. The agent applied 83, rejected 61 incompatible replies and nine changed scenes, and saw four abstentions. Both candidates improved Fat Kids Trampoline on seed A. V8b improved Roads on both seeds but scored 1 twice in Petty Kingdoms vs 10 and 6 for v6.
+
+### Full DEV results, 16 December 2026
+
+The [v8a comparison](v8a_dev_2m.csv) and [v8b comparison](v8b_dev_2m.csv) each contain 82 unique episodes across 41 games. We resumed the 14 saved episodes per agent, ran the remaining 68 sequentially and retried failed units 52 times in total for v8a and 57 for v8b. Each agent retained 64 valid episodes. Sixteen fell below 0.95 speed after retries and two lacked readers. Of the 64 valid episodes, 40 had calibrated scores. The same 20 games and two seeds were scored by all three agents. The matched v6 mean differs from its original 22-game mean because Blarglike and Sopwith Back were excluded.
+
+| Agent | Seed A | Seed B | Mean | Difference from v6 | Paired 95% interval |
+|---|---:|---:|---:|---:|---:|
+| v6 | 0.4100 | 0.4591 | 0.4346 | 0 | |
+| v8a | 0.4297 | 0.4321 | 0.4309 | −0.0037 | −0.0817 to +0.0744 |
+| v8b | 0.4510 | 0.3909 | 0.4210 | −0.0136 | −0.1401 to +0.1129 |
+
+V8b averaged 0.0099 below v8a (95% interval −0.0949 to +0.0750). Across the 82 retained episode logs, 510 of 1,076 replies were applied, with median reply latency 1.73 s. On Super Section both agents filtered out Space, required to start as well as restart. Neither version sent Space in either seed. On Terraform, v8b applied 33 suggestions and scored zero twice. On Petty Kingdoms 19 of 24 applied suggestions were the same click. These traces motivate testing context-aware key handling and repeated-click suppression separately. Neither candidate beat v6 on the paired mean, so no ten-minute runs were triggered. Retain v6. Holdout unchanged.
