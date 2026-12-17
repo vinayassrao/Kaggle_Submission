@@ -38,3 +38,5 @@ the rule it produced, and where the evidence is.
 - 2026-12-16: V8a and v8b blocked Space on Super Section because it restarts the game, although it also starts play. Check dual-use keys before suppressing menu inputs. Petty Kingdoms received 19 identical clicks from 24 applied Qwen suggestions. Blarglike and Sopwith Back were too slow on both seeds for both agents, so use the 20-game paired v6 score of 0.4346 for this comparison.
 
 - 2026-12-16: V9a sent Space on Super Section but the final seed B retry stayed at zero. Both seeds ran below 0.95 after three retries. Do not infer success from issuing the key. The same speed check excluded Star Crasher, Dodge That Shit, Far From Ground Control, Backspace Figadore, Captain Katamov, Rogue Reversal and Sopwith Back. Compare saved v6 only on the matched games.
+
+- 2026-12-17: V9b clicked Start earlier on Petty Kingdoms. The first positive reading was one region on both seeds vs two for v6. V6 clicked the player controls before starting. Log the opening configuration and region count before attributing the outcome to gameplay. No repeated Recruit suggestions were needed to reproduce the one-region result.

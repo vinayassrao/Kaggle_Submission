@@ -286,3 +286,27 @@ $games = 'super_section,terraform,petty_kingdoms,roads,bridge_the_gap,fat_kids_t
 ~~~
 
 Six games passed the initial comparison. V9a scored 0.6115 versus v6 at 0.5742. Super Section was too slow to include. On full DEV, v9a scored 0.4085 against 0.4132 for v6 across 20 matched games. The difference fell inside the uncertainty range. V8 and v9a each scored 20 games but their game lists differed, so their headline means cannot rank them directly. Retain v6. A useful next diagnostic is to check when each start input arrives relative to the title prompt.
+
+## V9b — Checking menu labels before clicking
+
+> **Explain like I'm 5** Ask a helper to read the sign. Check the word on the button before pressing it. Keep playing while the helper looks.
+
+V9b adds a local background reader to v6. Qwen3-VL 2B reads the screen, and Python checks those words against menu controls in the brief. For a mouse action, a second pass locates the button and a third reads the small area around the point. Old replies and changed screens can be rejected. After an intervention the agent waits for a visible change before intervening again. The recorded difference after one second measures visual change, which can also come from animation.
+
+> **Explain like I'm 5** Starting a board game sooner does not promise a better result if you choose different settings.
+
+On Petty Kingdoms, v9b first recorded territory at 2.2 and 3.2 seconds. V6 took 7.2 seconds on both seeds. V9b peaked at one region twice, whereas v6 peaked at 10 and 6. The starting configuration could explain some of this difference. Inspect menu selections before comparing tactics.
+
+From the competition folder, use the local Ollama installation with qwen3-vl:2b. Run each line separately. Use the saved v6 baseline or repeat the suite with v6_control_semantics.py in a separate folder. Check the vision field in steps.jsonl to make sure the model actually ran.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+$games = 'super_section,terraform,petty_kingdoms,roads,bridge_the_gap,fat_kids_trampoline,lovely_drive'
+ollama show qwen3-vl:2b
+& $py gga_eval/run_suite.py --agent v9b_menu_advisor.py --games $games --seeds a,b --minutes 2 --frames-every 5 --out gga_eval/runs/check_v9b
+& $py gga_eval/gate.py run gga_eval/runs/check_v9b
+& $py gga_eval/gate.py compare gga_eval/runs/check_v9b gga_eval/runs/v6_dev_candidate_2m --games $games
+ollama stop qwen3-vl:2b
+~~~
+
+All 14 episodes passed. The score fell from 0.5536 to 0.4840. This time Super Section passed speed checks, so compare with v6 on all seven games. V9a's earlier six-game average is not directly comparable. The interval for the change includes zero and the average failed to improve, so we kept v6.

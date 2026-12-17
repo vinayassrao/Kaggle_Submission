@@ -11,3 +11,4 @@ v7,v7_action_memory.py,"Full DEV 22 games vs v6 +0.0557 (95% CI -0.0163 to +0.12
 v8a,v8a_control_filter.py,"Seven DEV games two seeds 2m vs v6 0.5047, paired gain +0.0826; full DEV 20 paired games vs v6 0.4346, delta -0.0037",0.4309,,2026-12-16
 v8b,v8b_vision_coach.py,"Seven DEV games two seeds 2m vs v6 0.5047, paired gain +0.1115; full DEV 20 paired games vs v6 0.4346, delta -0.0136",0.4210,,2026-12-16
 v9a,v9a_control_roles.py,"Revised screen 0.6115 vs 0.5742 on 6 valid games. Full DEV vs 0.4132 on 20 paired games, delta -0.0047 (95% CI -0.0437 to +0.0342)",0.4085,,2026-12-16
+v9b,v9b_menu_advisor.py,"Revised seven DEV games two seeds vs v6 0.5536, delta -0.0696 (95% CI -0.2554 to +0.1162), screen only",0.4840,,2026-12-17

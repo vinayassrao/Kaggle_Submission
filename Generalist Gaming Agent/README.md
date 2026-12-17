@@ -151,6 +151,7 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v8a | [v8a_control_filter.py](v8a_control_filter.py) | Filter gameplay and recovery controls in v6 | 0.4309 vs v6 0.4346 on 20 paired DEV games | Unsubmitted |
 | v8b | [v8b_vision_coach.py](v8b_vision_coach.py) | V8a with asynchronous local Qwen3-VL 2B | 0.4210 vs v6 0.4346 on 20 paired DEV games | Local Ollama required |
 | v9a | [v9a_control_roles.py](v9a_control_roles.py) | V6 with context-aware control parsing | 0.4085 vs matched v6 0.4132 on 20 DEV games | Unsubmitted |
+| v9b | [v9b_menu_advisor.py](v9b_menu_advisor.py) | V6 with local Qwen menu reading and target verification | 0.4840 vs matched v6 0.5536 on seven DEV games | Local Ollama required |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -251,3 +252,9 @@ The [CPU notebook](notebooks/v9a_control_roles.ipynb) bundles v6 and the revised
 The [revised seven-game screen](v9a_screen_2m.csv) retained six games after retries. Super Section failed the speed cutoff on both seeds, even though the agent sent Space and avoided mouse clicks. V9a averaged 0.6115 vs 0.5742 for v6 on the remaining six. The [full DEV comparison](v9a_dev_2m.csv) included these same runs. Both seeds were attempted sequentially on 41 games. Of 82 episodes, 16 stayed below 0.95 speed, two had no reader, and 40 of the 64 validated episodes had a calibrated paired score. This comparison excludes Super Section and Sopwith Back from the original 22 scored games.
 
 V9a averaged 0.4085 vs v6 0.4132, a paired change of −0.0047 (95% interval −0.0437 to +0.0342). Four games improved, seven fell and nine tied. Fat Kids Trampoline gained on both seeds, while Jam Off Line, Terraform and Roads lost on both. Keep v6. No ten-minute confirmation, v9b, holdout or submission.
+
+## V9b menu advice
+
+V9a did not beat v6 on full DEV, so this experiment isolates menu assistance on top of v6. It uses the local Ollama model qwen3-vl:2b. It cannot run unchanged on Kaggle. The first structured-choice prompt yielded no usable actions on nine saved seed B screens. The revised version transcribes text, checks a list derived from the brief and re-reads a crop for clicks. It proposed four actions on those same screens. These were tuning examples. Synthetic checks covered 1,680 decisions plus stale replies, screen changes, action application and repeated suggestions.
+
+The [two-minute screen](v9b_screen_2m.csv) validated 14 of 14 episodes, one at a time. Seven games, both seeds and asset revisions matched the saved v6 runs. V9b scored 0.4840 vs 0.5536 for v6, a paired change of −0.0696 (95% interval −0.2554 to +0.1162). One game improved, four fell and two tied. The only win, Bridge the Gap, had no model intervention. Of 17 replies, seven were used, nine declined to suggest an action and one arrived after a scene change. Median latency was 1.534 seconds. Keep v6. No full DEV, ten-minute runs, holdout or submission for v9b.
