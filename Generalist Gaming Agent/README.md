@@ -152,6 +152,7 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v8b | [v8b_vision_coach.py](v8b_vision_coach.py) | V8a with asynchronous local Qwen3-VL 2B | 0.4210 vs v6 0.4346 on 20 paired DEV games | Local Ollama required |
 | v9a | [v9a_control_roles.py](v9a_control_roles.py) | V6 with context-aware control parsing | 0.4085 vs matched v6 0.4132 on 20 DEV games | Unsubmitted |
 | v9b | [v9b_menu_advisor.py](v9b_menu_advisor.py) | V6 with local Qwen menu reading and target verification | 0.4840 vs matched v6 0.5536 on seven DEV games | Local Ollama required |
+| v10a | [Tracker](v10a_visual_tracking.py) · [Notebook](notebooks/v10a_visual_tracking.ipynb) | V6 with delayed local motion feedback | DEV 0.4035 vs 0.4017, ten-minute screen 0.7844 vs 0.9086 | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -258,3 +259,19 @@ V9a averaged 0.4085 vs v6 0.4132, a paired change of −0.0047 (95% interval −
 V9a did not beat v6 on full DEV, so this experiment isolates menu assistance on top of v6. It uses the local Ollama model qwen3-vl:2b. It cannot run unchanged on Kaggle. The first structured-choice prompt yielded no usable actions on nine saved seed B screens. The revised version transcribes text, checks a list derived from the brief and re-reads a crop for clicks. It proposed four actions on those same screens. These were tuning examples. Synthetic checks covered 1,680 decisions plus stale replies, screen changes, action application and repeated suggestions.
 
 The [two-minute screen](v9b_screen_2m.csv) validated 14 of 14 episodes, one at a time. Seven games, both seeds and asset revisions matched the saved v6 runs. V9b scored 0.4840 vs 0.5536 for v6, a paired change of −0.0696 (95% interval −0.2554 to +0.1162). One game improved, four fell and two tied. The only win, Bridge the Gap, had no model intervention. Of 17 replies, seven were used, nine declined to suggest an action and one arrived after a scene change. Median latency was 1.534 seconds. Keep v6. No full DEV, ten-minute runs, holdout or submission for v9b.
+
+## V10a visual tracking
+
+The CPU agent follows up to 48 corners, removes common movement and measures the change in local motion after an acknowledged input. A small bonus requires a positive explorer reward and three responses above 0.35 pixels among the last five for that action. The agent reads no game score.
+
+| Paired experiment | Scored games | v6 | v10a | Difference and 95% interval |
+|---|---:|---:|---:|---:|
+| [Seven games, two minutes](v10a_screen_2m.csv) | 6 | 0.5499 | 0.5707 | +0.0208 [−0.0327, +0.0743] |
+| [Full DEV, two minutes](v10a_dev_2m.csv) | 22 | 0.4017 | 0.4035 | +0.0019 [−0.0325, +0.0362] |
+| [Seven games, ten minutes](v10a_screen_10m.csv) | 6 | 0.9086 | 0.7844 | −0.1242 [−0.3272, +0.0788] |
+
+Each game has equal weight after averaging matched seeds and asset revisions. Differences use unrounded means. The seven include Gravity Golf for diagnostics only. It matched v6 at raw 1 and 0 at both durations. The [action audit](v10a_control_audit.csv) counts measured sequences and individual threshold crossings before the consistency test. No bonuses fired in the initial screen.
+
+Full DEV reused the first 14 episodes. Of 82 episodes, 67 passed validation, two lacked readers and 13 remained slow after three retries each. Calibration and matching left 43 pairs. Two games improved, four declined and 16 tied. V10a issued 136 bonuses across 48,361 decisions. Median decision time was 2.7 ms.
+
+The positive mean triggered longer testing despite the uncertain result. We reused five games from v6 and ran both seeds on Gravity Golf and Super Section. All 14 v10a long runs passed. Among 121 bonuses, 68 occurred on Fat Kids Trampoline, which lost 0.5 on each seed. Bridge the Gap lost 0.125 on average and Roads lost 0.1204. Three scored games tied. Keep v6. V10b remains unbuilt. Holdout and Kaggle submissions unchanged.

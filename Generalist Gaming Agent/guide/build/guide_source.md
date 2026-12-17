@@ -310,3 +310,38 @@ ollama stop qwen3-vl:2b
 ~~~
 
 All 14 episodes passed. The score fell from 0.5536 to 0.4840. This time Super Section passed speed checks, so compare with v6 on all seven games. V9a's earlier six-game average is not directly comparable. The interval for the change includes zero and the average failed to improve, so we kept v6.
+
+## V10a — Can we tell what our actions changed?
+
+> **Explain like I'm 5** Imagine the camera moves while you kick a ball. First see how the background moved. Then look for the extra movement of the ball.
+
+**Optical flow** estimates where a patch moved between pictures. V10a follows up to 48 distinctive corners at 96 × 60 resolution. It follows each corner backwards too, dropping unreliable matches. With five or more persistent points it subtracts the median movement and uses the second largest remaining distance so one bad match cannot dominate. Fast scene changes clear the history. A 6-pixel marker on a 1600-pixel-wide screen shrinks to 0.36 pixels, so a stable background can hide a useful signal.
+
+> **Explain like I'm 5** Wait for the button to work before deciding what it did. Something flashy can still be a mistake.
+
+**Action feedback** compares motion before and after the game acknowledges a command. The change must exceed 0.35 pixels at least three times in the last five samples for that action. V10a adds at most 0.15 to a positive exploration reward. That reward guides future choices. The evaluation score stays separate. Motion can come from enemies, collisions or a restart, so this comparison cannot prove the player made progress.
+
+> **Explain like I'm 5** Give both players the same games and starting conditions. Let them play longer to see if the early lead lasts.
+
+V10a returns to v6 because v9b lost its menu test. The new screen includes Gravity Golf instead of Terraform. Gravity Golf has no reference, so keep its raw values separate. The six scored games rose from 0.5499 to 0.5707 with zero bonuses. Full DEV rose from 0.4017 to 0.4035 across 22 paired games. The 95% interval for the difference ran from −0.0325 to +0.0362, allowing both a loss and a gain. At ten minutes the six games fell from 0.9086 to 0.7844. Fat Kids Trampoline dropped from 1.0 to 0.5 on both seeds. Keep v6. Next test whether a larger view of a small target helps predict when to release.
+
+![Matched score changes for each game](images/v10a.png)
+
+Run from the competition folder after setup. Each command finishes before the next starts. Use the existing matched v6 baseline or run the same suite with v6_control_semantics.py first. For speed failures repeat the affected suite with --resume --redo "@$out/redo.txt" and recheck the gate.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+$games = 'bridge_the_gap,gravity_golf,roads,lovely_drive,fat_kids_trampoline,super_section,petty_kingdoms'
+$out = 'gga_eval/runs/check_v10a_2m'
+& $py gga_eval/run_suite.py --agent v10a_visual_tracking.py --games $games --seeds a,b --minutes 2 --frames-every 5 --out $out --resume
+& $py gga_eval/gate.py run $out
+& $py gga_eval/run_suite.py --agent v10a_visual_tracking.py --games dev --seeds a,b --minutes 2 --frames-every 5 --out $out --resume
+& $py gga_eval/gate.py run $out
+& $py gga_eval/gate.py compare $out gga_eval/runs/v6_dev_candidate_2m --games dev
+foreach ($agent in 'v6_control_semantics','v10a_visual_tracking') {
+    $out = "gga_eval/runs/check_${agent}_10m"
+    & $py gga_eval/run_suite.py --agent "$agent.py" --games $games --seeds a,b --minutes 10 --frames-every 5 --out $out --resume
+    & $py gga_eval/gate.py run $out
+}
+& $py gga_eval/gate.py compare gga_eval/runs/check_v10a_visual_tracking_10m gga_eval/runs/check_v6_control_semantics_10m --games $games
+~~~
