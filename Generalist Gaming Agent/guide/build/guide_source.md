@@ -482,3 +482,28 @@ $out = 'gga_eval/runs/check_v13e_10m'
 ~~~
 
 Check raw_best in episodes.csv and inspect numbered JPEGs around each release in steps.jsonl. A valid run can have an empty normalized score. Never replace a missing reference with a hand-picked denominator.
+
+## V13f — Did the ball actually stop?
+
+> **Explain like I'm 5** A bouncing ball can pass the same spot twice. Look at the pictures in between before deciding that it stopped.
+
+The v13e agent saw near-matching positions 200 ms apart. In seed B's last attempt the 50 ms pictures showed motion. After release the ball disappeared while the marker stayed in place. V13f compares a small square around the ball across all available frames in that decision. If at least three pixels differ by more than 30 grayscale levels in an intermediate frame, it waits. This avoids reacting to a change elsewhere on the screen.
+
+> **Explain like I'm 5** Push sideways to move around a small circle. A push straight into the circle can leave you in the same place.
+
+For a goal planet under 18 pixels in estimated radius, v13f adjusts the sideways and inward parts after two attempts. Both changes together took B from seven to eight completed holes. A stayed at sixteen. Both results repeated. We cannot attribute the extra hole to either individual change alone. The graph uses estimated ball centres. The next image after the last plotted point showed a new level.
+
+![Seed B hole eight final shot](images/v13f.png)
+
+Run these commands from the competition folder after setup. Fresh folders preserve the earlier results.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($trial in 1,2) {
+    $out = "gga_eval/runs/check_v13f_$trial"
+    & $py gga_eval/run_suite.py --agent v13f_contact.py --games gravity_golf --seeds b,a --minutes 10 --frames-every 0.05 --out $out
+    & $py gga_eval/gate.py run $out
+}
+~~~
+
+Check raw_best, speed and errors. The level reader samples roughly once per second, so the recorded completion time may lag the image showing the new layout.

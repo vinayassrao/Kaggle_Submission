@@ -162,6 +162,7 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v13c | [Code](v13c_canvas.py) · [Notebook](notebooks/v13c_canvas.ipynb) | Limit pointer to canvas and vary short transfers | Gravity Golf only, 10 / 7 holes at 10 min | Not submitted |
 | v13d | [Code](v13d_rim.py) · [Notebook](notebooks/v13d_rim.ipynb) | Recover frozen play and shorten some rim shots | Gravity Golf only, 10 / 7 holes at 10 min | Not submitted |
 | v13e | [Code](v13e_rim_search.py) · [Notebook](notebooks/v13e_rim_search.ipynb) | Vary inward and sideways impulses after repeated failures | Gravity Golf only, 16 / 7 holes at 10 min | Not submitted |
+| v13f | [Code](v13f_contact.py) · [Notebook](notebooks/v13f_contact.ipynb) | Check motion between observations and adjust shots on small rims | Gravity Golf 16 / 8 twice at ten minutes | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -335,3 +336,7 @@ V12b retained the raw gains and restarted both games after the 15-player limit. 
 [Paired trials](v13_results.csv) use completed holes as the local progress measure. There is no reference for normalization. The objective also rewards efficiency, so these counts do not establish stroke optimality. All benchmarks used one browser at a time. V6 and v10b reached 1 / 0 in both duration tests. V13 reached 4 / 3 at two minutes and 7 / 5 at ten. V13e reached 16 / 7 at ten minutes, with **16 / 7** in a separate repeat. No holdout access or Kaggle submission.
 
 See [game notes](GAME_NOTES.md) for what worked and [trajectory data](v13_trajectory.csv) for measurements from seed A. The local evaluator now saves intermediate JPEGs after dispatch when the requested interval is shorter than the decision interval. Use --frames-every 0.05 for the supplied 20 fps stream. Missing images are never interpolated. Logs and screenshots stay in the ignored runs folder.
+
+## V13f — Gravity Golf hole eight
+
+The [50 ms trace](v13f_contact_trace.csv) compares the last v13e shot with the successful v13f shot on B. Empty positions indicate an aiming preview, unavailable detection or a changed layout. V13f deferred four moving-ball decisions per episode. It also changed the shot direction and power on small planets. [Both ten-minute pairs](v13_results.csv) ran B then A, one at a time, with no action errors. B progressed from 7 to 8 and A stayed at 16. The two changes were evaluated jointly. No other game, holdout or submission was run.

@@ -16,13 +16,15 @@ V11 found the yellow start and retry buttons and changed height to pass through 
 
 ### Gravity Golf
 
-**Keep v13e for this game.** [Results](v13_results.csv) · [Controller](v13e_rim_search.py) · [Trajectory measurements](v13_trajectory.csv)
+**Keep v13f for this game.** [Results](v13_results.csv) · [Controller](v13f_contact.py) · [Trajectory measurements](v13_trajectory.csv)
 
 - Wait for the moving ball to settle. Seed A finished its first hole during a 63-second no-input probe. A single point there does not establish useful control. V6 and v10b reached 1 / 0. The ball joins a white circle when it lands, so detecting only isolated balls missed shots.
 - Fit circles to bright outlines, remove the fitted rim, and find the protruding ball. Use the red arc to identify the goal, including tiny planets that resemble a second ball. Check for motion across observations. Use short inward and tangential shots to move along the rim. Take transfers via blocking planets when needed. Watch the dotted preview for a path running off the canvas.
 - V13 scored 4 / 3 in two minutes and 7 / 5 in ten. In a separate diagnostic run 4,676 consecutive frames per seed covered the first 233.8 seconds. On A, hole eight, the second transfer approached within 70.4 pixels of the target rim and fell back. V13b increased retry power and approached within 5.6 pixels before bouncing. It cleared the hole later. Scores rose to 10 / 7. No score reader inputs are used in the policy.
 - V13c bounded pointer coordinates. V13d added frozen-screen recovery and scaled some rim shots. Each reached 10 / 7. V13e changes the inward and lateral components in groups of four after eight attempts on the same goal. It finished 16 / 7 at ten minutes. Repeat **16 / 7**. Target positions changed at each completed level in the first v13e pair, checked one second after each new reader value.
-- Seed B still stalled on hole eight. The ball disappeared from detection and recovery failed. Do not claim complete coverage. The next investigation is the last visible contact before loss. Compare conservative local shots against leaving the rim. Stay on Gravity Golf until resumed.
+- V13e stalled on hole eight twice. The last attempt began at frame 11288. Although the ball had returned close to its earlier position, intermediate pictures still showed movement. The ball vanished at 11297, one frame after release, without a new layout. This identifies a risky shot and does not prove the engine's internal cause.
+- V13f checks a 25 × 25 patch across the four supplied frames before committing to a stroke. It also tries more sideways movement on small rims. Both changes were tested together. In two sequential ten-minute pairs, v13f reached **16 / 8** each time. On B the first run switched to a new marker and an eleventh planet at frame 10889. The reader recorded eight holes at 545.2 and 545.4 seconds respectively. Play continued on hole nine until timeout. [Contact trace](v13f_contact_trace.csv)
+- Both seeds remain development examples. No calibrated score or cross-game gain is claimed.
 
 ### Fat Kids Trampoline
 
@@ -54,7 +56,7 @@ V11 found the yellow start and retry buttons and changed height to pass through 
 | Far From Ground Control | 606 / 697 | 662 / 1306 | slow / slow | Detect Start, then track gaps in the incoming stream before steering. |
 | Fat Kids Trampoline | 0 / 1 | 0 / 1 | scored / scored | Use both key sets. Avoid falls and keep each player on a separate half. |
 | Gauntlet 13C | 10 / 10 | 10 / 10 | scored / scored | Test climbing first and measure whether collecting a nearby power-up justifies the detour. |
-| Gravity Golf | 1 / 0 | 1 / 0 | raw only / raw only | Keep v13e. Fit the rim and vary shots after failed approaches. Seed B stalls on hole eight. |
+| Gravity Golf | 1 / 0 | 1 / 0 | raw only / raw only | Keep v13f. Check intermediate frames for motion and use sideways strokes on small rims. |
 | Hyperspace | 9 / 6 | 9 / 6 | raw only / raw only | Compare the next hazard in each space before toggling. Count unnecessary switches. |
 | Jam Off Line | 315 / 399 | 315 / 399 | scored / scored | Use arrows. Compare tracking the green path alone with detours for blue potions. |
 | Junojs | 1895 / 1895 | 1895 / 1895 | scored / scored | Wait for the countdown and steer by angle around the centre, not pointer distance. |

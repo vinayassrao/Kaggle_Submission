@@ -50,3 +50,5 @@ the rule it produced, and where the evidence is.
 - 2026-12-18. Keep one DEV game active until its result is repeatable on both seeds at ten minutes. Record unsuccessful probes in GAME_NOTES.md. On Fat Kids Trampoline labels persist behind the end overlay. Check for frozen images and verify fresh scoring after Escape. Report raw and clipped results together.
 
 - 2026-12-18. Timed screenshots every 50 ms revealed gravity-driven reversals between 200 ms decisions. Check actual frame gaps. Use raw holes for Gravity Golf because the local denominator is missing. Validate level changes visually and account for seed A clearing one hole unattended.
+
+- 2026-12-18. A bouncing object can return to almost the same position across consecutive decisions. Check the intervening images before accepting a stationary estimate. For Gravity Golf, verify a new marker and layout after the ball disappears.
