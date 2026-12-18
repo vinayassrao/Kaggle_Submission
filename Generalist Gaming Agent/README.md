@@ -157,6 +157,11 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v11 | [Road controller](v11_road_control.py) · [Notebook](notebooks/v11_road_control.ipynb) | V10b plus vertical road shaping | Roads only, 1.0000 vs v6 0.7017 at ten minutes | Not submitted |
 | v12 | [Patrol](v12_trampoline.py) · [Notebook](notebooks/v12_trampoline.ipynb) | Two-player edge patrol | Trampoline 0.5000 at 2 min, 1.0000 at 10 min | Not submitted |
 | v12b | [Restart](v12b_restart.py) · [Notebook](notebooks/v12b_restart.ipynb) | Escape on a frozen patrol screen | Trampoline 1.0000 at 10 min | Not submitted |
+| v13 | [Code](v13_gravity_golf.py) · [Notebook](notebooks/v13_gravity_golf.ipynb) | Fit planet rims and read dotted paths | Gravity Golf only, 7 / 5 holes at 10 min | Not submitted |
+| v13b | [Code](v13b_gravity_recovery.py) · [Notebook](notebooks/v13b_gravity_recovery.ipynb) | Recover small goals and increase transfer power | Gravity Golf only, 10 / 7 holes at 10 min | Not submitted |
+| v13c | [Code](v13c_canvas.py) · [Notebook](notebooks/v13c_canvas.ipynb) | Limit pointer to canvas and vary short transfers | Gravity Golf only, 10 / 7 holes at 10 min | Not submitted |
+| v13d | [Code](v13d_rim.py) · [Notebook](notebooks/v13d_rim.ipynb) | Recover frozen play and shorten some rim shots | Gravity Golf only, 10 / 7 holes at 10 min | Not submitted |
+| v13e | [Code](v13e_rim_search.py) · [Notebook](notebooks/v13e_rim_search.ipynb) | Vary inward and sideways impulses after repeated failures | Gravity Golf only, 16 / 7 holes at 10 min | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -324,3 +329,9 @@ See the [game notebook](GAME_NOTES.md) for control settings, failed tests and fo
 | v12b | — | 12 / 7 | 1.0000 |
 
 V12b retained the raw gains and restarted both games after the 15-player limit. It reached four points after 302.2 and 200.2 seconds. The improvement over the original v6 is visible in raw scores. The proxy already capped v6 on those runs. Repeating the same seeds checks reproducibility and supplies no independent estimate of generalization.
+
+## V13 — Gravity Golf
+
+[Paired trials](v13_results.csv) use completed holes as the local progress measure. There is no reference for normalization. The objective also rewards efficiency, so these counts do not establish stroke optimality. All benchmarks used one browser at a time. V6 and v10b reached 1 / 0 in both duration tests. V13 reached 4 / 3 at two minutes and 7 / 5 at ten. V13e reached 16 / 7 at ten minutes, with **16 / 7** in a separate repeat. No holdout access or Kaggle submission.
+
+See [game notes](GAME_NOTES.md) for what worked and [trajectory data](v13_trajectory.csv) for measurements from seed A. The local evaluator now saves intermediate JPEGs after dispatch when the requested interval is shorter than the decision interval. Use --frames-every 0.05 for the supplied 20 fps stream. Missing images are never interpolated. Logs and screenshots stay in the ignored runs folder.

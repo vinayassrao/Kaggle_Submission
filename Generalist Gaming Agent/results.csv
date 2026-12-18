@@ -17,3 +17,8 @@ v10b,v10b_timed_pointer.py,"Seven games 0.6749 vs 0.5499. Full DEV 22 paired gam
 v11,v11_road_control.py,"Roads only. Two seeds 2m vs v6 0.4951 and 10m vs 0.7017. Both durations 1.0000. Ten-minute mean 4545 m.",1.0000,,2026-12-18
 v12,v12_trampoline.py,"Fat Kids Trampoline only. Two minutes 0.5000 vs v6 0.1250. Ten minutes raw 12 / 7 twice vs original 4 / 5 and repeat 1 / 1.",1.0000,,2026-12-18
 v12b,v12b_restart.py,"Fat Kids Trampoline only. Ten minutes raw 12 / 7. Both seeds resumed scoring after a frozen screen restart.",1.0000,,2026-12-18
+v13,v13_gravity_golf.py,"Gravity Golf raw holes A / B at 10 minutes 7 / 5. No calibrated score. Fit planet rims and read dotted paths.",,,2026-12-18
+v13b,v13b_gravity_recovery.py,"Gravity Golf raw holes A / B at 10 minutes 10 / 7. No calibrated score. Recover small goals and increase transfer power.",,,2026-12-18
+v13c,v13c_canvas.py,"Gravity Golf raw holes A / B at 10 minutes 10 / 7. No calibrated score. Limit pointer to canvas and vary short transfers.",,,2026-12-18
+v13d,v13d_rim.py,"Gravity Golf raw holes A / B at 10 minutes 10 / 7. No calibrated score. Recover frozen play and shorten some rim shots.",,,2026-12-18
+v13e,v13e_rim_search.py,"Gravity Golf raw holes A / B at 10 minutes 16 / 7. No calibrated score. Vary inward and sideways impulses after repeated failures.",,,2026-12-18

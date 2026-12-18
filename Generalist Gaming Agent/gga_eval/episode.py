@@ -8,7 +8,8 @@ does). Output in <out>/<game>/:
   episode.json  status, steps, raw_best (the reader's best value over the run), harness stats
   steps.jsonl   one record per decision: time, action, latency, agent meta, and the reader's
                 state/value/best every 5th step (1 s of game time)
-  frames/       with --frames-every S: the observed image every S game seconds
+  frames/       with --frames-every S: images every S game seconds. For S below the decision
+            interval, include the intermediate JPEGs supplied by the harness.
 """
 from __future__ import annotations
 
@@ -62,6 +63,7 @@ def run_episode(game_id: str, session, minutes: float | None, out: Path, salt: s
     errors = 0
     end = ls.frames(minutes * 60) if minutes else ls.frames(game.spec.minutes * 60)
     next_frame_s = 0.0
+    dense = frames_every and 0 < frames_every < ls.CADENCE / ls.FPS
     if frames_every:
         (out / "frames").mkdir(exist_ok=True)
     try:
@@ -78,7 +80,7 @@ def run_episode(game_id: str, session, minutes: float | None, out: Path, salt: s
                     break
                 if obs.frame is not None and obs.frame + ls.CADENCE > end:
                     continue
-                if frames_every and obs.elapsed_s >= next_frame_s:
+                if frames_every and not dense and obs.elapsed_s >= next_frame_s:
                     (out / "frames" / f"{obs.frame:06d}.jpg").write_bytes(obs.image)
                     next_frame_s = obs.elapsed_s + frames_every
                 action, cause, seen, agent = _turn(session, agent, obs, tools, observed + DECISION_LIMIT_S, report)
@@ -87,6 +89,14 @@ def run_episode(game_id: str, session, minutes: float | None, out: Path, salt: s
                     break
                 replied = time.monotonic()
                 result = game.handle_tool(action.tool, action.params, _notice(cause, action), seen)
+                if dense:
+                    # Log after dispatch so JPEG writes are outside action latency.
+                    # Use the supplied frame timestamps and never invent missed images.
+                    for stamp, jpeg in (obs.history or []) + (obs.frames or [(obs.elapsed_s, obs.image)]):
+                        if stamp + 1e-8 >= next_frame_s:
+                            number = round(stamp * ls.FPS)
+                            (out / "frames" / f"{number:06d}.jpg").write_bytes(jpeg)
+                            next_frame_s = stamp + frames_every
                 meta["steps"] += 1
                 ok = bool(result.get("ok"))
                 if not ok and result.get("error") != "episode is stopped":

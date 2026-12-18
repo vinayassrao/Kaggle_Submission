@@ -455,3 +455,30 @@ foreach ($agent in 'v6_control_semantics','v12_trampoline','v12b_restart') {
 ~~~
 
 Take care when player labels overlap or cross halves. A useful next test is to predict stopping distance from the last two positions. Check that it reduces five-point falls without losing the ability to score.
+
+## V13 — Gravity Golf
+
+> **Explain like I'm 5** A little ball sitting on a big circle can look like a bump. Draw the big circle first. The bump tells you where the ball is.
+
+**Circle fitting** estimates a planet's centre and radius from bright pixels on the black playfield. V13 repeatedly fits the circle and discards pixels too far from the rim. It uses the remaining protrusion to locate an attached ball. It waits for a stationary ball before pressing the mouse. Short shots along the surface line up a transfer. The red arc identifies the goal. Dotted marks near a boundary warn of a risky flight while the mouse is held. At two minutes v13 improved from v6's 1 / 0 to 4 / 3 holes. At ten minutes it improved from 1 / 0 to 7 / 5.
+
+> **Explain like I'm 5** Four photos during one turn show whether the ball kept moving forward or turned back.
+
+**Frame sampling** and decisions run at different rates. The harness supplies images every 0.05 seconds at 20 fps and accepts decisions every four frames. Save each available timestamped JPEG after dispatch. Check for missing frames before measuring speed. V13b used the red arc to recover a small goal and increased power on repeat transfers. On seed A the second attempt at hole eight came within 5.6 pixels of the rim. It bounced away, then later attempts succeeded. Ten-minute counts rose to 10 / 7.
+
+![Measured ball distance on the second transfer of hole eight](images/v13.png)
+
+> **Explain like I'm 5** If the ball keeps returning to your feet, try pushing it sideways or at a different angle.
+
+**Changing the shot** starts with a direction toward the centre and a sideways direction along the rim. V13c restricted pointer movement to the play area. V13d added small recovery shots when the image froze. Both tied v13b at 10 / 7. V13e changes the two components after eight rim attempts. It reached 16 / 7 and the separate repeat reached 16 / 7. Seed B still stalled after seven completions. These raw hole counts do not measure strokes saved. No calibrated normalized score is available.
+
+To reproduce from the competition folder, run the following after setup. For a repeat, choose a new output folder. A shorter capture interval increases disk use.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+$out = 'gga_eval/runs/check_v13e_10m'
+& $py gga_eval/run_suite.py --agent v13e_rim_search.py --games gravity_golf --seeds a,b --minutes 10 --frames-every 0.05 --out $out
+& $py gga_eval/gate.py run $out
+~~~
+
+Check raw_best in episodes.csv and inspect numbered JPEGs around each release in steps.jsonl. A valid run can have an empty normalized score. Never replace a missing reference with a hand-picked denominator.
