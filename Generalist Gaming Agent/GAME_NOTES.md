@@ -54,11 +54,19 @@ On B the platform near x=737 leads to a crossing toward x=975. Aiming at the cen
 
 Use arrows even though the title mentions WASD. The Jam brief identifies the working controls. Take the centre 640 pixels in both dimensions around the 512-pixel board and retain the 64-pixel margins. The geometry matches v14b without scaling. Reuse the lateral planner, orange speed estimates and healing decisions. The [Jam reader](v16_results.csv) measures ticks, unlike the host display. V6 scored 518 / 891 at ten minutes. V16 reached 14,521 / 12,277 in a single ten-minute pair. Both capped at one. Healing was included throughout and its separate contribution remains unknown.
 
+### Asteroid Capitalist
+
+Keep v17f. The title and end screen share Play. Click it immediately, hold the left button to fire and steer independently with WASD. Pair the red wing panels before predicting where to aim. Estimate the arrival of blue shots from their orientation. On the left flank, avoid collisions with passing hulls as well as shots. Remain near the top or bottom when safe. Crossing the centre repeatedly cost lives.
+
+The three-decision drift model (v17c) lost to simpler avoidance at ten minutes. The pickup route (v17d) repeatedly chased an icon near x=1047 in traffic on B. V17e limited the search to the nearer part of the board and aimed at the large ship using both wings and its roughly 210-frame vertical cycle. V17f changed patrol direction selection. Its two-minute B peak was identical to v17e at 2,570, but its ten-minute peak went from 4,780 to 8,370.
+
+The [trace](v17_progress.csv) shows v17f at 5,040 / 5,120 before a 3,250 jump at 388.2 / 385.2 seconds. A plateau during this fight is normal. Keep firing. The [notebook repeat](v17_results.csv) reproduced 8,290 / 8,370. Local timing and the two known layouts limit the inference. Detection assumes 1600 × 1000 and the observed palette.
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
 |---|---|---|---|---|
-| Asteroid Capitalist | 360 / 420 | 360 / 420 | scored / scored | Find Play, then test aiming independently of thrust while holding fire. |
+| Asteroid Capitalist | 360 / 420 | 360 / 420 | scored / scored | Keep v17f. See the patrol and late payout notes above. |
 | Backout | – / – | – / – | no reading / no reading | Predict the next paddle contact and steer away before it happens. |
 | Backspace Figadore | 9 / 9 | 9 / 9 | slow / slow | Respect the initial delay and compare short jumps with longer holds. |
 | Blarglike | 3 / 3 | 3 / 3 | scored / scored | Release after each tile. Track failed moves to avoid spending battery on walls. |

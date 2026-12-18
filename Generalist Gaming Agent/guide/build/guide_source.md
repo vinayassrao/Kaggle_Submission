@@ -621,3 +621,52 @@ foreach ($agent in 'v6_control_semantics','v16_centered') {
 ~~~
 
 Check speed and action errors. A useful follow-up is to disable healing pickups alone and measure the change in raw ticks.
+
+## V17 — Asteroid Capitalist
+
+> **Explain like I'm 5** — Fly where the sky is quiet. Point ahead of moving spaceships and keep firing. A big reward comes late.
+
+The score is the best amount earned in one attempt. V16 reached 640 on both seeds in ten minutes. The new route uses the brief about flying, aiming, firing and kills. It looks for the Play screen, then holds the fire button while sending movement keys. All experiments used the same official sample.
+
+| Version | Two minutes A / B | Ten minutes A / B | Ten-minute mean proxy |
+|---|---|---|---|
+| v16 | — | 640 / 640 | 0.1111 |
+| v17 | 2410 / 2400 | 3270 / 3390 | 0.5781 |
+| v17b | 2190 / 2240 | 3390 / 7750 | 0.7943 |
+| v17c | 2250 / 2270 | 3190 / 4170 | 0.6389 |
+| v17d | 2610 / 2570 | 4660 / 4200 | 0.7691 |
+| v17e | 2610 / 2570 | 4730 / 4780 | 0.8255 |
+| v17f | 2690 / 2570 | 8290 / 8370 | 1.0000 |
+
+### Terms and techniques
+
+> **Explain like I'm 5** — Two red wings belong to one ship. Join them before counting the ships.
+
+**Morphological closing** fills narrow gaps in a colour mask. V17 uses a tall 13 × 2 filter at half resolution to group the wings. It doubles the coordinates for the full image. **Leading a target** uses the change between observations to aim where the ship may be after the input delay and projectile travel. This raised the mean from 0.1111 to 0.5781.
+
+> **Explain like I'm 5** — A safe road now can have a truck crossing it by the time you arrive.
+
+**Collision prediction** compares moving up, moving down and braking. V17b added risk from ships crossing the left edge to the existing blue shot prediction. Its short score fell on both seeds but the long mean reached 0.7943. V17c simulated 27 possible three-move sequences after the queued command. Its estimate of drift was imperfect and the mean fell to 0.6389. We returned to v17b as the base.
+
+> **Explain like I'm 5** — A bonus across a busy road may cost more than it gives you.
+
+**Pickup selection** looks for compact stationary icons across two observations. V17d added pickups and large-ship aiming. Its mean improved over v17c but stayed below v17b. V17e avoided a dangerous distant pickup and aimed at the centre of both large wings. The vertical motion repeats in roughly 210 frames. The agent estimates the future position from the current height and speed using a sine wave. Both changes were tested together. V17f reduced crossings between flanks and earned the final payout on both seeds.
+
+> **Explain like I'm 5** — Stopping after two minutes would be like leaving a race before the finish line.
+
+**Clipping** limits each score to one at 5,760 dollars. The last 3,250 dollars arrived after six minutes on each seed. The agent extracted from the notebook repeated 8,290 / 8,370. The repeated lines overlap in the plot. Two development seeds cannot tell us how well the route handles a new layout.
+
+![Best value over ten minutes](images/v17.png)
+
+From the competition directory, run a fresh pair after setup. Change the agent name to reproduce earlier rows.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($minutes in 2,10) {
+    $out = "gga_eval/runs/check_v17f_$minutes"
+    & $py gga_eval/run_suite.py --agent v17f_flank.py --games asteroid_capitalist --seeds a,b --minutes $minutes --frames-every 1 --out $out
+    & $py gga_eval/gate.py run $out
+}
+~~~
+
+Look for zero action errors and speed of at least 0.95. Avoid restarting simply because points stop increasing during the large ship fight. For further study, isolate pickup selection from the aiming change and check activation on other briefs.

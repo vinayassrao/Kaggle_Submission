@@ -31,3 +31,9 @@ v15c,v15c_edge.py,"Falling Down only. Start crossings before scrolling stops. 2m
 v15d,v15d_delay.py,"Falling Down only. Delay turns and alternate with centre steering. 2m raw 99 / 22.",1.0000,,2026-12-18
 v15e,v15e_cross.py,"Falling Down only. Keep the target through the next scroll. 2m and 10m raw 99 / 71.",1.0000,,2026-12-18
 v16,v16_centered.py,"Jam Off Line. Two minutes 6325 / 6384. Ten minutes 14521 / 12277 against v6 518 / 891.",1.0000,,2026-12-18
+v17,v17_patrol.py,"Asteroid Capitalist only. Lead red ships, fire continuously and dodge blue shots. Two minutes 2410 / 2400. Ten minutes 3270 / 3390.",0.5781,,2026-12-18
+v17b,v17b_clearance.py,"Asteroid Capitalist only. Avoid crossing hulls too. Two minutes 2190 / 2240. Ten minutes 3390 / 7750.",0.7943,,2026-12-18
+v17c,v17c_drift.py,"Asteroid Capitalist only. Model drift through three future moves. Two minutes 2250 / 2270. Ten minutes 3190 / 4170.",0.6389,,2026-12-18
+v17d,v17d_pickups.py,"Asteroid Capitalist only. Collect pickups and aim at the large ship. Two minutes 2610 / 2570. Ten minutes 4660 / 4200.",0.7691,,2026-12-18
+v17e,v17e_intercept.py,"Asteroid Capitalist only. Skip distant pickups and forecast the large ship’s oscillation. Two minutes 2610 / 2570. Ten minutes 4730 / 4780.",0.8255,,2026-12-18
+v17f,v17f_flank.py,"Asteroid Capitalist only. Hold a flank until threatened. Two minutes 2690 / 2570. Ten minutes 8290 / 8370.",1.0000,,2026-12-18

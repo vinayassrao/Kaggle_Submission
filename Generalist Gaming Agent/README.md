@@ -171,6 +171,12 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v15d | [Code](v15d_delay.py) | Delay turns and alternate with centre steering | Falling Down 99 / 22 at 2m | Not submitted |
 | v15e | [Code](v15e_cross.py) · [Notebook](notebooks/v15e_cross.ipynb) | Keep the target through the next scroll | Falling Down 99 / 71 at 2m and 10m | Not submitted |
 | v16 | [Code](v16_centered.py) · [Notebook](notebooks/v16_centered.ipynb) | Locate the centred Jam Off Line board and reuse v14b timing | 14,521 / 12,277 at ten minutes | Not submitted |
+| v17 | [Code](v17_patrol.py) | Lead red ships, fire continuously and dodge blue shots | Asteroid Capitalist 3270 / 3390 at ten minutes | Not submitted |
+| v17b | [Code](v17b_clearance.py) | Avoid crossing hulls too | Asteroid Capitalist 3390 / 7750 at ten minutes | Not submitted |
+| v17c | [Code](v17c_drift.py) | Model drift through three future moves | Asteroid Capitalist 3190 / 4170 at ten minutes | Not submitted |
+| v17d | [Code](v17d_pickups.py) | Collect pickups and aim at the large ship | Asteroid Capitalist 4660 / 4200 at ten minutes | Not submitted |
+| v17e | [Code](v17e_intercept.py) | Skip distant pickups and forecast the large ship’s oscillation | Asteroid Capitalist 4730 / 4780 at ten minutes | Not submitted |
+| v17f | [Code](v17f_flank.py) · [Notebook](notebooks/v17f_flank.ipynb) | Hold a flank until threatened | Asteroid Capitalist 8290 / 8370 at ten minutes | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -362,3 +368,17 @@ The [matched episodes](v14_results.csv) cover the 640 × 640 host sample only. V
 The [matched runs](v16_results.csv) show a ten-minute gain over v6 from 518 / 891 to 14,521 / 12,277 raw ticks. The normalized mean rose from 0.8246 to 1.0. This is a closely related version of a known game. The ten-minute pair ran sequentially from the notebook agent. No holdout or submission.
 
 The independent [ten-game assignment](GEMINI_GAMES.md) uses a frozen v15e control. See [prompts](GEMINI_PROMPTS.md) and the [practice notebook](notebooks/Gemini_DEV_10.ipynb). Its cells compile and all ten registrations loaded locally. No Kaggle session has been verified.
+
+## V17 — Asteroid Capitalist
+
+The [paired tests](v17_results.csv) used the official sample, one episode at a time. The [score history](v17_progress.csv) shows the importance of reaching the last large ship. V17f reached 8,290 / 8,370 twice, including the run with the notebook agent. V16 reached 640 / 640. Both seeds exceeded the published 5,760 reference. All 28 episodes passed the run gate. A replay matched v16 actions on 24 saved frames each from ten other games. The notebook has no new live suite, holdout or leaderboard result.
+
+| Version | Two minutes A / B | Ten minutes A / B | Ten-minute mean proxy |
+|---|---|---|---|
+| v16 | — | 640 / 640 | 0.1111 |
+| v17 | 2410 / 2400 | 3270 / 3390 | 0.5781 |
+| v17b | 2190 / 2240 | 3390 / 7750 | 0.7943 |
+| v17c | 2250 / 2270 | 3190 / 4170 | 0.6389 |
+| v17d | 2610 / 2570 | 4660 / 4200 | 0.7691 |
+| v17e | 2610 / 2570 | 4730 / 4780 | 0.8255 |
+| v17f | 2690 / 2570 | 8290 / 8370 | 1.0000 |
