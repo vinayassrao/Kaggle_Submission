@@ -507,3 +507,46 @@ foreach ($trial in 1,2) {
 ~~~
 
 Check raw_best, speed and errors. The level reader samples roughly once per second, so the recorded completion time may lag the image showing the new layout.
+
+## V14 and V14b — Off Line
+
+> **Explain like I'm 5** — Follow the green stripe. Step aside before an orange block hits you. If you need health, grab a little blue square on the way back.
+
+The big square starts near the bottom of a 640 × 640 screen. Staying on that row gives more time to see incoming blocks. Score grows while the square touches the stripe. The black area at the top of the square shows how much health is missing.
+
+### Terms and techniques
+
+> **Explain like I'm 5** — Imagine walking home on stepping stones. Look ahead for a safe way home before choosing the next stone.
+
+**Dynamic programming** compares left, right and stationary moves at each possible position. V14 works backwards from 33 frames ahead. It adds a cost for being off the stripe and a much larger cost for hitting orange. A health pickup reduces the cost once at its expected crossing. The agent sends four moves and plans again. This keeps it from chasing every blue square.
+
+> **Explain like I'm 5** — The game takes a moment to hear you. Think about where you will be when it hears the next instruction.
+
+**Input delay** measured four frames. Each frame lasts 50 ms and one step moves about 12 pixels. The previous command can still move the square by 48 pixels before a new command starts. V14 adds that pending motion to the position it sees.
+
+> **Explain like I'm 5** — If a falling ball gets faster, you need to move sooner.
+
+**Speed estimation** matches similar orange rectangles at the same horizontal position. Divide their vertical change by four frames. V14 rejected a jump from 48 to 60 pixels per observation because it allowed only nine pixels of change. V14b accepts movements from 40 to 160 pixels and takes the median, the middle measurement. It also changes the collision margin with speed. We tested those changes together.
+
+![Off Line first paired runs](images/v14.png)
+
+At two minutes v6 scored 36 / 28, v14 reached 432 / 432 and v14b reached 642 / 642. At ten minutes the proxy rose from 0.1204 to 0.5531 to 1.0000. Divide raw points by 781 and cap at one. Keep raw scores to compare runs above the cap. V14b scored 1,252 / 1,251 and repeated at 1252 / 1251. The two seeds produced very similar paths, so these trials give limited evidence about unfamiliar games.
+
+### Reproduce the comparison
+
+> **Explain like I'm 5** — Give each player the same time and the same chances.
+
+From the competition directory, run each test in sequence. Use a fresh output directory when repeating a test.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($agent in 'v6_control_semantics.py','v14_line.py','v14b_speed.py') {
+    foreach ($minutes in 2,10) {
+        $out = "gga_eval/runs/check_$($agent)_$minutes"
+        & $py gga_eval/run_suite.py --agent $agent --games off_line --seeds a,b --minutes $minutes --frames-every 0.2 --out $out
+        & $py gga_eval/gate.py run $out
+    }
+}
+~~~
+
+Check both seeds for zero action errors and speed at least 0.95. Keep the Jam copy separate because it uses a different screen layout. For further work, check how well the estimator handles blocks moving faster than 40 pixels per frame.

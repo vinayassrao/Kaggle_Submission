@@ -163,6 +163,8 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v13d | [Code](v13d_rim.py) · [Notebook](notebooks/v13d_rim.ipynb) | Recover frozen play and shorten some rim shots | Gravity Golf only, 10 / 7 holes at 10 min | Not submitted |
 | v13e | [Code](v13e_rim_search.py) · [Notebook](notebooks/v13e_rim_search.ipynb) | Vary inward and sideways impulses after repeated failures | Gravity Golf only, 16 / 7 holes at 10 min | Not submitted |
 | v13f | [Code](v13f_contact.py) · [Notebook](notebooks/v13f_contact.ipynb) | Check motion between observations and adjust shots on small rims | Gravity Golf 16 / 8 twice at ten minutes | Not submitted |
+| v14 | [Code](v14_line.py) · [Notebook](notebooks/v14_line.ipynb) | Plan horizontal dodges and healing pickups | Off Line 432 / 432 at ten minutes | Not submitted |
+| v14b | [Code](v14b_speed.py) · [Notebook](notebooks/v14b_speed.ipynb) | Adapt to faster falling blocks | Off Line 1,252 / 1,251 at ten minutes | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -340,3 +342,7 @@ See [game notes](GAME_NOTES.md) for what worked and [trajectory data](v13_trajec
 ## V13f — Gravity Golf hole eight
 
 The [50 ms trace](v13f_contact_trace.csv) compares the last v13e shot with the successful v13f shot on B. Empty positions indicate an aiming preview, unavailable detection or a changed layout. V13f deferred four moving-ball decisions per episode. It also changed the shot direction and power on small planets. [Both ten-minute pairs](v13_results.csv) ran B then A, one at a time, with no action errors. B progressed from 7 to 8 and A stayed at 16. The two changes were evaluated jointly. No other game, holdout or submission was run.
+
+## V14 and V14b — Off Line
+
+The [matched episodes](v14_results.csv) cover the 640 × 640 host sample only. V6 scored 36 / 28 at two minutes and 94 / 94 at ten. V14 scored 432 / 432 at both durations. V14b reached 642 / 642 at two minutes, then 1,252 / 1,251 at ten and 1252 / 1251 on repeat. Both seeds cleared the 781 reference. The ten-minute proxy caps at 1.0. These are single-game results. No holdout, full-suite or leaderboard measurement was made.

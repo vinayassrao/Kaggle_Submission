@@ -38,6 +38,12 @@ V11 found the yellow start and retry buttons and changed height to pass through 
 
 [Probe and benchmark readings](v12_results.csv) · [Patrol](v12_trampoline.py) · [Restart fix](v12b_restart.py)
 
+### Off Line
+
+Use Space at the title. Stay on the starting row near the bottom to see incoming hazards early. In 50 ms images a two-frame press moved 24 pixels. Allow four frames for commands already in flight. Watch the black part of the player grow as health falls. A short detour to a small blue square can be worth the lost scoring time. A stationary player died with 18 points when an orange square came down the stripe.
+
+V14 learned the wrong speed after the first acceleration. Its narrow filter kept reporting 12 pixels per frame when the orange squares were moving 15 and then 18. Both seeds restarted around 77 seconds. V14b accepted larger speed changes and adjusted collision margins. The first score sample above 781 was 783 at 149.2 seconds on both seeds. [Ten-minute scores](v14_results.csv) were 1,252 / 1,251 and 1252 / 1251 on repeat. The speed estimator only accepts up to 40 pixels per frame. Further acceleration may still cause misses. The Jam version has a separate layout and was left alone.
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
@@ -64,7 +70,7 @@ V11 found the yellow start and retry buttons and changed height to pass through 
 | Lost Parents | 1 / 4 | 4 / 4 | raw only / raw only | Read the requested features before matching people. Log ambiguous choices. |
 | Lovely Drive | 19 / 21 | 19 / 21 | scored / scored | Preserve v6 as a control. Isolate sustained reverse throttle from intermittent steering. |
 | Nine Lives | 0 / 0 | 0 / 0 | raw only / raw only | Detect the cat, cheese and danger. Prefer the nearest reachable safe item. |
-| Off Line | 36 / 28 | 36 / 28 | scored / scored | Track the local centre of the green stripe, avoid orange, test healing separately. |
+| Off Line | 36 / 28 | 36 / 28 | scored / scored | See v14b above for the tested dodge and healing strategy. |
 | Petty Kingdoms | 10 / 6 | 10 / 6 | scored / scored | Preserve the initial player configuration. Compare territory after starting and after recruitment. |
 | Protect The Base | 0 / 0 | 0 / 0 | raw only / raw only | Time the last hit by watching health change and staying in range. |
 | Radius Raid | 120 / 145 | 120 / 145 | scored / scored | Separate evasive movement from pointer aim. Compare sustained fire with short bursts. |
