@@ -42,3 +42,5 @@ the rule it produced, and where the evidence is.
 - 2026-12-17: V9b clicked Start earlier on Petty Kingdoms. The first positive reading was one region on both seeds vs two for v6. V6 clicked the player controls before starting. Log the opening configuration and region count before attributing the outcome to gameplay. No repeated Recruit suggestions were needed to reproduce the one-region result.
 
 - 2026-12-18. V10a observed 2,121 responses without a bonus on the two-minute screen. At ten minutes it issued 121 bonuses and lost on both seed means. Separate camera movement, visible response and goal progress. Check target size before downsampling. A six-pixel marker becomes 0.36 pixels at 96 × 60. Test native-resolution regions and record short frame sequences around holds and releases before changing action selection.
+
+- 2026-12-18. V10b reached the Bridge the Gap proxy ceiling in under seven seconds on both seeds. Log raw peaks alongside clipped scores. Verify controller activation before claiming transfer. Gravity Golf detected targets but never fired a timed shot. Recheck an unchanged fallback on a fresh baseline when its outcomes shift.

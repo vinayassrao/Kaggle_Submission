@@ -345,3 +345,42 @@ foreach ($agent in 'v6_control_semantics','v10a_visual_tracking') {
 }
 & $py gga_eval/gate.py compare gga_eval/runs/check_v10a_visual_tracking_10m gga_eval/runs/check_v6_control_semantics_10m --games $games
 ~~~
+
+## V10b — How long should we hold the button?
+
+> **Explain like I'm 5** A stick grows while you hold the button. Find the middle of the next platform, measure how fast the stick grows and let go when it will reach the middle.
+
+**Native resolution** keeps a six-pixel marker visible in the original screen. V10a shrank it below one pixel. V10b starts from v6, reads the control instructions and searches for connected groups of similarly colored pixels. It checks two rows below a marker for solid platforms. It finds the starting edge on either side of the gap. Two matching observations help avoid acting during scrolling.
+
+> **Explain like I'm 5** If the stick grows 20 dots each tick and the target is 160 dots away, hold for eight ticks.
+
+**Adaptive timing** divides distance by estimated speed and rounds to a whole simulation frame. An eight-frame hold at 20 frames per second lasts 0.4 seconds. A single sequence schedules both press and release. While the sequence runs, skip avoids interrupting it. A live observation measured 79 pixels after four frames. Updating the prior of 20 with 65% weight on 79 ÷ 4 gives about 19.84 pixels per frame for the next attempt. Growth measurements start from acknowledged input time. The aiming routine instead requires a stationary ball and varies hold time by distance and retry count. It never fired in the Gravity Golf trials, so that part is unverified.
+
+> **Explain like I'm 5** Filling one cup until it overflows cannot make up for another cup being empty.
+
+**Score clipping** caps each local game at 1. On Bridge the Gap a raw 4 already fills the cup. V10b scored 146 and 60 over ten minutes, up from 3 and 3. That adds only 0.25 per seed after clipping. Fat Kids Trampoline lost 0.75 per seed using the original fallback. The six-game mean fell from 0.9086 to 0.8253, 0.0409 above v10a's 0.7844. The earlier seven-game screen improved from 0.5499 to 0.6749 and full DEV improved from 0.4017 to 0.4217. The full DEV interval for the change was −0.0551 to +0.0951. We need evidence on another mechanic before promoting the agent.
+
+![V10b matched changes on six scored games](images/v10b.png)
+
+From the competition folder, use the setup and retry procedure in the v10a section. Keep the same game builds and seeds. The last loop is needed only if the two-minute comparison looks promising and matched long runs are unavailable.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+$games = 'bridge_the_gap,gravity_golf,roads,lovely_drive,fat_kids_trampoline,super_section,petty_kingdoms'
+$out = 'gga_eval/runs/check_v10b_2m'
+& $py gga_eval/run_suite.py --agent v10b_timed_pointer.py --games $games --seeds a,b --minutes 2 --frames-every 5 --out $out --resume
+& $py gga_eval/gate.py run $out
+& $py gga_eval/run_suite.py --agent v10b_timed_pointer.py --games dev --seeds a,b --minutes 2 --frames-every 5 --out $out --resume
+& $py gga_eval/gate.py run $out
+& $py gga_eval/gate.py compare $out gga_eval/runs/v6_dev_candidate_2m --games dev
+foreach ($agent in 'v6_control_semantics','v10b_timed_pointer') {
+    $out = "gga_eval/runs/check_${agent}_10m"
+    & $py gga_eval/run_suite.py --agent "$agent.py" --games $games --seeds a,b --minutes 10 --frames-every 5 --out $out --resume
+    & $py gga_eval/gate.py run $out
+}
+& $py gga_eval/gate.py compare gga_eval/runs/check_v10b_timed_pointer_10m gga_eval/runs/check_v6_control_semantics_10m --games $games
+~~~
+
+> **Explain like I'm 5** Let the old player try again to see whether the game itself is hard to repeat.
+
+**Baseline repeatability** matters here. Fresh runs of unchanged v6 also scored 1 and 1 on Fat Kids Trampoline, matching v10b. Keeping the first results prevents us from choosing the comparison that favors our new agent. Repeat the same tests for both agents before claiming a general win.

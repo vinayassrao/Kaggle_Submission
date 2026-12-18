@@ -153,6 +153,7 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v9a | [v9a_control_roles.py](v9a_control_roles.py) | V6 with context-aware control parsing | 0.4085 vs matched v6 0.4132 on 20 DEV games | Unsubmitted |
 | v9b | [v9b_menu_advisor.py](v9b_menu_advisor.py) | V6 with local Qwen menu reading and target verification | 0.4840 vs matched v6 0.5536 on seven DEV games | Local Ollama required |
 | v10a | [Tracker](v10a_visual_tracking.py) · [Notebook](notebooks/v10a_visual_tracking.ipynb) | V6 with delayed local motion feedback | DEV 0.4035 vs 0.4017, ten-minute screen 0.7844 vs 0.9086 | Not submitted |
+| v10b | [Timed pointer](v10b_timed_pointer.py) · [Notebook](notebooks/v10b_timed_pointer.ipynb) | V6 with native-resolution targets and frame-timed release | DEV 0.4217 vs 0.4017, ten-minute screen 0.8253 vs 0.9086 | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -275,3 +276,21 @@ Each game has equal weight after averaging matched seeds and asset revisions. Di
 Full DEV reused the first 14 episodes. Of 82 episodes, 67 passed validation, two lacked readers and 13 remained slow after three retries each. Calibration and matching left 43 pairs. Two games improved, four declined and 16 tied. V10a issued 136 bonuses across 48,361 decisions. Median decision time was 2.7 ms.
 
 The positive mean triggered longer testing despite the uncertain result. We reused five games from v6 and ran both seeds on Gravity Golf and Super Section. All 14 v10a long runs passed. Among 121 bonuses, 68 occurred on Fat Kids Trampoline, which lost 0.5 on each seed. Bridge the Gap lost 0.125 on average and Roads lost 0.1204. Three scored games tied. Keep v6. V10b remains unbuilt. Holdout and Kaggle submissions unchanged.
+
+## V10b timed pointer
+
+The controls brief routes growth and aiming tasks to native-resolution image processing. For growth, find two aligned supports and a colored marker. Check the target twice, measure from the facing edge, schedule press and release together, and refine pixels per frame from the vertical segment while held. The initial rate of 2% of image height per frame came from a short DEV probe. For aiming, wait for an isolated stationary ball and a marked rim, then vary duration with distance and retries. The game ID and score reader are never used for decisions.
+
+| Paired experiment | Scored games | v6 | v10b | Difference and 95% interval |
+|---|---:|---:|---:|---:|
+| [Seven games, two minutes](v10b_screen_2m.csv) | 6 | 0.5499 | 0.6749 | +0.1250 [−0.1960, +0.4460] |
+| [Full DEV, two minutes](v10b_dev_2m.csv) | 22 | 0.4017 | 0.4217 | +0.0200 [−0.0551, +0.0951] |
+| [Seven games, ten minutes](v10b_screen_10m.csv) | 6 | 0.9086 | 0.8253 | −0.0833 [−0.4414, +0.2747] |
+
+Runs were sequential with seeds A and B against saved v6 episodes matched by game, seed and asset revision. Full DEV reused the initial 14 episodes. Of 82 episodes, 67 passed validation, two lacked readers and 13 stayed slow after retries. Calibration and matching left 43 paired episodes over 22 games. Count each game equally. One improved, 19 tied, Stay Off the Line and Terraform fell. Neither decline involved a timed gesture.
+
+At two minutes Bridge the Gap rose from 0 and 2 to 26 and 45. It reached the local ceiling of 4 at 5.2 and 6.2 seconds. At ten minutes raw scores rose from 3 and 3 to 146 and 60. The controller issued 585 gestures and took 1,224 growth measurements. Gravity Golf matched v6 at raw 1 and 0 at each duration. It has no calibrated reference and never triggered a timed shot. Transfer remains unproven.
+
+All 14 long episodes validated. Four scored games tied. Fat Kids Trampoline fell from 4 and 5 to 1 and 1 under the v6 fallback. A separate check gave v6 and v10b identical actions on 1,296 identical saved images from seven fallback games with synthetic receipts. This sparse replay cannot establish identical live trajectories. Retain v6 as the benchmark. No holdout or submission.
+
+The [fresh control check](v10b_trampoline_check.csv) reran v6 on Fat Kids Trampoline at ten minutes after seeing the decline. Both episodes passed and scored raw 1 and 1, matching v10b. Frame and command prefixes matched for 111 and 2,999 decisions respectively. Replacing only this game would change the v6 mean to 0.7836 and the paired difference to +0.0417. This is a post hoc sensitivity check. The original comparison remains primary.
