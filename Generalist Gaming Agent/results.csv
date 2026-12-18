@@ -14,3 +14,4 @@ v9a,v9a_control_roles.py,"Revised screen 0.6115 vs 0.5742 on 6 valid games. Full
 v9b,v9b_menu_advisor.py,"Revised seven DEV games two seeds vs v6 0.5536, delta -0.0696 (95% CI -0.2554 to +0.1162), screen only",0.4840,,2026-12-17
 v10a,v10a_visual_tracking.py,"Screen 0.5707 vs 0.5499. Full DEV 22 matched games vs v6 0.4017 (+0.0019). Ten minutes 0.7844 vs 0.9086 on six scored games. Keep v6.",0.4035,,2026-12-18
 v10b,v10b_timed_pointer.py,"Seven games 0.6749 vs 0.5499. Full DEV 22 paired games +0.0200 vs v6 0.4017. Ten minutes 0.8253 vs 0.9086. Bridge the Gap improved on both seeds.",0.4217,,2026-12-18
+v11,v11_road_control.py,"Roads only. Two seeds 2m vs v6 0.4951 and 10m vs 0.7017. Both durations 1.0000. Ten-minute mean 4545 m.",1.0000,,2026-12-18

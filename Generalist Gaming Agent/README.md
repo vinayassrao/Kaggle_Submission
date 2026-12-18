@@ -154,6 +154,7 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v9b | [v9b_menu_advisor.py](v9b_menu_advisor.py) | V6 with local Qwen menu reading and target verification | 0.4840 vs matched v6 0.5536 on seven DEV games | Local Ollama required |
 | v10a | [Tracker](v10a_visual_tracking.py) · [Notebook](notebooks/v10a_visual_tracking.ipynb) | V6 with delayed local motion feedback | DEV 0.4035 vs 0.4017, ten-minute screen 0.7844 vs 0.9086 | Not submitted |
 | v10b | [Timed pointer](v10b_timed_pointer.py) · [Notebook](notebooks/v10b_timed_pointer.ipynb) | V6 with native-resolution targets and frame-timed release | DEV 0.4217 vs 0.4017, ten-minute screen 0.8253 vs 0.9086 | Not submitted |
+| v11 | [Road controller](v11_road_control.py) · [Notebook](notebooks/v11_road_control.ipynb) | V10b plus vertical road shaping | Roads only, 1.0000 vs v6 0.7017 at ten minutes | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -294,3 +295,16 @@ At two minutes Bridge the Gap rose from 0 and 2 to 26 and 45. It reached the loc
 All 14 long episodes validated. Four scored games tied. Fat Kids Trampoline fell from 4 and 5 to 1 and 1 under the v6 fallback. A separate check gave v6 and v10b identical actions on 1,296 identical saved images from seven fallback games with synthetic receipts. This sparse replay cannot establish identical live trajectories. Retain v6 as the benchmark. No holdout or submission.
 
 The [fresh control check](v10b_trampoline_check.csv) reran v6 on Fat Kids Trampoline at ten minutes after seeing the decline. Both episodes passed and scored raw 1 and 1, matching v10b. Frame and command prefixes matched for 111 and 2,999 decisions respectively. Replacing only this game would change the v6 mean to 0.7836 and the paired difference to +0.0417. This is a post hoc sensitivity check. The original comparison remains primary.
+
+## V11 — Roads
+
+[Paired results](v11_roads.csv) use saved v6 runs matched by asset revision, seed and duration. Both v10b and v6 previously recorded the same distances here. The specialist activates when the controls describe dragging to shape a road or terrain. It finds the bright start or retry button, holds the mouse at mid-height, and changes height when red obstacles obstruct the vehicle. It has no access to reader scores.
+
+| Duration | Seed | V6 metres | Fixed height | V11 metres |
+|---|---|---:|---:|---:|
+| 2 min | A | 898 | 1,660 | 4,758 |
+| 2 min | B | 916 | 2,463 | 3,342 |
+| 10 min | A | 915 | — | 4,758 |
+| 10 min | B | 1,656 | — | 4,332 |
+
+V11 reached the 1,832 m proxy ceiling in 39.2 and 24.2 seconds. Mean normalized scores rose from 0.4951 to 1.0000 at two minutes and from 0.7017 to 1.0000 at ten minutes. The fixed-height comparison kept the same menu and retry behavior. Steering improved the two-minute raw mean by 1,988.5 m over that control. All six new benchmark episodes passed validation. These are within-game results. The full DEV suite, holdout and Kaggle were untouched. The standalone notebook matched v10b actions on 144 saved observations from six other games with simulated input receipts.

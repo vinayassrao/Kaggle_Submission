@@ -384,3 +384,43 @@ foreach ($agent in 'v6_control_semantics','v10b_timed_pointer') {
 > **Explain like I'm 5** Let the old player try again to see whether the game itself is hard to repeat.
 
 **Baseline repeatability** matters here. Fresh runs of unchanged v6 also scored 1 and 1 on Fat Kids Trampoline, matching v10b. Keeping the first results prevents us from choosing the comparison that favors our new agent. Repeat the same tests for both agents before claiming a general win.
+
+## V11 — Shaping the road around obstacles
+
+> **Explain like I'm 5** Hold a ribbon under a toy car. Lift the ribbon over a wall or lower it under a roof. Keep it still when the car already fits.
+
+**Routing** chooses the road controller only when the instructions describe dragging to shape a road, track or terrain. Other controls use v10b. The Roads routine looks for a large yellow button in the lower part of the screen to start again after a crash.
+
+> **Explain like I'm 5** Look across the road and mark the rows with red bricks. Pick a blank space tall enough for the whole car.
+
+**Obstacle detection** uses a quarter-size image to save time. Red pixels mark hazards. Dilation expands them slightly to close gaps between bricks. The controller scans from 19% of the screen width to the right edge. It leaves extra space over the wheels for the car body. If the current height is unsafe it prefers a wide nearby gap. A held mouse command moves the road and a skip preserves the command. Different colors or a different camera could break this assumption.
+
+> **Explain like I'm 5** Give two drivers the same easy restart button and let only one steer. Compare how far each travels.
+
+**Ablation** removes one feature to measure its contribution. In two minutes v6 averaged 907 m. V11 with steering disabled averaged 2,061.5 m. With steering it averaged 4,050 m. At ten minutes v6 averaged 1,285.5 m and v11 averaged 4,545 m. The ten-minute local score rose by 0.2983 to 1.0000. One game cannot establish improvement across the entire suite.
+
+![Roads distances with and without steering](images/v11.png)
+
+From the competition folder after setup, run the following one episode at a time. The small temporary file disables steering in its own worker. Each suite finishes before the next begins.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+New-Item -ItemType Directory -Force gga_eval/runs | Out-Null
+@'
+import v11_road_control as controller
+controller.corridor = lambda red, current: current
+Agent = controller.Agent
+'@ | Set-Content gga_eval/runs/v11_fixed.py
+foreach ($minutes in 2,10) {
+    $agents = @('v6_control_semantics.py','v11_road_control.py')
+    if ($minutes -eq 2) { $agents += 'gga_eval/runs/v11_fixed.py' }
+    foreach ($agent in $agents) {
+        $tag = [IO.Path]::GetFileNameWithoutExtension($agent)
+        $out = "gga_eval/runs/check_roads_${tag}_${minutes}m"
+        & $py gga_eval/run_suite.py --agent $agent --games roads --seeds a,b --minutes $minutes --frames-every 1 --out $out --resume
+        & $py gga_eval/gate.py run $out
+    }
+}
+~~~
+
+Check raw_best and speed in each episodes.csv. Recheck any run below 0.95 speed. The saved baseline used five-second screenshots. Use the same capture interval for a new paired comparison. The next useful transfer test is a game with different obstacle colors and a similar control mechanic.
