@@ -155,6 +155,8 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v10a | [Tracker](v10a_visual_tracking.py) · [Notebook](notebooks/v10a_visual_tracking.ipynb) | V6 with delayed local motion feedback | DEV 0.4035 vs 0.4017, ten-minute screen 0.7844 vs 0.9086 | Not submitted |
 | v10b | [Timed pointer](v10b_timed_pointer.py) · [Notebook](notebooks/v10b_timed_pointer.ipynb) | V6 with native-resolution targets and frame-timed release | DEV 0.4217 vs 0.4017, ten-minute screen 0.8253 vs 0.9086 | Not submitted |
 | v11 | [Road controller](v11_road_control.py) · [Notebook](notebooks/v11_road_control.ipynb) | V10b plus vertical road shaping | Roads only, 1.0000 vs v6 0.7017 at ten minutes | Not submitted |
+| v12 | [Patrol](v12_trampoline.py) · [Notebook](notebooks/v12_trampoline.ipynb) | Two-player edge patrol | Trampoline 0.5000 at 2 min, 1.0000 at 10 min | Not submitted |
+| v12b | [Restart](v12b_restart.py) · [Notebook](notebooks/v12b_restart.ipynb) | Escape on a frozen patrol screen | Trampoline 1.0000 at 10 min | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -308,3 +310,17 @@ The [fresh control check](v10b_trampoline_check.csv) reran v6 on Fat Kids Trampo
 | 10 min | B | 1,656 | — | 4,332 |
 
 V11 reached the 1,832 m proxy ceiling in 39.2 and 24.2 seconds. Mean normalized scores rose from 0.4951 to 1.0000 at two minutes and from 0.7017 to 1.0000 at ten minutes. The fixed-height comparison kept the same menu and retry behavior. Steering improved the two-minute raw mean by 1,988.5 m over that control. All six new benchmark episodes passed validation. These are within-game results. The full DEV suite, holdout and Kaggle were untouched. The standalone notebook matched v10b actions on 144 saved observations from six other games with simulated input receipts.
+
+## V12 and v12b — Fat Kids Trampoline
+
+See the [game notebook](GAME_NOTES.md) for control settings, failed tests and follow-up ideas for all 41 DEV games. [Paired readings](v12_results.csv) include exploratory trials and both v6 comparisons. All trials ran sequentially. No holdout evaluation or submission.
+
+| Version | Two-minute raw A / B | Ten-minute raw A / B | Ten-minute normalized mean |
+|---|---|---|---:|
+| v6 original | 0 / 1 | 4 / 5 | 1.0000 |
+| v6 repeat | — | 1 / 1 | 0.2500 |
+| v12 | 3 / 1 | 12 / 7 | 1.0000 |
+| v12 repeat | — | 12 / 7 | 1.0000 |
+| v12b | — | 12 / 7 | 1.0000 |
+
+V12b retained the raw gains and restarted both games after the 15-player limit. It reached four points after 302.2 and 200.2 seconds. The improvement over the original v6 is visible in raw scores. The proxy already capped v6 on those runs. Repeating the same seeds checks reproducibility and supplies no independent estimate of generalization.

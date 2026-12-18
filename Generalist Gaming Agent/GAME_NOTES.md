@@ -1,0 +1,77 @@
+# DEV game notebook
+
+The table covers the 41 development games. Holdout is excluded. The two numbers in each column are the best raw readings for seeds A and B in separate two-minute episodes. Read across one row only. Scores use different units between games. A dash means no reading. Slow readings are shown for troubleshooting and excluded from comparisons.
+
+The inventory uses [v10b matched episodes](v10b_dev_2m.csv). The last column includes proposed tests. Only the experiments described above the table have supporting specialist trials here.
+
+## Experiments
+
+### Bridge the Gap
+
+V10b used a small colored landing marker, measured growth and released after a calculated number of frames. The target changes sides. Watching the whole screen at low resolution missed this signal. At ten minutes the raw peaks were **146 / 60** against **3 / 3** for v6. The local proxy clips at four, so keep recording distance to the landing center and raw results. [Episodes](v10b_screen_10m.csv)
+
+### Roads
+
+V11 found the yellow start and retry buttons and changed height to pass through gaps between red barriers. Holding a high road hit an overhead barrier. A fixed middle height with the same retry logic reached **1,660 / 2,463 m** at two minutes. Obstacle steering reached **4,758 / 3,342 m**, then **4,758 / 4,332 m** at ten minutes. The direction of improvement held on both seeds. [Episodes](v11_roads.csv)
+
+### Gravity Golf
+
+V10b sometimes detected the colored rim and the moving ball. The ball never met the stable aiming condition in the benchmark, so the specialist made zero timed shots. Raw scores were **1 / 0**, identical to v6. There is no calibrated proxy. Test tracking through contact with a planet before tuning shot strength.
+
+### Fat Kids Trampoline
+
+**Keep v12b for this game.** Each knockoff earns one point and falling costs five. Control both players, one on each half. Track the dark labels above them because other figures share their colors. Find the black trampoline, measure position as a fraction of its width from the nearer end, turn inward inside 6.5% and back outward past 42%. Send five-frame horizontal holds followed by release. Missing labels trigger inward movement. This assumes the players stay on their own sides.
+
+- First movement probes showed that a short tap moved little. A sustained hold built speed and motion continued after release. The narrow 9–22% patrol scored 1 in 60 seconds. The wider 6.5–42% patrol scored 2 in 90 seconds. Different durations prevent a clean width comparison.
+- On the wider path with seed A for 90 seconds, continuous up and continuous down each scored 0. Keep horizontal control as the default. Test timed vertical movement separately.
+- V12 reached 3 / 1 after two minutes. At ten minutes it reached 12 / 7 twice. The original v6 scored 4 / 5 and its later repeat 1 / 1. The proxy clips at 4. Both original v6 and v12 therefore had a normalized ten-minute mean of 1.0.
+- Both v12 games stopped scoring while labels remained visible on the game-over screen. V12b watches the exact image during patrol and sends Escape after 1.5 seconds without change. It restarted at 405.2 / 444.6 seconds. The next rounds reached 1 / 2 before timeout. The best scores stayed 12 / 7.
+- Each first round still showed two five-point losses. Check momentum and collisions near the edge before tightening the turning threshold. Label size, image compression and players crossing halves could affect transfer.
+
+[Probe and benchmark readings](v12_results.csv) · [Patrol](v12_trampoline.py) · [Restart fix](v12b_restart.py)
+
+## DEV inventory
+
+| Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
+|---|---|---|---|---|
+| Asteroid Capitalist | 360 / 420 | 360 / 420 | scored / scored | Find Play, then test aiming independently of thrust while holding fire. |
+| Backout | – / – | – / – | no reading / no reading | Predict the next paddle contact and steer away before it happens. |
+| Backspace Figadore | 9 / 9 | 9 / 9 | slow / slow | Respect the initial delay and compare short jumps with longer holds. |
+| Blarglike | 3 / 3 | 3 / 3 | scored / scored | Release after each tile. Track failed moves to avoid spending battery on walls. |
+| Boing Kat | 178 / 178 | 178 / 178 | scored / scored | Time Space from the distance to the next edge and the automatic forward speed. |
+| Bridge The Gap | 0 / 2 | 26 / 45 | scored / scored | Keep v10b. Aim for the marker from the facing edge and measure growth during the hold. |
+| Captain Katamov | 100 / 1300 | 100 / 1100 | slow / slow | Wait through the title delay. Detect between-level prompts before pressing another key. |
+| Cavebots | – / – | – / – | no reading / no reading | Check that digging opens a new adjacent tile before planning the next dig. |
+| Dodge That Shit | 5.7 / 5.6 | 5.6 / 5.6 | slow / slow | Project falling objects to the player row and pick a reachable safe interval. |
+| Domination | 0 / 0 | 0 / 0 | raw only / raw only | Track whose turn it is and count newly reachable cells for each legal colour. |
+| Falling Down | 7 / 8 | 7 / 8 | scored / scored | Follow the nearest reachable opening with the pointer. Test clicking only when trapped. |
+| Far From Ground Control | 606 / 697 | 662 / 1306 | slow / slow | Detect Start, then track gaps in the incoming stream before steering. |
+| Fat Kids Trampoline | 0 / 1 | 0 / 1 | scored / scored | Use both key sets. Avoid falls and keep each player on a separate half. |
+| Gauntlet 13C | 10 / 10 | 10 / 10 | scored / scored | Test climbing first and measure whether collecting a nearby power-up justifies the detour. |
+| Gravity Golf | 1 / 0 | 1 / 0 | raw only / raw only | Track the ball as it joins a larger outline. The stationary isolated-ball check missed every shot. |
+| Hyperspace | 9 / 6 | 9 / 6 | raw only / raw only | Compare the next hazard in each space before toggling. Count unnecessary switches. |
+| Jam Off Line | 315 / 399 | 315 / 399 | scored / scored | Use arrows. Compare tracking the green path alone with detours for blue potions. |
+| Junojs | 1895 / 1895 | 1895 / 1895 | scored / scored | Wait for the countdown and steer by angle around the centre, not pointer distance. |
+| Lazer Car | 300 / 353 | 300 / 353 | scored / scored | Estimate time to the next laser and send one direction change per crossing. |
+| Lost Parents | 1 / 4 | 4 / 4 | raw only / raw only | Read the requested features before matching people. Log ambiguous choices. |
+| Lovely Drive | 19 / 21 | 19 / 21 | scored / scored | Preserve v6 as a control. Isolate sustained reverse throttle from intermittent steering. |
+| Nine Lives | 0 / 0 | 0 / 0 | raw only / raw only | Detect the cat, cheese and danger. Prefer the nearest reachable safe item. |
+| Off Line | 36 / 28 | 36 / 28 | scored / scored | Track the local centre of the green stripe, avoid orange, test healing separately. |
+| Petty Kingdoms | 10 / 6 | 10 / 6 | scored / scored | Preserve the initial player configuration. Compare territory after starting and after recruitment. |
+| Protect The Base | 0 / 0 | 0 / 0 | raw only / raw only | Time the last hit by watching health change and staying in range. |
+| Radius Raid | 120 / 145 | 120 / 145 | scored / scored | Separate evasive movement from pointer aim. Compare sustained fire with short bursts. |
+| Rainbow Right There | 31 / 31 | 31 / 31 | raw only / raw only | Track affordable upgrades and compare gold gained per unit cost. |
+| Ranger Down | 0 / 0 | 0 / 0 | scored / scored | Send one key press and release per tile. Confirm the map moved before updating position. |
+| Reverse Ground Battle | 1000 / 1100 | 1000 / 1100 | scored / scored | Detect enemy colour and test switching ground before crossing its path. |
+| Roads | 898 / 916 | 898 / 916 | scored / scored | Keep v11. Detect the yellow button and move the road only when a red obstacle blocks the current height. |
+| Rogue Reversal | 29 / 29 | 29 / 29 | slow / slow | Check that action buttons render and produce room changes before optimizing choices. |
+| Shapeblocks | 0 / 0 | 0 / 0 | raw only / raw only | Match silhouette and colour, then drag to the slot and verify the piece stays there. |
+| Sopwith Back | 200 / 0 | 200 / 0 | scored / slow | Compare starting in Cadet mode with the default. Stabilize heading before firing. |
+| Space Invaders Reimagined | 1 / 1 | 1 / 1 | raw only / raw only | Wait until Start enables. Aim and move independently while tracking incoming fire. |
+| Star Crasher | 0 / 0 | 0 / 0 | slow / slow | Measure whether short thrust pulses improve lane control. |
+| Stay Off The Line | 667 / 395 | 253 / 360 | scored / scored | Predict the next scrolling cell before moving. Test using the cut only when trapped. |
+| Super Bunny | 0 / 0 | 0 / 0 | raw only / raw only | Track facing direction. Allow a turn before expecting a hop. |
+| Super Section | 1652 / 2302 | 1652 / 2302 | scored / scored | Wait for the Space prompt. Keep Space available for restarts and test shield purchases separately. |
+| Terraform | 78 / 67 | 80 / 32 | scored / scored | Wait through the intro. Match the next falling element to a tile using the shortest rotation. |
+| Theos Escape | 0 / 0 | 0 / 0 | raw only / raw only | Distinguish interaction prompts from jump opportunities before tapping. |
+| Tir | 1 / 1 | 1 / 1 | scored / scored | Track visited regions and steer toward unscanned space. |

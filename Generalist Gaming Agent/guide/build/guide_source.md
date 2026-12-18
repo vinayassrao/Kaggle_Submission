@@ -424,3 +424,34 @@ foreach ($minutes in 2,10) {
 ~~~
 
 Check raw_best and speed in each episodes.csv. Recheck any run below 0.95 speed. The saved baseline used five-second screenshots. Use the same capture interval for a new paired comparison. The next useful transfer test is a game with different obstacle colors and a similar control mechanic.
+
+## V12 and v12b — Two players on one trampoline
+
+> **Explain like I'm 5** Give each player one side to guard. Start turning before reaching the edge because you keep moving for a little while.
+
+**Position feedback** uses each new image to decide whether to change direction. V12 inherits v11 and activates when the game describes a trampoline with WASD and arrow controls for two players. It finds the long dark mat and looks for the two small player labels. Nearby dark pixels are grouped into connected components. One player travels on each half. Divide distance from the outer edge by mat width. At less than 0.065 turn inward. At more than 0.42 turn outward. Between those limits keep the current direction. This use of two thresholds, called hysteresis, prevents small measurement errors from flipping direction each frame. Release after five frames if the next update is late.
+
+> **Explain like I'm 5** One fall costs five good hits. Try different ways to stay on the mat and count the points.
+
+**Controlled comparisons** keep the seed and duration fixed. On seed A, 90 seconds of horizontal patrol scored two. Adding continuous upward or downward input scored zero each. Two-minute tests on seeds A and B improved from 0 and 1 for v6 to 3 and 1 for v12. Ten-minute peaks rose from 4 and 5 to 12 and 7. Both versions hit the local normalized limit of 1.0 on the original comparison. The later v6 repeat only reached 1 and 1, so keep both baselines visible.
+
+> **Explain like I'm 5** The players can still be in the picture when the game is over. If the whole picture stops moving, try starting again.
+
+**Stall recovery** is the v12b change. During patrol it checks whether the image bytes stay identical for at least 1.5 seconds. It taps Escape and resets direction. The new rounds earned one and two points before timeout. Peak scores stayed at 12 and 7. A static menu in a different game may be normal, so this check applies only during patrol. A moving end screen could evade detection.
+
+![Raw trampoline peaks across the same two seeds](images/v12.png)
+
+Run from the competition directory after setup. Each loop runs one episode at a time. Use a fresh output folder for an independent repeat. Inspect the action log for restart_frozen and verify the value changes afterwards.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($agent in 'v6_control_semantics','v12_trampoline','v12b_restart') {
+    foreach ($minutes in 2,10) {
+        $out = "gga_eval/runs/check_${agent}_trampoline_${minutes}m"
+        & $py gga_eval/run_suite.py --agent "$agent.py" --games fat_kids_trampoline --seeds a,b --minutes $minutes --frames-every 1 --out $out --resume
+        & $py gga_eval/gate.py run $out
+    }
+}
+~~~
+
+Take care when player labels overlap or cross halves. A useful next test is to predict stopping distance from the last two positions. Check that it reduces five-point falls without losing the ability to score.

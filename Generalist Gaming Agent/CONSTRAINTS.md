@@ -46,3 +46,5 @@ the rule it produced, and where the evidence is.
 - 2026-12-18. V10b reached the Bridge the Gap proxy ceiling in under seven seconds on both seeds. Log raw peaks alongside clipped scores. Verify controller activation before claiming transfer. Gravity Golf detected targets but never fired a timed shot. Recheck an unchanged fallback on a fresh baseline when its outcomes shift.
 
 - 2026-12-18. Separate menu and retry improvements from steering. Fixed height with the same restart logic averaged 2,061.5 m on Roads at two minutes, compared with 4,050 m using obstacle gaps. Use raw distance once scores clip.
+
+- 2026-12-18. Keep one DEV game active until its result is repeatable on both seeds at ten minutes. Record unsuccessful probes in GAME_NOTES.md. On Fat Kids Trampoline labels persist behind the end overlay. Check for frozen images and verify fresh scoring after Escape. Report raw and clipped results together.
