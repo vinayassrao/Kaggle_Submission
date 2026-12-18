@@ -44,6 +44,12 @@ Use Space at the title. Stay on the starting row near the bottom to see incoming
 
 V14 learned the wrong speed after the first acceleration. Its narrow filter kept reporting 12 pixels per frame when the orange squares were moving 15 and then 18. Both seeds restarted around 77 seconds. V14b accepted larger speed changes and adjusted collision margins. The first score sample above 781 was 783 at 149.2 seconds on both seeds. [Ten-minute scores](v14_results.csv) were 1,252 / 1,251 and 1252 / 1251 on repeat. The speed estimator only accepts up to 40 pixels per frame. Further acceleration may still cause misses. The Jam version has a separate layout and was left alone.
 
+### Falling Down
+
+The supplied build references a missing player image. The bubbles move while the hero waits for a click. Steer with a fresh mouse movement each frame. Keep the target near the second platform from the top until the first scroll. The hero bounces down, comes back up and catches a platform from below. Red platforms bounce normally and green ones give a stronger bounce. Scoring comes from fast downward movement while the scene scrolls.
+
+On B the platform near x=737 leads to a crossing toward x=975. Aiming at the centre scored 22. Starting early missed the departure and scored 8. Waiting for scrolling to settle restored 22. With a wider edge offset and a 28-frame target lock, B reached 71. The two changes were tested together. Alternate with the centre strategy on retries. [V15e](v15_results.csv) reached 99 / 71 in ten minutes and 99 / 71 in the notebook repeat. Further work could estimate horizontal position from the motion history. These seeds do not establish performance on unseen layouts.
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
@@ -58,7 +64,7 @@ V14 learned the wrong speed after the first acceleration. Its narrow filter kept
 | Cavebots | – / – | – / – | no reading / no reading | Check that digging opens a new adjacent tile before planning the next dig. |
 | Dodge That Shit | 5.7 / 5.6 | 5.6 / 5.6 | slow / slow | Project falling objects to the player row and pick a reachable safe interval. |
 | Domination | 0 / 0 | 0 / 0 | raw only / raw only | Track whose turn it is and count newly reachable cells for each legal colour. |
-| Falling Down | 7 / 8 | 7 / 8 | scored / scored | Follow the nearest reachable opening with the pointer. Test clicking only when trapped. |
+| Falling Down | 7 / 8 | 7 / 8 | scored / scored | Click to launch, steer every frame and keep the crossing target through scroll. See v15e above. |
 | Far From Ground Control | 606 / 697 | 662 / 1306 | slow / slow | Detect Start, then track gaps in the incoming stream before steering. |
 | Fat Kids Trampoline | 0 / 1 | 0 / 1 | scored / scored | Use both key sets. Avoid falls and keep each player on a separate half. |
 | Gauntlet 13C | 10 / 10 | 10 / 10 | scored / scored | Test climbing first and measure whether collecting a nearby power-up justifies the detour. |

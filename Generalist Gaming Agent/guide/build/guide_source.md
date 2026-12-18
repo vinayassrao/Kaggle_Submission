@@ -550,3 +550,47 @@ foreach ($agent in 'v6_control_semantics.py','v14_line.py','v14b_speed.py') {
 ~~~
 
 Check both seeds for zero action errors and speed at least 0.95. Keep the Jam copy separate because it uses a different screen layout. For further work, check how well the estimator handles blocks moving faster than 40 pixels per frame.
+
+## V15 — Falling Down
+
+> **Explain like I'm 5** — Imagine bouncing on the ceiling. You jump down, float back up and catch the next ledge from underneath. The faster you go down while the screen moves, the more points you earn.
+
+The local game lacks its player picture. The agent can still see platforms and the black game-over screen. A pointer movement nudges the hero about five pixels. Repeating a mouse position can leave the hero still. The agent changes the pointer height each frame while steering horizontally.
+
+### Terms and techniques
+
+> **Explain like I'm 5** — When you cannot see the jumper, watch the ledges move.
+
+**Screen feedback** means using visible changes to judge whether an action worked. Group touching red or green pixels into rectangles, discard small patches and match the rectangles by horizontal position. Their typical vertical shift estimates scrolling. Start by aiming for the platform near row 288. After the first scroll, aim for the lowest visible platform above row 470. The game starts moving in the background before the first jump, so click to launch.
+
+> **Explain like I'm 5** — When a gap is wide, leave from the near edge and keep going until you cross.
+
+**Target locking** keeps a destination for several decisions. If both following platforms are over 190 pixels away on the same side, aim 40 pixels toward that edge. When scrolling settles near the bounce, keep the new destination for 28 frames, or 1.4 seconds. Alternate this method with centre steering after a loss. Waiting avoids leaving early, and keeping the target avoids turning back while the screen scrolls.
+
+> **Explain like I'm 5** — Two players can both fill the score bar even if one went much farther.
+
+**Score clipping** limits the local score to one above 16 points. V6 reached 7 / 8 at two minutes, averaging 0.4688. V15 omitted the launch click and scored 0 / 0. V15b added the click and reached 99 / 22, averaging 1.0. V15c turned early and fell to 93 / 8, averaging 0.75. V15d delayed the turn and alternated attempts, recovering 99 / 22. V15e increased the offset and locked the target, reaching 99 / 71. Use raw depth to distinguish the last two versions.
+
+![Falling Down scores on two seeds](images/v15.png)
+
+At ten minutes v6 reached 8 / 8, v15b 99 / 22 and v15e 99 / 71. The code taken from the notebook scored 99 / 71 in the repeat. The first two-minute B test of v15e lost one score reading during a restart at 49.1 seconds. Its peak had already appeared at 14.2 seconds. Two seeds on one game give limited evidence about other layouts.
+
+### Reproduce the tests
+
+> **Explain like I'm 5** — Give each player a separate turn so nobody slows down the other player.
+
+Run from the competition directory after setup. Use a fresh output folder for each repeat.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($agent in 'v6_control_semantics','v15_bounce','v15b_launch','v15c_edge','v15d_delay','v15e_cross') {
+    foreach ($minutes in 2,10) {
+        if ($minutes -eq 10 -and $agent -notin 'v6_control_semantics','v15b_launch','v15e_cross') { continue }
+        $out = "gga_eval/runs/check_$($agent)_$minutes"
+        & $py gga_eval/run_suite.py --agent "$agent.py" --games falling_down --seeds a,b --minutes $minutes --frames-every 0.2 --out $out
+        & $py gga_eval/gate.py run $out
+    }
+}
+~~~
+
+Check for zero action errors and speed of at least 0.95. A black game-over screen needs a restart click. After the reload the new round needs a launch click. To study the remaining missed jumps, compare pointer travel with platform spacing before the last bounce.

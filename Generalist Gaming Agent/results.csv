@@ -25,3 +25,8 @@ v13e,v13e_rim_search.py,"Gravity Golf raw holes A / B at 10 minutes 16 / 7. No c
 v13f,v13f_contact.py,"Gravity Golf only, raw holes 16 / 8 at ten minutes, repeated 16 / 8 vs v13e 16 / 7. No calibrated denominator.",,,2026-12-18
 v14,v14_line.py,"Off Line only. Two and ten minutes raw 432 / 432. V6 ten minutes 94 / 94.",0.5531,,2026-12-18
 v14b,v14b_speed.py,"Off Line only. Two minutes 642 / 642. Ten minutes 1252 / 1251 and repeat 1252 / 1251.",1.0000,,2026-12-18
+v15,v15_bounce.py,"Falling Down only. Track platforms and move the pointer each frame. 2m raw 0 / 0.",0.0000,,2026-12-18
+v15b,v15b_launch.py,"Falling Down only. Click to launch and relaunch. 2m and 10m raw 99 / 22.",1.0000,,2026-12-18
+v15c,v15c_edge.py,"Falling Down only. Start crossings before scrolling stops. 2m raw 93 / 8.",0.7500,,2026-12-18
+v15d,v15d_delay.py,"Falling Down only. Delay turns and alternate with centre steering. 2m raw 99 / 22.",1.0000,,2026-12-18
+v15e,v15e_cross.py,"Falling Down only. Keep the target through the next scroll. 2m and 10m raw 99 / 71.",1.0000,,2026-12-18
