@@ -708,3 +708,52 @@ foreach ($minutes in 2,10) {
 ~~~
 
 Check both speeds against 0.95 and confirm zero action errors. Keep the holdout untouched during development. Two seeds give evidence for this game only.
+
+## V19 — Lovely Drive
+
+### Terms and techniques
+
+> **Explain like I'm 5** — Imagine backing up while looking through the front window. The road far away shows where you have been.
+
+V19 held reverse without steering and improved on v18b. V19b added **line fitting**. Sample yellow pixels on horizontal strips near the bottom, find each strip's centre, then fit a straight line through those centres. The slope estimates sideways displacement and the intercept at the horizon indicates heading. Combine them to choose left, right or straight. This improved both seeds over throttle alone.
+
+> **Explain like I'm 5** — Press the pedal to get moving. Then give it short pushes to keep the speed steady.
+
+**Duty cycle** is the share of time a key is held. After acceleration, use two throttle frames out of four. V19c accelerated longer and improved the short peaks, but A crashed. V19d used 320 frames and corrected earlier. B reached 1,916 while A peaked at 504.
+
+> **Explain like I'm 5** — Wait for the last turn to take effect before asking for another big turn.
+
+**Delay compensation** estimates the effect of the last steering command. V19e improved A to 645. V19f used a wider neutral zone, adjusted the correction strength and sent the two equivalent steering keys together. Both seeds reached 1,916 twice. Never judge this game by the local normalized score alone. Its reference of 2 hides almost every difference here. To isolate the benefit of paired controls, keep the gains fixed in a future test.
+
+| Run | Minutes | Raw A / B | Mean proxy |
+|---|---|---|---|
+| v18b_drive_10m | 10.0 | 36 / 29 | 1.0000 |
+| v19_throttle_2m | 2.0 | 87 / 55 | 1.0000 |
+| v19_throttle_10m | 10.0 | 87 / 76 | 1.0000 |
+| v19b_stripe_2m | 2.0 | 211 / 211 | 1.0000 |
+| v19b_stripe_10m | 10.0 | 508 / 1094 | 1.0000 |
+| v19c_cruise_2m | 2.0 | 249 / 442 | 1.0000 |
+| v19d_centre_2m | 2.0 | 361 / 361 | 1.0000 |
+| v19d_centre_10m | 10.0 | 504 / 1916 | 1.0000 |
+| v19e_bends_2m | 2.0 | 361 / 361 | 1.0000 |
+| v19e_bends_10m | 10.0 | 645 / 1916 | 1.0000 |
+| v19f_pair_2m | 2.0 | 361 / 361 | 1.0000 |
+| v19f_pair_10m | 10.0 | 1916 / 1916 | 1.0000 |
+| v19f_repeat_10m | 10.0 | 1916 / 1916 | 1.0000 |
+
+![Lovely Drive first paired runs](images/v19.png)
+
+> **Explain like I'm 5** — Give both players the same time on the same playground. Save each try separately.
+
+Run from the competition folder after setup. Use fresh output names for repeats. Earlier versions can be selected by changing the agent filename.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($minutes in 2,10) {
+    $out = "gga_eval/runs/check_v19_$minutes"
+    & $py gga_eval/run_suite.py --agent v19f_pair.py --games lovely_drive --seeds a,b --minutes $minutes --frames-every 1 --out $out
+    & $py gga_eval/gate.py run $out
+}
+~~~
+
+Check both speeds against 0.95 and confirm zero action errors. Keep the holdout untouched during development. Two seeds give evidence for this game only.

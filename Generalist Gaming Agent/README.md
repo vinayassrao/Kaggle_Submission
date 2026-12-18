@@ -179,6 +179,12 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v17f | [Code](v17f_flank.py) · [Notebook](notebooks/v17f_flank.ipynb) | Hold a flank until threatened | Asteroid Capitalist 8290 / 8370 at ten minutes | Not submitted |
 | v18 | [Code](v18_trails.py) | Forecast moving heads and plan around trails | Stay Off the Line 37986 / 12246 at 10.0m | Not submitted |
 | v18b | [Code](v18b_phase.py) · [Notebook](notebooks/v18b_phase.ipynb) | Release before each tap to align position feedback | Stay Off the Line 20955 / 18902 at 10.0m | Not submitted |
+| v19 | [Code](v19_throttle.py) | Hold reverse only | Lovely Drive 87 / 76 at 10.0m | Not submitted |
+| v19b | [Code](v19b_stripe.py) | Steer from the stripe at moderate speed | Lovely Drive 508 / 1094 at 10.0m | Not submitted |
+| v19c | [Code](v19c_cruise.py) | Extend acceleration to 400 frames | Lovely Drive 249 / 442 at 2.0m | Not submitted |
+| v19d | [Code](v19d_centre.py) | Correct earlier at 320 frames of acceleration | Lovely Drive 504 / 1916 at 10.0m | Not submitted |
+| v19e | [Code](v19e_bends.py) | Compensate for queued turns and add steering on bends | Lovely Drive 645 / 1916 at 10.0m | Not submitted |
+| v19f | [Code](v19f_pair.py) · [Notebook](notebooks/v19f_pair.ipynb) | Press and release matching steering keys together | Lovely Drive 1916 / 1916 at 10.0m | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -397,3 +403,23 @@ V18b repeated 20,955 / 18,902 using the packaged agent. V17f and both specialist
 | v18b_phase_2m | 2.0 | 7815 / 8905 | 1.0000 |
 | v18b_phase_10m | 10.0 | 20955 / 18902 | 1.0000 |
 | v18b_repeat_10m | 10.0 | 20955 / 18902 | 1.0000 |
+
+## V19 — Lovely Drive
+
+V19f reached 1,916 on both seeds twice. Continuous throttle alone produced 87 / 76 and v18b produced 36 / 29. All ten-minute results exceeded the low Jam reference of 2. No holdout or Kaggle run. [Validated episodes](v19_results.csv)
+
+| Run | Minutes | Raw A / B | Mean proxy |
+|---|---|---|---|
+| v18b_drive_10m | 10.0 | 36 / 29 | 1.0000 |
+| v19_throttle_2m | 2.0 | 87 / 55 | 1.0000 |
+| v19_throttle_10m | 10.0 | 87 / 76 | 1.0000 |
+| v19b_stripe_2m | 2.0 | 211 / 211 | 1.0000 |
+| v19b_stripe_10m | 10.0 | 508 / 1094 | 1.0000 |
+| v19c_cruise_2m | 2.0 | 249 / 442 | 1.0000 |
+| v19d_centre_2m | 2.0 | 361 / 361 | 1.0000 |
+| v19d_centre_10m | 10.0 | 504 / 1916 | 1.0000 |
+| v19e_bends_2m | 2.0 | 361 / 361 | 1.0000 |
+| v19e_bends_10m | 10.0 | 645 / 1916 | 1.0000 |
+| v19f_pair_2m | 2.0 | 361 / 361 | 1.0000 |
+| v19f_pair_10m | 10.0 | 1916 / 1916 | 1.0000 |
+| v19f_repeat_10m | 10.0 | 1916 / 1916 | 1.0000 |

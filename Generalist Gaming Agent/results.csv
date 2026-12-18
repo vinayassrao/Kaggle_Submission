@@ -39,3 +39,9 @@ v17e,v17e_intercept.py,"Asteroid Capitalist only. Skip distant pickups and forec
 v17f,v17f_flank.py,"Asteroid Capitalist only. Hold a flank until threatened. Two minutes 2690 / 2570. Ten minutes 8290 / 8370.",1.0000,,2026-12-18
 v18,v18_trails.py,"Stay Off the Line only. Forecast moving heads and plan around trails. 2.0m 5142 / 8921 and 10.0m 37986 / 12246",1.0000,,2026-12-19
 v18b,v18b_phase.py,"Stay Off the Line only. Release before each tap to align position feedback. 2.0m 7815 / 8905 and 10.0m 20955 / 18902",1.0000,,2026-12-19
+v19,v19_throttle.py,"Lovely Drive only. Hold reverse only. 2.0m 87 / 55 and 10.0m 87 / 76",1.0000,,2026-12-19
+v19b,v19b_stripe.py,"Lovely Drive only. Steer from the stripe at moderate speed. 2.0m 211 / 211 and 10.0m 508 / 1094",1.0000,,2026-12-19
+v19c,v19c_cruise.py,"Lovely Drive only. Extend acceleration to 400 frames. 2.0m 249 / 442",1.0000,,2026-12-19
+v19d,v19d_centre.py,"Lovely Drive only. Correct earlier at 320 frames of acceleration. 2.0m 361 / 361 and 10.0m 504 / 1916",1.0000,,2026-12-19
+v19e,v19e_bends.py,"Lovely Drive only. Compensate for queued turns and add steering on bends. 2.0m 361 / 361 and 10.0m 645 / 1916",1.0000,,2026-12-19
+v19f,v19f_pair.py,"Lovely Drive only. Press and release matching steering keys together. 2.0m 361 / 361 and 10.0m 1916 / 1916",1.0000,,2026-12-19

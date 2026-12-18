@@ -70,6 +70,14 @@ V18 sometimes counted a key press twice because its effect was already visible. 
 
 [Paired runs](v18_results.csv)
 
+### Lovely Drive
+
+Keep v19f. Hold S to get moving, then pulse it for half of each four-frame control period after 320 frames. The car is reversing, so distant road curves show ground already travelled. Fit the nearby yellow centre line. Use its slope and its extrapolated position at half screen height to steer. Correct for the previous turn still in flight. Send both matching controls together (A and left, D and right) so a release cannot interrupt a remaining steering key.
+
+V19d and v19e both looked as good as v19f in two minutes. A later bend on A exposed both. V19f also adjusted the gain and neutral zone, so the paired key change was not isolated. The recorded distance was 1,916 on both seeds in both ten-minute pairs. No further crash overlay appeared after launch in the repeat. The reader rounds down and the proxy caps at 2.
+
+[Paired runs](v19_results.csv)
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
