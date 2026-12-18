@@ -30,3 +30,4 @@ v15b,v15b_launch.py,"Falling Down only. Click to launch and relaunch. 2m and 10m
 v15c,v15c_edge.py,"Falling Down only. Start crossings before scrolling stops. 2m raw 93 / 8.",0.7500,,2026-12-18
 v15d,v15d_delay.py,"Falling Down only. Delay turns and alternate with centre steering. 2m raw 99 / 22.",1.0000,,2026-12-18
 v15e,v15e_cross.py,"Falling Down only. Keep the target through the next scroll. 2m and 10m raw 99 / 71.",1.0000,,2026-12-18
+v16,v16_centered.py,"Jam Off Line. Two minutes 6325 / 6384. Ten minutes 14521 / 12277 against v6 518 / 891.",1.0000,,2026-12-18

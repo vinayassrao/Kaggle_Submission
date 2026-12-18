@@ -1,0 +1,9 @@
+run,agent,game,seed,minutes,status,steps,action_errors,raw_best,floor,reference,score,speed,wall_s,has_reader,asset_revision
+v6_dev_candidate_2m,v6_control_semantics,jam_off_line,a,2.0,ok,599,0,315,0.0,798.0,0.3947,1.0,135.9,True,
+v6_dev_candidate_2m,v6_control_semantics,jam_off_line,b,2.0,ok,599,0,399,0.0,798.0,0.5,1.0,135.9,True,
+v6_jamline_10m,v6_control_semantics,jam_off_line,a,10.0,ok,2995,0,518,0.0,798.0,0.6491,1.0,616.7,True,
+v6_jamline_10m,v6_control_semantics,jam_off_line,b,10.0,ok,2999,0,891,0.0,798.0,1.0,1.0,616.2,True,
+v16_centered_2m,v16_centered,jam_off_line,a,2.0,ok,599,0,6325,0.0,798.0,1.0,1.0,137.0,True,
+v16_centered_2m,v16_centered,jam_off_line,b,2.0,ok,599,0,6384,0.0,798.0,1.0,1.0,135.8,True,
+v16_centered_10m,v16_centered,jam_off_line,a,10.0,ok,2999,0,14521,0.0,798.0,1.0,1.0,616.6,True,
+v16_centered_10m,v16_centered,jam_off_line,b,10.0,ok,2999,0,12277,0.0,798.0,1.0,1.0,616.3,True,

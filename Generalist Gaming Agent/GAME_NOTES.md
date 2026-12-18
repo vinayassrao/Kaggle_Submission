@@ -50,6 +50,10 @@ The supplied build references a missing player image. The bubbles move while the
 
 On B the platform near x=737 leads to a crossing toward x=975. Aiming at the centre scored 22. Starting early missed the departure and scored 8. Waiting for scrolling to settle restored 22. With a wider edge offset and a 28-frame target lock, B reached 71. The two changes were tested together. Alternate with the centre strategy on retries. [V15e](v15_results.csv) reached 99 / 71 in ten minutes and 99 / 71 in the notebook repeat. Further work could estimate horizontal position from the motion history. These seeds do not establish performance on unseen layouts.
 
+### Jam Off Line
+
+Use arrows even though the title mentions WASD. The Jam brief identifies the working controls. Take the centre 640 pixels in both dimensions around the 512-pixel board and retain the 64-pixel margins. The geometry matches v14b without scaling. Reuse the lateral planner, orange speed estimates and healing decisions. The [Jam reader](v16_results.csv) measures ticks, unlike the host display. V6 scored 518 / 891 at ten minutes. V16 reached 14,521 / 12,277 in a single ten-minute pair. Both capped at one. Healing was included throughout and its separate contribution remains unknown.
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
@@ -70,7 +74,7 @@ On B the platform near x=737 leads to a crossing toward x=975. Aiming at the cen
 | Gauntlet 13C | 10 / 10 | 10 / 10 | scored / scored | Test climbing first and measure whether collecting a nearby power-up justifies the detour. |
 | Gravity Golf | 1 / 0 | 1 / 0 | raw only / raw only | Keep v13f. Check intermediate frames for motion and use sideways strokes on small rims. |
 | Hyperspace | 9 / 6 | 9 / 6 | raw only / raw only | Compare the next hazard in each space before toggling. Count unnecessary switches. |
-| Jam Off Line | 315 / 399 | 315 / 399 | scored / scored | Use arrows. Compare tracking the green path alone with detours for blue potions. |
+| Jam Off Line | 315 / 399 | 315 / 399 | scored / scored | See v16 above for the centred board and arrow steering. |
 | Junojs | 1895 / 1895 | 1895 / 1895 | scored / scored | Wait for the countdown and steer by angle around the centre, not pointer distance. |
 | Lazer Car | 300 / 353 | 300 / 353 | scored / scored | Estimate time to the next laser and send one direction change per crossing. |
 | Lost Parents | 1 / 4 | 4 / 4 | raw only / raw only | Read the requested features before matching people. Log ambiguous choices. |

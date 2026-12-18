@@ -170,6 +170,7 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v15c | [Code](v15c_edge.py) | Start crossings before scrolling stops | Falling Down 93 / 8 at 2m | Not submitted |
 | v15d | [Code](v15d_delay.py) | Delay turns and alternate with centre steering | Falling Down 99 / 22 at 2m | Not submitted |
 | v15e | [Code](v15e_cross.py) · [Notebook](notebooks/v15e_cross.ipynb) | Keep the target through the next scroll | Falling Down 99 / 71 at 2m and 10m | Not submitted |
+| v16 | [Code](v16_centered.py) · [Notebook](notebooks/v16_centered.ipynb) | Locate the centred Jam Off Line board and reuse v14b timing | 14,521 / 12,277 at ten minutes | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -355,3 +356,9 @@ The [matched episodes](v14_results.csv) cover the 640 × 640 host sample only. V
 ## V15 — Falling Down
 
 [Matched local runs](v15_results.csv) used the unchanged Jam game. The player sprite is absent in this build. V15e uses visible platform positions, scroll and the game-over screen. It scored 99 / 71 at two and ten minutes against v6 at 7 / 8 and 8 / 8. The packaged agent repeated at 99 / 71 in ten minutes. The two-minute B reader missed a sample at 49.1 seconds during a reload, after recording 71. Both long runs passed validation. The local reference of 16 caps the proxy at 1.0. This comparison covers a single DEV game.
+
+## V16 — Jam Off Line
+
+The [matched runs](v16_results.csv) show a ten-minute gain over v6 from 518 / 891 to 14,521 / 12,277 raw ticks. The normalized mean rose from 0.8246 to 1.0. This is a closely related version of a known game. The ten-minute pair ran sequentially from the notebook agent. No holdout or submission.
+
+The independent [ten-game assignment](GEMINI_GAMES.md) uses a frozen v15e control. See [prompts](GEMINI_PROMPTS.md) and the [practice notebook](notebooks/Gemini_DEV_10.ipynb). Its cells compile and all ten registrations loaded locally. No Kaggle session has been verified.

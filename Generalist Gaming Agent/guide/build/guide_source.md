@@ -594,3 +594,30 @@ foreach ($agent in 'v6_control_semantics','v15_bounce','v15b_launch','v15c_edge'
 ~~~
 
 Check for zero action errors and speed of at least 0.95. A black game-over screen needs a restart click. After the reload the new round needs a launch click. To study the remaining missed jumps, compare pointer travel with platform spacing before the last bounce.
+
+## V16 — Jam Off Line
+
+> **Explain like I'm 5** — The same board sits in a larger window. Find the board first so the old ruler still works.
+
+**Cropping** selects part of a screenshot without changing the size of the objects. V16 checks the control brief, screen dimensions, white margin and background colour. It takes a 640 × 640 square from the centre of a 1600 × 1000 screenshot. The 512 × 512 play area keeps a margin of 64 pixels on every side. Each arrow step is still 12 pixels. The v14b planner can therefore keep its measured speed and delay. Using the whole screenshot would place the player on the wrong row.
+
+> **Explain like I'm 5** — Count with the same ruler each time.
+
+**Raw ticks** are the local Jam reader's units. Compare them only within this game. The host version uses a different display scale. V15e delegated this layout to the fallback. The matched live control was v6. V6 reached 315 / 399 at two minutes and 518 / 891 at ten. V16 reached 6,325 / 6,384 and then 14,521 / 12,277. The ten-minute local mean rose from 0.8246 to 1.0 because the reference is 798. Only one ten-minute pair was run. This experiment shows transfer between two versions of a game. New mechanics still require testing.
+
+![Jam Off Line scores](images/v16.png)
+
+From the competition directory, use a fresh output folder per trial.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($agent in 'v6_control_semantics','v16_centered') {
+    foreach ($minutes in 2,10) {
+        $out = "gga_eval/runs/check_$($agent)_jam_$minutes"
+        & $py gga_eval/run_suite.py --agent "$agent.py" --games jam_off_line --seeds a,b --minutes $minutes --frames-every 1 --out $out
+        & $py gga_eval/gate.py run $out
+    }
+}
+~~~
+
+Check speed and action errors. A useful follow-up is to disable healing pickups alone and measure the change in raw ticks.
