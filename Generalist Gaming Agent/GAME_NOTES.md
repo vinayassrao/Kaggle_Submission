@@ -62,6 +62,14 @@ The three-decision drift model (v17c) lost to simpler avoidance at ten minutes. 
 
 The [trace](v17_progress.csv) shows v17f at 5,040 / 5,120 before a 3,250 jump at 388.2 / 385.2 seconds. A plateau during this fight is normal. Keep firing. The [notebook repeat](v17_results.csv) reproduced 8,290 / 8,370. Local timing and the two known layouts limit the inference. Detection assumes 1600 × 1000 and the observed palette.
 
+### Stay Off the Line
+
+Choose v18b. Space starts and retries. WASD taps move on an 8 by 49 grid. Brown line heads move, orange trails persist and fade. Avoid both, with extra room for heads to turn. Two taps per decision reach column 24 quickly. The middle gives good points without waiting near the spawn area. No cuts were necessary in these tests. The benefit of K and L is still unmeasured.
+
+V18 sometimes counted a key press twice because its effect was already visible. Moving each press away from the observation boundary made 5,864 out of 5,864 predicted positions match the next active observation on the first long pair. V18b gave up A's 37,986 peak but lifted B from 12,246 to 18,902. It repeated 20,955 / 18,902 in the notebook. The local cap is 1,254 so there is no gain in ten-minute normalized score over v17f.
+
+[Paired runs](v18_results.csv)
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |

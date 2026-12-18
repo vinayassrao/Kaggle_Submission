@@ -37,3 +37,5 @@ v17c,v17c_drift.py,"Asteroid Capitalist only. Model drift through three future m
 v17d,v17d_pickups.py,"Asteroid Capitalist only. Collect pickups and aim at the large ship. Two minutes 2610 / 2570. Ten minutes 4660 / 4200.",0.7691,,2026-12-18
 v17e,v17e_intercept.py,"Asteroid Capitalist only. Skip distant pickups and forecast the large ship’s oscillation. Two minutes 2610 / 2570. Ten minutes 4730 / 4780.",0.8255,,2026-12-18
 v17f,v17f_flank.py,"Asteroid Capitalist only. Hold a flank until threatened. Two minutes 2690 / 2570. Ten minutes 8290 / 8370.",1.0000,,2026-12-18
+v18,v18_trails.py,"Stay Off the Line only. Forecast moving heads and plan around trails. 2.0m 5142 / 8921 and 10.0m 37986 / 12246",1.0000,,2026-12-19
+v18b,v18b_phase.py,"Stay Off the Line only. Release before each tap to align position feedback. 2.0m 7815 / 8905 and 10.0m 20955 / 18902",1.0000,,2026-12-19

@@ -1,0 +1,13 @@
+run,agent,game,seed,minutes,status,steps,action_errors,raw_best,floor,reference,score,speed,wall_s,has_reader,asset_revision
+v17f_stay_10m,v17f_flank,stay_off_the_line,a,10.0,ok,2989,0,1456,0.0,1254.0,1.0,0.995,620.0,True,
+v17f_stay_10m,v17f_flank,stay_off_the_line,b,10.0,ok,2999,0,2563,0.0,1254.0,1.0,0.996,618.2,True,
+v18_trails_2m,v18_trails,stay_off_the_line,a,2.0,ok,599,0,5142,0.0,1254.0,1.0,0.991,137.5,True,
+v18_trails_2m,v18_trails,stay_off_the_line,b,2.0,ok,599,0,8921,0.0,1254.0,1.0,0.994,136.7,True,
+v18_trails_10m,v18_trails,stay_off_the_line,a,10.0,ok,2999,0,37986,0.0,1254.0,1.0,0.995,619.3,True,
+v18_trails_10m,v18_trails,stay_off_the_line,b,10.0,ok,2999,0,12246,0.0,1254.0,1.0,0.993,620.1,True,
+v18b_phase_2m,v18b_phase,stay_off_the_line,a,2.0,ok,599,0,7815,0.0,1254.0,1.0,0.994,137.1,True,
+v18b_phase_2m,v18b_phase,stay_off_the_line,b,2.0,ok,599,0,8905,0.0,1254.0,1.0,0.992,137.0,True,
+v18b_phase_10m,v18b_phase,stay_off_the_line,a,10.0,ok,2999,0,20955,0.0,1254.0,1.0,0.995,619.2,True,
+v18b_phase_10m,v18b_phase,stay_off_the_line,b,10.0,ok,2999,0,18902,0.0,1254.0,1.0,0.995,619.1,True,
+v18b_repeat_10m,v18b_phase,stay_off_the_line,a,10.0,ok,2999,0,20955,0.0,1254.0,1.0,0.996,618.9,True,
+v18b_repeat_10m,v18b_phase,stay_off_the_line,b,10.0,ok,2999,0,18902,0.0,1254.0,1.0,0.996,618.4,True,

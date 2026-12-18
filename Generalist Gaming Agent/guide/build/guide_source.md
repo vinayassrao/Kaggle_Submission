@@ -670,3 +670,41 @@ foreach ($minutes in 2,10) {
 ~~~
 
 Look for zero action errors and speed of at least 0.95. Avoid restarting simply because points stop increasing during the large ship fight. For further study, isolate pickup selection from the aiming change and check activation on other briefs.
+
+## V18 — Stay Off the Line
+
+### Reading the board and planning a route
+
+> **Explain like I'm 5** — Earn more by going right. Watch the moving tips and give them space to turn.
+
+V18 samples the centres of the 49 visible columns and eight rows. A green cell marks the player. Orange and brown cells are blocked. A **risk map** spreads extra cost from brown heads toward cells they might enter over six updates. The weights are estimates. **Dynamic programming** compares the value of waiting or moving one square in each direction, working backwards over ten taps. Reward rises until column 24. The best two taps run before the next decision. Unlike Off Line, touching a line loses the attempt.
+
+> **Explain like I'm 5** — Take a photo before pressing the button so you know which move the photo shows.
+
+**Input timing** matters when observations and actions share a frame boundary. V18b sends a one-frame release before each keydown and a final release. V18 predicted 2,104 of 2,928 and 1,859 of 2,876 consecutive active positions correctly. V18b matched every such position on the first ten-minute pair. The worst seed improved by 6,656 points while the raw mean fell. Both versions already scored one on the capped scale. Measure cuts separately before assuming they improve survival.
+
+| Run | Minutes | Raw A / B | Mean proxy |
+|---|---|---|---|
+| v17f_stay_10m | 10.0 | 1456 / 2563 | 1.0000 |
+| v18_trails_2m | 2.0 | 5142 / 8921 | 1.0000 |
+| v18_trails_10m | 10.0 | 37986 / 12246 | 1.0000 |
+| v18b_phase_2m | 2.0 | 7815 / 8905 | 1.0000 |
+| v18b_phase_10m | 10.0 | 20955 / 18902 | 1.0000 |
+| v18b_repeat_10m | 10.0 | 20955 / 18902 | 1.0000 |
+
+![Stay Off the Line first paired runs](images/v18.png)
+
+> **Explain like I'm 5** — Give both players the same time on the same playground. Save each try separately.
+
+Run from the competition folder after setup. Use fresh output names for repeats. Earlier versions can be selected by changing the agent filename.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($minutes in 2,10) {
+    $out = "gga_eval/runs/check_v18_$minutes"
+    & $py gga_eval/run_suite.py --agent v18b_phase.py --games stay_off_the_line --seeds a,b --minutes $minutes --frames-every 1 --out $out
+    & $py gga_eval/gate.py run $out
+}
+~~~
+
+Check both speeds against 0.95 and confirm zero action errors. Keep the holdout untouched during development. Two seeds give evidence for this game only.

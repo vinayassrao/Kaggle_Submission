@@ -177,6 +177,8 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v17d | [Code](v17d_pickups.py) | Collect pickups and aim at the large ship | Asteroid Capitalist 4660 / 4200 at ten minutes | Not submitted |
 | v17e | [Code](v17e_intercept.py) | Skip distant pickups and forecast the large ship’s oscillation | Asteroid Capitalist 4730 / 4780 at ten minutes | Not submitted |
 | v17f | [Code](v17f_flank.py) · [Notebook](notebooks/v17f_flank.ipynb) | Hold a flank until threatened | Asteroid Capitalist 8290 / 8370 at ten minutes | Not submitted |
+| v18 | [Code](v18_trails.py) | Forecast moving heads and plan around trails | Stay Off the Line 37986 / 12246 at 10.0m | Not submitted |
+| v18b | [Code](v18b_phase.py) · [Notebook](notebooks/v18b_phase.ipynb) | Release before each tap to align position feedback | Stay Off the Line 20955 / 18902 at 10.0m | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -382,3 +384,16 @@ The [paired tests](v17_results.csv) used the official sample, one episode at a t
 | v17d | 2610 / 2570 | 4660 / 4200 | 0.7691 |
 | v17e | 2610 / 2570 | 4730 / 4780 | 0.8255 |
 | v17f | 2690 / 2570 | 8290 / 8370 | 1.0000 |
+
+## V18 — Stay Off the Line
+
+V18b repeated 20,955 / 18,902 using the packaged agent. V17f and both specialists already hit the Jam proxy cap at ten minutes. Prefer v18b for the stronger lower peak across seeds and accurate movement prediction. V18 had the larger mean raw peak. [Validated episodes](v18_results.csv)
+
+| Run | Minutes | Raw A / B | Mean proxy |
+|---|---|---|---|
+| v17f_stay_10m | 10.0 | 1456 / 2563 | 1.0000 |
+| v18_trails_2m | 2.0 | 5142 / 8921 | 1.0000 |
+| v18_trails_10m | 10.0 | 37986 / 12246 | 1.0000 |
+| v18b_phase_2m | 2.0 | 7815 / 8905 | 1.0000 |
+| v18b_phase_10m | 10.0 | 20955 / 18902 | 1.0000 |
+| v18b_repeat_10m | 10.0 | 20955 / 18902 | 1.0000 |
