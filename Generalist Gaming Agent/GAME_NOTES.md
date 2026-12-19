@@ -90,6 +90,14 @@ C first searched ruins at 114.6 s, reached the reference at 164.2 s and peaked a
 
 [Three-seed check](v20e_results.csv) · [Paired runs](v20_results.csv)
 
+### Tir
+
+Choose v21d. Down scans and brakes, Up sets velocity in the current direction, and each horizontal tap turns 30 degrees. Fly north, scan every 40 frames and immediately restore thrust. Estimate displacement from about ten pixels per frame. Visit off-axis bodies near the probe row by turning three taps, reversing with six, and making three final taps back to north. Account for the return distance during those final taps. Use the height to estimate the radius of a clipped disc.
+
+V21 kept pressing Down after the win at 490.2 seconds on A. The counter rose from 311 to 16,511. Reject that pair despite its clean action log. V21c checked for a blank star field and ended at 311 / 16. V21d made 9 / 11 side trips and reached 319 / 20. A won later at 534.2 seconds with 19 discoveries and a single bonus. B made 20 discoveries. No score reader or map data goes into the agent. Detour detection assumes the practice screen size. A blank sky suppresses regular scans.
+
+[Paired runs](v21_results.csv)
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
@@ -134,4 +142,4 @@ C first searched ruins at 114.6 s, reached the reference at 164.2 s and peaked a
 | Super Section | 1652 / 2302 | 1652 / 2302 | scored / scored | Wait for the Space prompt. Keep Space available for restarts and test shield purchases separately. |
 | Terraform | 78 / 67 | 80 / 32 | scored / scored | Wait through the intro. Match the next falling element to a tile using the shortest rotation. |
 | Theos Escape | 0 / 0 | 0 / 0 | raw only / raw only | Distinguish interaction prompts from jump opportunities before tapping. |
-| Tir | 1 / 1 | 1 / 1 | scored / scored | Track visited regions and steer toward unscanned space. |
+| Tir | 1 / 1 | 1 / 1 | scored / scored | Keep v21d. Resume thrust after each scan and stop when the sky clears. |

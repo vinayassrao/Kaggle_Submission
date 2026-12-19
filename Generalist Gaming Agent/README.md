@@ -190,6 +190,10 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v20c | [Code](v20c_relocate.py) | Clear stale maps after restarts or prolonged stalls | Ranger Down 26 / 16 at 10.0m | Not submitted |
 | v20d | [Code](v20d_frontier.py) · [Notebook](notebooks/v20d_frontier.ipynb) | Prefer unexplored surroundings and allow up to twelve searches per ruin | Ranger Down 26 / 31 at 10.0m | Not submitted |
 | v20e | [Code](v20e_scroll.py) · [Notebook](notebooks/v20e_scroll.ipynb) | Check scroll after prompts. Keep v20d | Ranger Down 26 / 31 / 24 at 10m | Not submitted |
+| v21 | [Code](v21_strip.py) | Scan every two seconds and resume thrust | Tir 5 / 4 at 2.0m | Not submitted |
+| v21b | [Code](v21b_detour.py) | Visit visible objects to either side and return | Tir 6 / 5 at 2.0m | Not submitted |
+| v21c | [Code](v21c_stars.py) · [Notebook](notebooks/v21c_stars.ipynb) | Stop the regular scans on a blank sky | Tir 311 / 16 at 10.0m | Not submitted |
+| v21d | [Code](v21d_survey.py) · [Notebook](notebooks/v21d_survey.ipynb) | Use one scan per detour and check for stars before resuming regular scans | Tir 319 / 20 at 10.0m | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -467,3 +471,16 @@ The exported notebooks ran locally one episode at a time in C, A, B order. [All 
 | v20e | 11 / 15 / 8 | 26 / 31 / 24 | 199.2 | 1.0 |
 
 V20e avoided a false map reset. Its early lead on C reversed over ten minutes. The local proxy ties and these three seeds alone cannot establish a general advantage.
+
+## V21 — Tir
+
+Keep v21d. V20d reached 1 on both seeds. The straight flight with end detection reached 311 / 16. Side trips improved this to 319 / 20. A earned one 300-point ending. The local reference is only 2. The unguarded v21 ten-minute trial is excluded because it kept collecting that bonus after the game ended. [Validated episodes](v21_results.csv)
+
+| Run | Minutes | Raw A / B | Mean proxy |
+|---|---|---|---|
+| v20d_tir_10m | 10.0 | 1 / 1 | 0.5000 |
+| v21_strip_2m | 2.0 | 5 / 4 | 1.0000 |
+| v21b_detour_2m | 2.0 | 6 / 5 | 1.0000 |
+| v21c_stars_10m | 10.0 | 311 / 16 | 1.0000 |
+| v21d_survey_10m | 10.0 | 319 / 20 | 1.0000 |
+| v21d_repeat_10m | 10.0 | 319 / 20 | 1.0000 |

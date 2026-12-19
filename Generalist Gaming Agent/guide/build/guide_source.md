@@ -831,3 +831,45 @@ foreach ($agent in 'v20d_frontier','v20e_scroll') {
     if ($LASTEXITCODE -ne 0) { break }
 }
 ~~~
+
+## V21 — Tir
+
+### Terms and techniques
+
+> **Explain like I'm 5** — Each time the spaceship takes a picture, it stops. Start the motor again.
+
+The previous agent scored 1 / 1 after ten minutes. V21 sends Down then Up every 40 frames, or two seconds at 20 frames per second. That gave 5 / 4 after two minutes. V21b increased those short results to 6 / 5 with side trips.
+
+> **Explain like I'm 5** — If the game keeps giving you a trophy for the same win, count it once.
+
+The original long test awarded a bonus every two seconds after the end. We excluded the pair. V21c masks the probe and the border and counts bright pixels. Fewer than twelve means wait and look again. The clean ten-minute scores were 311 / 16.
+
+> **Explain like I'm 5** — Walk sideways to a new planet, scan it, then walk back to your trail.
+
+V21d groups neighbouring bright pixels into connected components. Estimate each object's centre, fly sideways about ten pixels per frame and scan once. Reverse and compensate for motion during the turn. This lifted the scores to 319 / 20. Only A included a 300-point win. The capped score cannot show this difference. For another test, compare the time to each discovery on additional DEV seeds.
+
+| Run | Minutes | Raw A / B | Mean proxy |
+|---|---|---|---|
+| v20d_tir_10m | 10.0 | 1 / 1 | 0.5000 |
+| v21_strip_2m | 2.0 | 5 / 4 | 1.0000 |
+| v21b_detour_2m | 2.0 | 6 / 5 | 1.0000 |
+| v21c_stars_10m | 10.0 | 311 / 16 | 1.0000 |
+| v21d_survey_10m | 10.0 | 319 / 20 | 1.0000 |
+| v21d_repeat_10m | 10.0 | 319 / 20 | 1.0000 |
+
+![Tir first paired runs](images/v21.png)
+
+> **Explain like I'm 5** — Give both players the same time on the same playground. Save each try separately.
+
+Run from the competition folder after setup. Use fresh output names for repeats. Earlier versions can be selected by changing the agent filename.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($minutes in 2,10) {
+    $out = "gga_eval/runs/check_v21_$minutes"
+    & $py gga_eval/run_suite.py --agent v21d_survey.py --games tir --seeds a,b --minutes $minutes --frames-every 1 --out $out
+    & $py gga_eval/gate.py run $out
+}
+~~~
+
+Check both speeds against 0.95 and confirm zero action errors. Keep the holdout untouched during development. Two seeds give evidence for this game only.

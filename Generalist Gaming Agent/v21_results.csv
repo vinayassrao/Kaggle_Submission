@@ -1,0 +1,13 @@
+run,agent,game,seed,minutes,status,steps,action_errors,raw_best,floor,reference,score,speed,wall_s,has_reader,asset_revision
+v20d_tir_10m,v20d_frontier,tir,a,10.0,ok,2996,0,1,0.0,2.0,0.5,1.0,618.0,True,
+v20d_tir_10m,v20d_frontier,tir,b,10.0,ok,2999,0,1,0.0,2.0,0.5,1.0,616.8,True,
+v21_strip_2m,v21_strip,tir,a,2.0,ok,599,0,5,0.0,2.0,1.0,1.0,139.2,True,
+v21_strip_2m,v21_strip,tir,b,2.0,ok,599,0,4,0.0,2.0,1.0,1.0,136.9,True,
+v21b_detour_2m,v21b_detour,tir,a,2.0,ok,599,0,6,0.0,2.0,1.0,0.998,138.7,True,
+v21b_detour_2m,v21b_detour,tir,b,2.0,ok,599,0,5,0.0,2.0,1.0,0.999,137.5,True,
+v21c_stars_10m,v21c_stars,tir,a,10.0,ok,2999,0,311,0.0,2.0,1.0,0.998,618.5,True,
+v21c_stars_10m,v21c_stars,tir,b,10.0,ok,2999,0,16,0.0,2.0,1.0,1.0,617.0,True,
+v21d_survey_10m,v21d_survey,tir,a,10.0,ok,2999,0,319,0.0,2.0,1.0,0.998,618.3,True,
+v21d_survey_10m,v21d_survey,tir,b,10.0,ok,2999,0,20,0.0,2.0,1.0,1.0,616.9,True,
+v21d_repeat_10m,v21d_survey,tir,a,10.0,ok,2999,0,319,0.0,2.0,1.0,0.998,617.9,True,
+v21d_repeat_10m,v21d_survey,tir,b,10.0,ok,2999,0,20,0.0,2.0,1.0,1.0,616.9,True,
