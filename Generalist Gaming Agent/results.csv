@@ -54,3 +54,11 @@ v21,v21_strip.py,"Tir only. Scan every two seconds and resume thrust. 2.0m 5 / 4
 v21b,v21b_detour.py,"Tir only. Visit visible objects to either side and return. 2.0m 6 / 5",1.0000,,2026-12-19
 v21c,v21c_stars.py,"Tir only. Stop the regular scans on a blank sky. 10.0m 311 / 16",1.0000,,2026-12-19
 v21d,v21d_survey.py,"Tir only. Use one scan per detour and check for stars before resuming regular scans. 10.0m 319 / 20",1.0000,,2026-12-19
+v22,v22_outline.py,"Shapeblocks only. Pair pieces by bounding box and outline. 2.0m 630 / 630",,,2026-12-19
+v22b,v22b_grid.py,"Shapeblocks only. Infer the grid and compare cell silhouettes. 2.0m 3330 / 3051",,,2026-12-19
+v22c,v22c_fast.py,"Shapeblocks only. Try two frames per drag with tighter flatness checks. 2.0m 0 / 0",,,2026-12-19
+v22d,v22d_cells.py,"Shapeblocks only. Restore three frames and keep tighter flatness checks. 2.0m 5904 / 6129 and 10.0m 6309 / 8919",,,2026-12-19
+v22e,v22e_texture.py,"Shapeblocks only. Reject repeated background colours on every board. 2.0m 3636 / 3492",,,2026-12-19
+v22f,v22f_cleanup.py,"Shapeblocks only. Apply the background check only near the end of a level. 10.0m 11331 / 10089",,,2026-12-19
+v22g,v22g_edges.py,"Shapeblocks only. Use edge colour differences for narrow pieces. 10.0m 20250 / 23481",,,2026-12-19
+v22h,v22h_adaptive.py,"Shapeblocks only. Scale the cleanup threshold with the grid size. 10.0m 24336 / 24759",,,2026-12-19

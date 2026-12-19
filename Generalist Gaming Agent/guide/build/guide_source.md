@@ -873,3 +873,50 @@ foreach ($minutes in 2,10) {
 ~~~
 
 Check both speeds against 0.95 and confirm zero action errors. Keep the holdout untouched during development. Two seeds give evidence for this game only.
+
+## V22 — Shapeblocks
+
+### Terms and techniques
+
+> **Explain like I'm 5** — Pick up a puzzle piece, carry it across the table and let go over its shadow.
+
+The fallback made no correct drops. V22 compared outlines and scored 630 / 630. V22b sampled a common grid and improved to 3,330 / 3,051 at two minutes. V22c combined moving with letting go and scored zero. V22d restored a full frame of held movement and kept tighter colour checks, reaching 5,904 / 6,129. Always wait for the whole mouse sequence to finish.
+
+> **Explain like I'm 5** — Put two paper shapes on top of each other and see how much lines up.
+
+A silhouette is a binary mask of the pixels belonging to an object. Dice similarity is twice the shared area divided by the sum of the two areas. A perfect match gives one. Sample the same 36 by 36 positions in each cell so equally shaped pieces line up. Matching the best available pair first is fast but can leave a confusing pair. Mark failed pairs and try the alternatives.
+
+> **Explain like I'm 5** — If the same mark appears on every floor tile, it probably belongs to the floor.
+
+V22e removed repeating wallpaper everywhere. This reduced the short scores to 3,636 / 3,492. A crowded board can hide the wallpaper. Use that check only when few pieces remain. At ten minutes v22d scored 6,309 / 8,919 and v22f improved to 11,331 / 10,089. V22g counted edges even with very little flat colour inside, reaching 20,250 / 23,481. V22h adjusted the switch point to grid size and reached 24,336 / 24,759. There is no normalized score for this game. Reject speed below 0.95 even when the score looks good.
+
+| Run | Minutes | Raw A / B | Mean proxy |
+|---|---|---|---|
+| v21d_shapes_10m | 10.0 | 0 / 0 | — |
+| v22_outline_2m | 2.0 | 630 / 630 | — |
+| v22b_grid_2m | 2.0 | 3330 / 3051 | — |
+| v22c_fast_2m | 2.0 | 0 / 0 | — |
+| v22d_cells_2m | 2.0 | 5904 / 6129 | — |
+| v22d_cells_10m | 10.0 | 6309 / 8919 | — |
+| v22e_texture_2m | 2.0 | 3636 / 3492 | — |
+| v22f_cleanup_10m | 10.0 | 11331 / 10089 | — |
+| v22g_edges_10m | 10.0 | 20250 / 23481 | — |
+| v22h_adaptive_10m | 10.0 | 24336 / 24759 | — |
+| v22h_repeat_10m | 10.0 | 24336 / 24759 | — |
+
+![Shapeblocks first paired runs](images/v22.png)
+
+> **Explain like I'm 5** — Give both players the same time on the same playground. Save each try separately.
+
+Run from the competition folder after setup. Use fresh output names for repeats. Earlier versions can be selected by changing the agent filename.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($minutes in 2,10) {
+    $out = "gga_eval/runs/check_v22_$minutes"
+    & $py gga_eval/run_suite.py --agent v22h_adaptive.py --games shapeblocks --seeds a,b --minutes $minutes --frames-every 1 --out $out
+    & $py gga_eval/gate.py run $out
+}
+~~~
+
+Check both speeds against 0.95 and confirm zero action errors. Keep the holdout untouched during development. Two seeds give evidence for this game only.

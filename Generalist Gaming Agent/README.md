@@ -194,6 +194,14 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v21b | [Code](v21b_detour.py) | Visit visible objects to either side and return | Tir 6 / 5 at 2.0m | Not submitted |
 | v21c | [Code](v21c_stars.py) · [Notebook](notebooks/v21c_stars.ipynb) | Stop the regular scans on a blank sky | Tir 311 / 16 at 10.0m | Not submitted |
 | v21d | [Code](v21d_survey.py) · [Notebook](notebooks/v21d_survey.ipynb) | Use one scan per detour and check for stars before resuming regular scans | Tir 319 / 20 at 10.0m | Not submitted |
+| v22 | [Code](v22_outline.py) | Pair pieces by bounding box and outline | Shapeblocks 630 / 630 at 2.0m | Not submitted |
+| v22b | [Code](v22b_grid.py) | Infer the grid and compare cell silhouettes | Shapeblocks 3330 / 3051 at 2.0m | Not submitted |
+| v22c | [Code](v22c_fast.py) | Try two frames per drag with tighter flatness checks | Shapeblocks 0 / 0 at 2.0m | Not submitted |
+| v22d | [Code](v22d_cells.py) · [Notebook](notebooks/v22d_cells.ipynb) | Restore three frames and keep tighter flatness checks | Shapeblocks 6309 / 8919 at 10.0m | Not submitted |
+| v22e | [Code](v22e_texture.py) · [Notebook](notebooks/v22e_texture.ipynb) | Reject repeated background colours on every board | Shapeblocks 3636 / 3492 at 2.0m | Not submitted |
+| v22f | [Code](v22f_cleanup.py) · [Notebook](notebooks/v22f_cleanup.ipynb) | Apply the background check only near the end of a level | Shapeblocks 11331 / 10089 at 10.0m | Not submitted |
+| v22g | [Code](v22g_edges.py) · [Notebook](notebooks/v22g_edges.ipynb) | Use edge colour differences for narrow pieces | Shapeblocks 20250 / 23481 at 10.0m | Not submitted |
+| v22h | [Code](v22h_adaptive.py) · [Notebook](notebooks/v22h_adaptive.ipynb) | Scale the cleanup threshold with the grid size | Shapeblocks 24336 / 24759 at 10.0m | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -484,3 +492,21 @@ Keep v21d. V20d reached 1 on both seeds. The straight flight with end detection 
 | v21c_stars_10m | 10.0 | 311 / 16 | 1.0000 |
 | v21d_survey_10m | 10.0 | 319 / 20 | 1.0000 |
 | v21d_repeat_10m | 10.0 | 319 / 20 | 1.0000 |
+
+## V22 — Shapeblocks
+
+Keep v22h. The earlier agent never placed a piece. Both seeds were still scoring at 599.2 seconds. The first B attempt at speed 0.948 was excluded and replayed at 0.956. Shapeblocks has no calibrated reference so these are raw points only. [Validated episodes](v22_results.csv)
+
+| Run | Minutes | Raw A / B | Mean proxy |
+|---|---|---|---|
+| v21d_shapes_10m | 10.0 | 0 / 0 | — |
+| v22_outline_2m | 2.0 | 630 / 630 | — |
+| v22b_grid_2m | 2.0 | 3330 / 3051 | — |
+| v22c_fast_2m | 2.0 | 0 / 0 | — |
+| v22d_cells_2m | 2.0 | 5904 / 6129 | — |
+| v22d_cells_10m | 10.0 | 6309 / 8919 | — |
+| v22e_texture_2m | 2.0 | 3636 / 3492 | — |
+| v22f_cleanup_10m | 10.0 | 11331 / 10089 | — |
+| v22g_edges_10m | 10.0 | 20250 / 23481 | — |
+| v22h_adaptive_10m | 10.0 | 24336 / 24759 | — |
+| v22h_repeat_10m | 10.0 | 24336 / 24759 | — |

@@ -98,6 +98,14 @@ V21 kept pressing Down after the win at 490.2 seconds on A. The counter rose fro
 
 [Paired runs](v21_results.csv)
 
+### Shapeblocks
+
+Keep v22h. Each successful drop adds nine. Match the coloured piece to a grey silhouette. Send press at source, move with the button held, then release at destination. Each step lasts one frame. Combining movement with release yielded zero. Queue up to 64 pairs and wait for the board to settle. Estimate grid width from hole count and the previous grid. Sample each cell at the same 36 by 36 positions. Rank pairs by Dice overlap, avoid reusing a cell and remember failed pairs.
+
+V22 stalled at level 8 with two similar outlines. Grid alignment fixed that. V22d missed a thin last piece on each seed. V22e compared recurring background tiles across the whole board and hurt the two-minute result. V22f limited that work to six remaining pairs on larger grids. V22g kept thin edges when at least two other tiles differed by over 16 intensity units in a channel. It reached level 47 on A and got stuck with seven pairs. V22h switches at the larger of six and the squared column count divided by twenty, rounded down. Both seeds reached 23 columns and kept scoring through the last reading. The 400-pixel background period assumes a 1600-wide viewport.
+
+[Paired runs](v22_results.csv)
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
@@ -133,7 +141,7 @@ V21 kept pressing Down after the win at 490.2 seconds on A. The counter rose fro
 | Reverse Ground Battle | 1000 / 1100 | 1000 / 1100 | scored / scored | Detect enemy colour and test switching ground before crossing its path. |
 | Roads | 898 / 916 | 898 / 916 | scored / scored | Keep v11. Detect the yellow button and move the road only when a red obstacle blocks the current height. |
 | Rogue Reversal | 29 / 29 | 29 / 29 | slow / slow | Check that action buttons render and produce room changes before optimizing choices. |
-| Shapeblocks | 0 / 0 | 0 / 0 | raw only / raw only | Match silhouette and colour, then drag to the slot and verify the piece stays there. |
+| Shapeblocks | 0 / 0 | 0 / 0 | raw only / raw only | Keep v22h. Match cell masks and allow three frames per drag. |
 | Sopwith Back | 200 / 0 | 200 / 0 | scored / slow | Compare starting in Cadet mode with the default. Stabilize heading before firing. |
 | Space Invaders Reimagined | 1 / 1 | 1 / 1 | raw only / raw only | Wait until Start enables. Aim and move independently while tracking incoming fire. |
 | Star Crasher | 0 / 0 | 0 / 0 | slow / slow | Measure whether short thrust pulses improve lane control. |
