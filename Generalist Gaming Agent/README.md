@@ -202,6 +202,9 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v22f | [Code](v22f_cleanup.py) · [Notebook](notebooks/v22f_cleanup.ipynb) | Apply the background check only near the end of a level | Shapeblocks 11331 / 10089 at 10.0m | Not submitted |
 | v22g | [Code](v22g_edges.py) · [Notebook](notebooks/v22g_edges.ipynb) | Use edge colour differences for narrow pieces | Shapeblocks 20250 / 23481 at 10.0m | Not submitted |
 | v22h | [Code](v22h_adaptive.py) · [Notebook](notebooks/v22h_adaptive.ipynb) | Scale the cleanup threshold with the grid size | Shapeblocks 24336 / 24759 at 10.0m | Not submitted |
+| v23 | [Code](v23_orbits.py) · [Notebook](notebooks/v23_orbits.ipynb) | Project circular encounters and switch to the safer track | Hyperspace 46 / 40 at 10.0m | Not submitted |
+| v23b | [Code](v23b_plan.py) | Plan both tracks and act on the first frame | Hyperspace 8 / 17 at 2.0m | Not submitted |
+| v23c | [Code](v23c_window.py) · [Notebook](notebooks/v23c_window.ipynb) | Trigger a planned switch within the next five frames | Hyperspace 35 / 18 at 10.0m | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -510,3 +513,17 @@ Keep v22h. The earlier agent never placed a piece. Both seeds were still scoring
 | v22g_edges_10m | 10.0 | 20250 / 23481 | — |
 | v22h_adaptive_10m | 10.0 | 24336 / 24759 | — |
 | v22h_repeat_10m | 10.0 | 24336 / 24759 | — |
+
+## V23 — Hyperspace
+
+Keep v23. Both ten-minute seeds improved over v22h. The screen counter can advance during the collision animation. In the first ten-minute v23 pair, saved active frames already showed 43 on A and 39 on B before recorded peaks of 46 and 40. There is no calibrated local reference. These are raw points. [Validated episodes](v23_results.csv)
+
+| Run | Minutes | Raw A / B | Mean proxy |
+|---|---|---|---|
+| v22h_hyper_10m | 10.0 | 14 / 10 | — |
+| v23_orbits_2m | 2.0 | 24 / 20 | — |
+| v23_orbits_10m | 10.0 | 46 / 40 | — |
+| v23b_plan_2m | 2.0 | 8 / 17 | — |
+| v23c_window_2m | 2.0 | 32 / 13 | — |
+| v23c_window_10m | 10.0 | 35 / 18 | — |
+| v23_repeat_10m | 10.0 | 46 / 40 | — |

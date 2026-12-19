@@ -62,3 +62,6 @@ v22e,v22e_texture.py,"Shapeblocks only. Reject repeated background colours on ev
 v22f,v22f_cleanup.py,"Shapeblocks only. Apply the background check only near the end of a level. 10.0m 11331 / 10089",,,2026-12-19
 v22g,v22g_edges.py,"Shapeblocks only. Use edge colour differences for narrow pieces. 10.0m 20250 / 23481",,,2026-12-19
 v22h,v22h_adaptive.py,"Shapeblocks only. Scale the cleanup threshold with the grid size. 10.0m 24336 / 24759",,,2026-12-19
+v23,v23_orbits.py,"Hyperspace only. Project circular encounters and switch to the safer track. 2.0m 24 / 20 and 10.0m 46 / 40",,,2026-12-19
+v23b,v23b_plan.py,"Hyperspace only. Plan both tracks and act on the first frame. 2.0m 8 / 17",,,2026-12-19
+v23c,v23c_window.py,"Hyperspace only. Trigger a planned switch within the next five frames. 2.0m 32 / 13 and 10.0m 35 / 18",,,2026-12-19

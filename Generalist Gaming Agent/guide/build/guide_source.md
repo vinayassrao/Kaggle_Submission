@@ -920,3 +920,47 @@ foreach ($minutes in 2,10) {
 ~~~
 
 Check both speeds against 0.95 and confirm zero action errors. Keep the holdout untouched during development. Two seeds give evidence for this game only.
+
+## V23 — Hyperspace
+
+### Terms and techniques
+
+> **Explain like I'm 5** — Imagine two clocks. Your ball can jump between them, but the hands keep moving while you decide.
+
+A tap changes rings at the same angle. Find the larger green circle near a rim and measure its angle from the centre. Estimate where red enemies and blue pickups will meet it. A screenshot arrives every four input frames. At 20 frames per second with 60 simulation ticks per second, that is twelve ticks between decisions. V23 checks ticks 11 through 42. If the motion of a red object is unclear, try both directions. This reached 24 / 20 in two minutes and 46 / 40 in ten, up from the previous ten-minute 14 / 10.
+
+> **Explain like I'm 5** — Look for trouble on both tracks before you jump. A plan is too late if you miss the moment to move.
+
+V23b used dynamic programming. It kept the lowest predicted cost of reaching each ring at each future frame. Collisions cost more than switches and blue pickups reduce cost. Acting only on the first planned frame missed threats between decisions. Scores dropped to 8 / 17 at two minutes. V23c checked the next five frames, lifting A to 32 while B fell to 13. Its ten-minute 35 / 18 trailed v23 on both. Keep v23.
+
+> **Explain like I'm 5** — Check the number while the ball is still moving. A number can change after a crash.
+
+The counter continued through the ending animation. Active screenshots show at least 43 / 39 on the first long v23 pair. The table tracks the evaluator peaks. Compare them within this game only. A useful future test would measure survival time across attempts alongside the highest score.
+
+| Run | Minutes | Raw A / B | Mean proxy |
+|---|---|---|---|
+| v22h_hyper_10m | 10.0 | 14 / 10 | — |
+| v23_orbits_2m | 2.0 | 24 / 20 | — |
+| v23_orbits_10m | 10.0 | 46 / 40 | — |
+| v23b_plan_2m | 2.0 | 8 / 17 | — |
+| v23c_window_2m | 2.0 | 32 / 13 | — |
+| v23c_window_10m | 10.0 | 35 / 18 | — |
+| v23_repeat_10m | 10.0 | 46 / 40 | — |
+
+![Hyperspace first paired runs](images/v23.png)
+
+> **Explain like I'm 5** — Give both players the same time on the same playground. Save each try separately.
+
+Run from the competition folder after setup. Use fresh output names for repeats. Earlier versions can be selected by changing the agent filename.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($minutes in 2,10) {
+    $interval = if ($minutes -eq 2) { 0.2 } else { 0.5 }
+    $out = "gga_eval/runs/check_v23_$minutes"
+    & $py gga_eval/run_suite.py --agent v23_orbits.py --games hyperspace --seeds a,b --minutes $minutes --frames-every $interval --out $out
+    & $py gga_eval/gate.py run $out
+}
+~~~
+
+Check both speeds against 0.95 and confirm zero action errors. Keep the holdout untouched during development. Two seeds give evidence for this game only.

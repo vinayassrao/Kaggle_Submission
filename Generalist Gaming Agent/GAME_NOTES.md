@@ -106,6 +106,16 @@ V22 stalled at level 8 with two similar outlines. Grid alignment fixed that. V22
 
 [Paired runs](v22_results.csv)
 
+### Hyperspace
+
+Keep v23. A click starts play or moves the green ball between rings at the same angle. Read the yellow GO prompt separately. Use the larger green blob near the rim to identify the active track. Measure red and blue circles relative to each orbit centre. Compare consecutive images to estimate direction. When red motion is uncertain, test both directions. A hazard within 29 simulation ticks warrants a switch if the other track buys more than three ticks. Take a near blue pickup on the other ring only if that ring is predicted clear for over 38 ticks. Wait through the pending click before switching again.
+
+Closely spaced red objects on opposite rings can defeat a single switch. V23b planned a path across both rings but often waited until only one frame remained. It fell to 8 / 17 at two minutes. V23c used a five-frame decision window and scored 32 / 13 at two minutes, then 35 / 18 at ten. Keep the simpler policy. The first long v23 pair recorded 88 / 83 avoidance inputs and 25 / 26 pickup attempts. An attempted pickup does not guarantee collection.
+
+The counter includes enemies leaving the arena during the ending animation. The first v23 ten-minute screenshots showed active scores of 43 at frame 9460 on A and 39 at frame 10816 on B. Treat those as lower bounds. The evaluator recorded peaks of 46 / 40. This game has no normalized local score.
+
+[Paired runs](v23_results.csv)
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
@@ -125,7 +135,7 @@ V22 stalled at level 8 with two similar outlines. Grid alignment fixed that. V22
 | Fat Kids Trampoline | 0 / 1 | 0 / 1 | scored / scored | Use both key sets. Avoid falls and keep each player on a separate half. |
 | Gauntlet 13C | 10 / 10 | 10 / 10 | scored / scored | Test climbing first and measure whether collecting a nearby power-up justifies the detour. |
 | Gravity Golf | 1 / 0 | 1 / 0 | raw only / raw only | Keep v13f. Check intermediate frames for motion and use sideways strokes on small rims. |
-| Hyperspace | 9 / 6 | 9 / 6 | raw only / raw only | Compare the next hazard in each space before toggling. Count unnecessary switches. |
+| Hyperspace | 9 / 6 | 9 / 6 | raw only / raw only | Keep v23. Predict red encounters and switch only when the other orbit is safer. |
 | Jam Off Line | 315 / 399 | 315 / 399 | scored / scored | See v16 above for the centred board and arrow steering. |
 | Junojs | 1895 / 1895 | 1895 / 1895 | scored / scored | Wait for the countdown and steer by angle around the centre, not pointer distance. |
 | Lazer Car | 300 / 353 | 300 / 353 | scored / scored | Estimate time to the next laser and send one direction change per crossing. |
