@@ -757,3 +757,52 @@ foreach ($minutes in 2,10) {
 ~~~
 
 Check both speeds against 0.95 and confirm zero action errors. Keep the holdout untouched during development. Two seeds give evidence for this game only.
+
+## V20 — Ranger Down
+
+### Terms and techniques
+
+> **Explain like I'm 5** — Count the things in the backpack each time you look. Remember the biggest pile.
+
+The local proxy adds keys, chips and disks and records the highest total. Six items give 0.5 and twelve or more give 1.0. Keep the raw counts to distinguish larger inventories. V19f reached 6 on both seeds in ten minutes.
+
+> **Explain like I'm 5** — A tree looks darker at night, so compare it with the sky in the same picture.
+
+V20 samples pixel centres and sets a brightness threshold halfway between lightest and darkest samples. Count dark pixels across each tile and in its upper half to distinguish ruins and other targets. This depends on the original display scale. V20 reached 12 / 6 in two minutes.
+
+> **Explain like I'm 5** — After taking a step, check whether the trees moved past you.
+
+V20b compares how many tiles match the previous view unchanged and shifted by one square. Only move the map marker if the shifted view wins. That lifted B to 10 at two minutes and gave 27 / 16 at ten. V20c discards a map when the island appears to restart or exploration stalls. This helped resume searching but scored 26 / 16. Counting actions alone can hide a lack of progress.
+
+> **Explain like I'm 5** — Walk to a place where you can see lots of new ground.
+
+Breadth-first search checks reachable tiles in order of walking distance. Keep the first direction on each route. V20d favours rangers and ruins, then scores unexplored edges by distance and the number of unknown squares in a seven by seven window. It also permits twelve attempts per ruin. Two minutes gave 11 / 15 and ten gave 26 / 31. Next, vary the search limit alone to isolate its effect.
+
+| Run | Minutes | Raw A / B | Mean proxy |
+|---|---|---|---|
+| v19f_ranger_10m | 10.0 | 6 / 6 | 0.5000 |
+| v20_island_2m | 2.0 | 12 / 6 | 0.7500 |
+| v20b_map_2m | 2.0 | 12 / 10 | 0.9166 |
+| v20b_map_10m | 10.0 | 27 / 16 | 1.0000 |
+| v20c_relocate_2m | 2.0 | 12 / 10 | 0.9166 |
+| v20c_relocate_10m | 10.0 | 26 / 16 | 1.0000 |
+| v20d_frontier_2m | 2.0 | 11 / 15 | 0.9584 |
+| v20d_frontier_10m | 10.0 | 26 / 31 | 1.0000 |
+| v20d_repeat_10m | 10.0 | 26 / 31 | 1.0000 |
+
+![Ranger Down first paired runs](images/v20.png)
+
+> **Explain like I'm 5** — Give both players the same time on the same playground. Save each try separately.
+
+Run from the competition folder after setup. Use fresh output names for repeats. Earlier versions can be selected by changing the agent filename.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($minutes in 2,10) {
+    $out = "gga_eval/runs/check_v20_$minutes"
+    & $py gga_eval/run_suite.py --agent v20d_frontier.py --games ranger_down --seeds a,b --minutes $minutes --frames-every 1 --out $out
+    & $py gga_eval/gate.py run $out
+}
+~~~
+
+Check both speeds against 0.95 and confirm zero action errors. Keep the holdout untouched during development. Two seeds give evidence for this game only.

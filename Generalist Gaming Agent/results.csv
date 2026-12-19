@@ -45,3 +45,7 @@ v19c,v19c_cruise.py,"Lovely Drive only. Extend acceleration to 400 frames. 2.0m 
 v19d,v19d_centre.py,"Lovely Drive only. Correct earlier at 320 frames of acceleration. 2.0m 361 / 361 and 10.0m 504 / 1916",1.0000,,2026-12-19
 v19e,v19e_bends.py,"Lovely Drive only. Compensate for queued turns and add steering on bends. 2.0m 361 / 361 and 10.0m 645 / 1916",1.0000,,2026-12-19
 v19f,v19f_pair.py,"Lovely Drive only. Press and release matching steering keys together. 2.0m 361 / 361 and 10.0m 1916 / 1916",1.0000,,2026-12-19
+v20,v20_island.py,"Ranger Down only. Explore an island using visible tile categories. 2.0m 12 / 6",0.7500,,2026-12-19
+v20b,v20b_map.py,"Ranger Down only. Check scrolling before changing position and leave empty ruins. 2.0m 12 / 10 and 10.0m 27 / 16",1.0000,,2026-12-19
+v20c,v20c_relocate.py,"Ranger Down only. Clear stale maps after restarts or prolonged stalls. 2.0m 12 / 10 and 10.0m 26 / 16",1.0000,,2026-12-19
+v20d,v20d_frontier.py,"Ranger Down only. Prefer unexplored surroundings and allow up to twelve searches per ruin. 2.0m 11 / 15 and 10.0m 26 / 31",1.0000,,2026-12-19

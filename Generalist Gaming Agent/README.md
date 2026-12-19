@@ -185,6 +185,10 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v19d | [Code](v19d_centre.py) | Correct earlier at 320 frames of acceleration | Lovely Drive 504 / 1916 at 10.0m | Not submitted |
 | v19e | [Code](v19e_bends.py) | Compensate for queued turns and add steering on bends | Lovely Drive 645 / 1916 at 10.0m | Not submitted |
 | v19f | [Code](v19f_pair.py) · [Notebook](notebooks/v19f_pair.ipynb) | Press and release matching steering keys together | Lovely Drive 1916 / 1916 at 10.0m | Not submitted |
+| v20 | [Code](v20_island.py) | Explore an island using visible tile categories | Ranger Down 12 / 6 at 2.0m | Not submitted |
+| v20b | [Code](v20b_map.py) | Check scrolling before changing position and leave empty ruins | Ranger Down 27 / 16 at 10.0m | Not submitted |
+| v20c | [Code](v20c_relocate.py) | Clear stale maps after restarts or prolonged stalls | Ranger Down 26 / 16 at 10.0m | Not submitted |
+| v20d | [Code](v20d_frontier.py) · [Notebook](notebooks/v20d_frontier.ipynb) | Prefer unexplored surroundings and allow up to twelve searches per ruin | Ranger Down 26 / 31 at 10.0m | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -423,3 +427,31 @@ V19f reached 1,916 on both seeds twice. Continuous throttle alone produced 87 / 
 | v19f_pair_2m | 2.0 | 361 / 361 | 1.0000 |
 | v19f_pair_10m | 10.0 | 1916 / 1916 | 1.0000 |
 | v19f_repeat_10m | 10.0 | 1916 / 1916 | 1.0000 |
+
+## V20 — Ranger Down
+
+Keep v20d for its higher minimum across the two seeds. The local reader measures peak combined inventory of keys, chips and disks. The reference is 12. These are development measurements and do not establish a Kaggle gain. [Validated episodes](v20_results.csv)
+
+| Run | Minutes | Raw A / B | Mean proxy |
+|---|---|---|---|
+| v19f_ranger_10m | 10.0 | 6 / 6 | 0.5000 |
+| v20_island_2m | 2.0 | 12 / 6 | 0.7500 |
+| v20b_map_2m | 2.0 | 12 / 10 | 0.9166 |
+| v20b_map_10m | 10.0 | 27 / 16 | 1.0000 |
+| v20c_relocate_2m | 2.0 | 12 / 10 | 0.9166 |
+| v20c_relocate_10m | 10.0 | 26 / 16 | 1.0000 |
+| v20d_frontier_2m | 2.0 | 11 / 15 | 0.9584 |
+| v20d_frontier_10m | 10.0 | 26 / 31 | 1.0000 |
+| v20d_repeat_10m | 10.0 | 26 / 31 | 1.0000 |
+
+### Combined notebook check
+
+The exported v20d agent played three games in one session for two minutes each on A, then B. All six raw scores matched the standalone runs. Lovely Drive and Ranger Down matched all 599 tool calls and parameters per episode. Stay Off the Line matched 593 on A and 595 on B. The differences occurred during starts and the approach to column 24.
+
+A separate session ran C in reverse order. This checks another layout and order together, so it cannot isolate either effect. [Episode details](v20_mixed.csv)
+
+| Game | A | B | C |
+|---|---|---|---|
+| Stay Off The Line | 7815 | 8905 | 10887 |
+| Lovely Drive | 361 | 361 | 361 |
+| Ranger Down | 11 | 15 | 7 |

@@ -78,6 +78,16 @@ V19d and v19e both looked as good as v19f in two minutes. A later bend on A expo
 
 [Paired runs](v19_results.csv)
 
+### Ranger Down
+
+Keep v20d. The island scrolls beneath the player. At 1600 × 1000, sample the 160 × 160 pixel art at pixel centres, split light and dark at the midpoint of the observed brightness range, then count dark pixels per tile and in each upper half. The header indicates a visible map. Counts depend on this rendering. Space confirms prompts. Tap a single WASD direction for 50 ms and wait eight frames between decisions. Compare the inner seven rows and columns before accepting movement.
+
+V20 guessed that a ranger blocked movement. B eventually reported a fictitious position 157 tiles east. V20b verified the shift. B restarted around 173 seconds and kept obsolete walls. V20c reset after a changed, foggy map following multiple prompts, or 36 updates without map growth. B produced 48 ruin interactions against 24, yet still peaked at 16 items. V20d rewards edges with more unseen neighbours and raises the ruin search limit from six to twelve. B rose to 31 while A stayed at 26. These changes were tested together. The exported notebook repeated 26 / 31 at ten minutes. Avoid spending inventory at huts when optimizing this local measure. It cannot tell us whether the player finished the game.
+
+A two-minute check on C reached seven. The map grew to 1,229 known tiles, but the agent made only two ruin interactions, both in the last twenty seconds. A and B made 16 and 10. Check ten minutes on C before changing the frontier policy. Look for long stretches of walking with few visible ruins. [Combined runs](v20_mixed.csv)
+
+[Paired runs](v20_results.csv)
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
@@ -102,14 +112,14 @@ V19d and v19e both looked as good as v19f in two minutes. A later bend on A expo
 | Junojs | 1895 / 1895 | 1895 / 1895 | scored / scored | Wait for the countdown and steer by angle around the centre, not pointer distance. |
 | Lazer Car | 300 / 353 | 300 / 353 | scored / scored | Estimate time to the next laser and send one direction change per crossing. |
 | Lost Parents | 1 / 4 | 4 / 4 | raw only / raw only | Read the requested features before matching people. Log ambiguous choices. |
-| Lovely Drive | 19 / 21 | 19 / 21 | scored / scored | Preserve v6 as a control. Isolate sustained reverse throttle from intermittent steering. |
+| Lovely Drive | 19 / 21 | 19 / 21 | scored / scored | Keep v19f. Use the nearby stripe and paired steering controls. |
 | Nine Lives | 0 / 0 | 0 / 0 | raw only / raw only | Detect the cat, cheese and danger. Prefer the nearest reachable safe item. |
 | Off Line | 36 / 28 | 36 / 28 | scored / scored | See v14b above for the tested dodge and healing strategy. |
 | Petty Kingdoms | 10 / 6 | 10 / 6 | scored / scored | Preserve the initial player configuration. Compare territory after starting and after recruitment. |
 | Protect The Base | 0 / 0 | 0 / 0 | raw only / raw only | Time the last hit by watching health change and staying in range. |
 | Radius Raid | 120 / 145 | 120 / 145 | scored / scored | Separate evasive movement from pointer aim. Compare sustained fire with short bursts. |
 | Rainbow Right There | 31 / 31 | 31 / 31 | raw only / raw only | Track affordable upgrades and compare gold gained per unit cost. |
-| Ranger Down | 0 / 0 | 0 / 0 | scored / scored | Send one key press and release per tile. Confirm the map moved before updating position. |
+| Ranger Down | 0 / 0 | 0 / 0 | scored / scored | Keep v20d. Verify tile shifts and seek edges with unseen neighbours. |
 | Reverse Ground Battle | 1000 / 1100 | 1000 / 1100 | scored / scored | Detect enemy colour and test switching ground before crossing its path. |
 | Roads | 898 / 916 | 898 / 916 | scored / scored | Keep v11. Detect the yellow button and move the road only when a red obstacle blocks the current height. |
 | Rogue Reversal | 29 / 29 | 29 / 29 | slow / slow | Check that action buttons render and produce room changes before optimizing choices. |
@@ -117,7 +127,7 @@ V19d and v19e both looked as good as v19f in two minutes. A later bend on A expo
 | Sopwith Back | 200 / 0 | 200 / 0 | scored / slow | Compare starting in Cadet mode with the default. Stabilize heading before firing. |
 | Space Invaders Reimagined | 1 / 1 | 1 / 1 | raw only / raw only | Wait until Start enables. Aim and move independently while tracking incoming fire. |
 | Star Crasher | 0 / 0 | 0 / 0 | slow / slow | Measure whether short thrust pulses improve lane control. |
-| Stay Off The Line | 667 / 395 | 253 / 360 | scored / scored | Predict the next scrolling cell before moving. Test using the cut only when trapped. |
+| Stay Off The Line | 667 / 395 | 253 / 360 | scored / scored | Keep v18b. Release before tapping and avoid heads and trails. |
 | Super Bunny | 0 / 0 | 0 / 0 | raw only / raw only | Track facing direction. Allow a turn before expecting a hop. |
 | Super Section | 1652 / 2302 | 1652 / 2302 | scored / scored | Wait for the Space prompt. Keep Space available for restarts and test shield purchases separately. |
 | Terraform | 78 / 67 | 80 / 32 | scored / scored | Wait through the intro. Match the next falling element to a tile using the shortest rotation. |

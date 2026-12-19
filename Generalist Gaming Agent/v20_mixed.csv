@@ -1,0 +1,10 @@
+agent,game,seed,minutes,status,steps,action_errors,raw_best,floor,reference,score,speed,wall_s,has_reader,asset_revision,matching_actions
+v20d_frontier,stay_off_the_line,a,2.0,ok,599,0,7815,0.0,1254.0,1.0,0.995,136.9,True,,593
+v20d_frontier,lovely_drive,a,2.0,ok,599,0,361,0.0,2.0,1.0,1.0,139.1,True,,599
+v20d_frontier,ranger_down,a,2.0,ok,599,0,11,0.0,12.0,0.9167,1.0,136.5,True,,599
+v20d_frontier,stay_off_the_line,b,2.0,ok,599,0,8905,0.0,1254.0,1.0,0.994,136.6,True,,595
+v20d_frontier,lovely_drive,b,2.0,ok,599,0,361,0.0,2.0,1.0,1.0,138.6,True,,599
+v20d_frontier,ranger_down,b,2.0,ok,599,0,15,0.0,12.0,1.0,1.0,136.5,True,,599
+v20d_frontier,ranger_down,c,2.0,ok,599,0,7,0.0,12.0,0.5833,1.0,136.9,True,,
+v20d_frontier,lovely_drive,c,2.0,ok,599,0,361,0.0,2.0,1.0,1.0,138.7,True,,
+v20d_frontier,stay_off_the_line,c,2.0,ok,599,0,10887,0.0,1254.0,1.0,0.994,136.5,True,,
