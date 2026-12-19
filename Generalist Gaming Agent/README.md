@@ -189,6 +189,7 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v20b | [Code](v20b_map.py) | Check scrolling before changing position and leave empty ruins | Ranger Down 27 / 16 at 10.0m | Not submitted |
 | v20c | [Code](v20c_relocate.py) | Clear stale maps after restarts or prolonged stalls | Ranger Down 26 / 16 at 10.0m | Not submitted |
 | v20d | [Code](v20d_frontier.py) · [Notebook](notebooks/v20d_frontier.ipynb) | Prefer unexplored surroundings and allow up to twelve searches per ruin | Ranger Down 26 / 31 at 10.0m | Not submitted |
+| v20e | [Code](v20e_scroll.py) · [Notebook](notebooks/v20e_scroll.ipynb) | Check scroll after prompts. Keep v20d | Ranger Down 26 / 31 / 24 at 10m | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -455,3 +456,14 @@ A separate session ran C in reverse order. This checks another layout and order 
 | Stay Off The Line | 7815 | 8905 | 10887 |
 | Lovely Drive | 361 | 361 | 361 |
 | Ranger Down | 11 | 15 | 7 |
+
+### Ranger Down three-seed confirmation
+
+The exported notebooks ran locally one episode at a time in C, A, B order. [All six episodes](v20e_results.csv) passed validation with zero action errors. The two-minute figures below come from the first 120 seconds of those runs.
+
+| Version | Two-minute peak A / B / C | Ten-minute peak A / B / C | Seconds to 12 on C | Mean capped proxy |
+|---|---|---|---|---|
+| v20d (keep) | 11 / 15 / 7 | 26 / 31 / 27 | 164.2 | 1.0 |
+| v20e | 11 / 15 / 8 | 26 / 31 / 24 | 199.2 | 1.0 |
+
+V20e avoided a false map reset. Its early lead on C reversed over ten minutes. The local proxy ties and these three seeds alone cannot establish a general advantage.

@@ -49,3 +49,4 @@ v20,v20_island.py,"Ranger Down only. Explore an island using visible tile catego
 v20b,v20b_map.py,"Ranger Down only. Check scrolling before changing position and leave empty ruins. 2.0m 12 / 10 and 10.0m 27 / 16",1.0000,,2026-12-19
 v20c,v20c_relocate.py,"Ranger Down only. Clear stale maps after restarts or prolonged stalls. 2.0m 12 / 10 and 10.0m 26 / 16",1.0000,,2026-12-19
 v20d,v20d_frontier.py,"Ranger Down only. Prefer unexplored surroundings and allow up to twelve searches per ruin. 2.0m 11 / 15 and 10.0m 26 / 31",1.0000,,2026-12-19
+v20e,v20e_scroll.py,"Ranger Down 10m A/B/C 26/31/24 vs v20d 26/31/27. Same capped proxy. Keep v20d.",1.0000,,2026-12-19

@@ -806,3 +806,28 @@ foreach ($minutes in 2,10) {
 ~~~
 
 Check both speeds against 0.95 and confirm zero action errors. Keep the holdout untouched during development. Two seeds give evidence for this game only.
+
+### V20e — Checking movement after a prompt
+
+> **Explain like I'm 5** — Slide the old map one square. If the trees and rocks line up again, keep the map.
+
+A prompt can cover a normal move. V20e compares the inner seven by seven tiles with the previous picture shifted by the requested direction. Ignore fog on either side. Keep the map if at least 16 tiles are comparable, at least 80% agree and the shifted view beats the stationary view. The overlap minimum prevents a few common tiles from deciding the match.
+
+> **Explain like I'm 5** — The first player to find a treasure can still finish with fewer treasures.
+
+The recorded peak on C after two minutes improved from 7 to 8. At ten minutes C fell from 27 to 24 while A and B stayed at 26 and 31. Both versions averaged 1.0 on the capped proxy. Keep v20d. A shorter test would have picked the slower route to 12 on C. With only one new seed, avoid tuning the thresholds to this island.
+
+![Ten-minute peaks and time to reference](images/v20e.png)
+
+To repeat the comparison from the competition folder, run each agent sequentially. Use a fresh folder for each repeat.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($agent in 'v20d_frontier','v20e_scroll') {
+    $out = "gga_eval/runs/check_$agent"
+    & $py gga_eval/run_suite.py --agent "$agent.py" --games ranger_down --seeds c,a,b --minutes 10 --frames-every 1 --out $out
+    if ($LASTEXITCODE -ne 0) { break }
+    & $py gga_eval/gate.py run $out
+    if ($LASTEXITCODE -ne 0) { break }
+}
+~~~

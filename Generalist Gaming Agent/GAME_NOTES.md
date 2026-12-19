@@ -84,9 +84,11 @@ Keep v20d. The island scrolls beneath the player. At 1600 × 1000, sample the 16
 
 V20 guessed that a ranger blocked movement. B eventually reported a fictitious position 157 tiles east. V20b verified the shift. B restarted around 173 seconds and kept obsolete walls. V20c reset after a changed, foggy map following multiple prompts, or 36 updates without map growth. B produced 48 ruin interactions against 24, yet still peaked at 16 items. V20d rewards edges with more unseen neighbours and raises the ruin search limit from six to twelve. B rose to 31 while A stayed at 26. These changes were tested together. The exported notebook repeated 26 / 31 at ten minutes. Avoid spending inventory at huts when optimizing this local measure. It cannot tell us whether the player finished the game.
 
-A two-minute check on C reached seven. The map grew to 1,229 known tiles, but the agent made only two ruin interactions, both in the last twenty seconds. A and B made 16 and 10. Check ten minutes on C before changing the frontier policy. Look for long stretches of walking with few visible ruins. [Combined runs](v20_mixed.csv)
+A two-minute check on C reached seven. The map grew to 1,229 known tiles, but the agent made only two ruin interactions, both in the last twenty seconds. A and B made 16 and 10. The ten-minute follow-up below explains the slow opening. [Combined runs](v20_mixed.csv)
 
-[Paired runs](v20_results.csv)
+C first searched ruins at 114.6 s, reached the reference at 164.2 s and peaked at 27 by 308.2 s. At 3.8 s the ranger prompt triggered a spurious reset from 73 to 54 known cells. V20e checks overlap after shifting by the requested step. This preserved 80 cells and reached ruins at 99.8 s. It still took until 199.2 s to reach 12, then peaked at 24. Keep v20d with this known reset risk. The changed path traded a faster start for a lower peak on C. A and B kept their scores and times to reference.
+
+[Three-seed check](v20e_results.csv) · [Paired runs](v20_results.csv)
 
 ## DEV inventory
 
