@@ -84,3 +84,6 @@ v31,v31_dungeon.py,Time one-button jumps from each visible room hint. Theos Esca
 v31b,v31b_vault.py,Shorten the routes through the first ten rooms. Theos Escape 10m 10 / 10,,,2026-12-21
 v32,v32_patrol.py,Verify both movement arrows and walk a three-row patrol. Rogue Reversal 2m 1196 / 1196 and Rogue Reversal 10m 5996 / 5996,,,2026-12-21
 v33,v33_paddles.py,Project edge crossings and steer paired paddles away while boosting. Backout 2m 4158 / 1784 and Backout 10m 4158 / 6142,,,2026-12-21
+v34,v34_mine.py,Prioritize green bot blocks. Cavebots 2m HUD span 118.8 / 118.8 s (unscored),,,2026-12-21
+v34b,v34b_power.py,Build the generator early. Cavebots 2m HUD span 118.8 / 118.8 s (unscored),,,2026-12-21
+v34c,v34c_defend.py,Mine iron for defenses and retreat the Core. Cavebots 10m HUD span 598.8 / 598.8 s (unscored),,,2026-12-21

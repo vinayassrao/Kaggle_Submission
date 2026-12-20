@@ -1325,3 +1325,39 @@ foreach ($minutes in 2,10) {
 ~~~
 
 Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.
+
+## V34 — Cavebots
+
+> **Explain like I'm 5** — Dig out helpers, give them power, and put the important machine behind the guards.
+
+V34 finds green blocks by counting matching pixels inside grid squares. It uncovered bots but energy ran low. V34b built a generator before spending more energy. Both versions showed resource bars from 0.8 to 119.6 seconds in each short run. A turret needs five energy and ten iron. V34c added iron mining and later turret attempts, then moved the Core behind the defensive line. Do not pan the camera during these opening orders.
+
+> **Explain like I'm 5** — Seeing a player still on the field tells us they are playing. Only the game clock can tell us their exact time.
+
+The resource bar contains three blue labels. The audit scans every saved picture and separates runs of visible labels. V33 displayed a defeat time of 334 seconds on both seeds. Its visible bar lasted slightly longer. V34c kept the bar from 0.8 to 599.6 seconds on each seed and the Core was visible in the last picture. This is visual evidence only. The held-back reader is unavailable and normalized scores remain empty.
+
+| Run | Minutes | HUD seconds A | HUD seconds B |
+|---|---:|---:|---:|
+| v34_control_10m | 10 | 337.0 | 337.2 |
+| v34_mine_2m | 2 | 118.8 | 118.8 |
+| v34b_power_2m | 2 | 118.8 | 118.8 |
+| v34c_defend_10m | 10 | 598.8 | 598.8 |
+
+![Cavebots visible HUD duration](images/v34.png)
+
+> **Explain like I'm 5** — Give each player the same amount of time on the same playground.
+
+Run from the competition folder after setup. Select fresh output folders for repeats. Change the agent filename to try earlier versions.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($minutes in 2,10) {
+    $out = "gga_eval/runs/check_v34_$minutes"
+    & $py gga_eval/run_suite.py --agent v34c_defend.py --games cavebots --seeds a,b --minutes $minutes --frames-every 0.5 --out $out
+    if ($LASTEXITCODE -ne 0) { break }
+    & $py gga_eval/gate.py run $out
+    if ($LASTEXITCODE -ne 0) { break }
+}
+~~~
+
+The standard gate excludes these runs because the host reader is missing. Use gga_eval/cavebots_spans.py on the recorded folders listed in the table, or update its folder list for new tests. The control used a 0.2-second capture request. Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.

@@ -212,6 +212,16 @@ Tap Space on alternating frames to start, retry and sustain the boost. Find the 
 
 [Paired episodes](v33_results.csv)
 
+### Cavebots
+
+Both v34c notebook runs showed a living Core at the last sampled frame, 599.6 seconds into each ten-minute episode. V33 showed **05:34** on both defeat screens. The host score reader is missing and the standard gate excludes these episodes. The table shows elapsed time between the first and last sampled resource bars in a continuous sequence. These measurements include any delay before the defeat screen and are not game scores.
+
+V33 went into settings before entering play. Its first defeat displayed easy difficulty and 334 seconds of battle time. V34 clicked Play directly and searched the starting grid for green blocks containing bots. It nearly exhausted energy. V34b used Q on an excavated purple site for a generator. The next turret attempt needed five energy and ten iron and failed with insufficient resources. V34c prioritized iron, attempted W on prepared sites and moved the Core west behind the defenses. The later frames show defenses and a surviving Core. No restart or victory was observed for v34c.
+
+The timed opening depends on the starting layout and camera. The screen policy checks the menu and resource bar, then uses the initial tile positions and later color detection. Bot contents and construction success can vary. These two seeds showed similar layouts. The visual audit checks all sampled resource bars and does not access the withheld clock. Blank score fields are intentional.
+
+[Paired episodes](v34_results.csv)
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
@@ -223,7 +233,7 @@ Tap Space on alternating frames to start, retry and sustain the boost. Find the 
 | Boing Kat | 178 / 178 | 178 / 178 | scored / scored | Time Space from the distance to the next edge and the automatic forward speed. |
 | Bridge The Gap | 0 / 2 | 26 / 45 | scored / scored | Keep v10b. Aim for the marker from the facing edge and measure growth during the hold. |
 | Captain Katamov | 100 / 1300 | 100 / 1100 | slow / slow | Wait through the title delay. Detect between-level prompts before pressing another key. |
-| Cavebots | – / – | – / – | no reading / no reading | Check that digging opens a new adjacent tile before planning the next dig. |
+| Cavebots | – / – | – / – | no reading / no reading | V34c Core still visible at 599.6 s on both seeds. Visual check only. |
 | Dodge That Shit | 5.7 / 5.6 | 5.6 / 5.6 | slow / slow | Project falling objects to the player row and pick a reachable safe interval. |
 | Domination | 0 / 0 | 0 / 0 | raw only / raw only | Use v24b for cooperative P1 coverage. Use v24 for balanced play. |
 | Falling Down | 7 / 8 | 7 / 8 | scored / scored | Click to launch, steer every frame and keep the crossing target through scroll. See v15e above. |

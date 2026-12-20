@@ -1,0 +1,9 @@
+run,agent,game,seed,minutes,status,steps,action_errors,raw_best,floor,reference,score,speed,wall_s,has_reader,asset_revision,hud_span_s
+v34_control_10m,v33_paddles,cavebots,a,10.0,ok,2996,0,,0,600,,1.0,618.2,False,,337.0
+v34_control_10m,v33_paddles,cavebots,b,10.0,ok,2999,0,,0,600,,1.0,617.9,False,,337.2
+v34_mine_2m,v34_mine,cavebots,a,2.0,ok,599,0,,0,600,,0.999,138.3,False,,118.8
+v34_mine_2m,v34_mine,cavebots,b,2.0,ok,599,0,,0,600,,0.999,137.4,False,,118.8
+v34b_power_2m,v34b_power,cavebots,a,2.0,ok,599,0,,0,600,,0.998,138.5,False,,118.8
+v34b_power_2m,v34b_power,cavebots,b,2.0,ok,599,0,,0,600,,0.999,137.5,False,,118.8
+v34c_defend_10m,v34c_defend,cavebots,a,10.0,ok,2999,0,,0,600,,1.0,618.5,False,,598.8
+v34c_defend_10m,v34c_defend,cavebots,b,10.0,ok,2999,0,,0,600,,1.0,617.7,False,,598.8

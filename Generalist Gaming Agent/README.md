@@ -224,6 +224,9 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v31b | [Code](v31b_vault.py) · [Notebook](notebooks/v31b_vault.ipynb) | Shorten the routes through the first ten rooms | Theos Escape 10m 10 / 10 | Not submitted |
 | v32 | [Code](v32_patrol.py) · [Notebook](notebooks/v32_patrol.ipynb) | Verify both movement arrows and walk a three-row patrol | Rogue Reversal 2m 1196 / 1196 and Rogue Reversal 10m 5996 / 5996 | Not submitted |
 | v33 | [Code](v33_paddles.py) · [Notebook](notebooks/v33_paddles.ipynb) | Project edge crossings and steer paired paddles away while boosting | Backout 2m 4158 / 1784 and Backout 10m 4158 / 6142 | Not submitted |
+| v34 | [Code](v34_mine.py) | Prioritize green bot blocks | Cavebots 2m HUD span 118.8 / 118.8 s (unscored) | Not submitted |
+| v34b | [Code](v34b_power.py) | Build the generator early | Cavebots 2m HUD span 118.8 / 118.8 s (unscored) | Not submitted |
+| v34c | [Code](v34c_defend.py) · [Notebook](notebooks/v34c_defend.ipynb) | Mine iron for defenses and retreat the Core | Cavebots 10m HUD span 598.8 / 598.8 s (unscored) | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -657,3 +660,14 @@ V33 reached **4,158 / 6,142** at ten minutes versus **227 / 304** for v32. The s
 | v33_control_10m | 10 | 227 | 304 |
 | v33_paddles_2m | 2 | 4158 | 1784 |
 | v33_paddles_10m | 10 | 4158 | 6142 |
+
+## V34 — Cavebots
+
+Both v34c notebook runs showed a living Core at the last sampled frame, 599.6 seconds into each ten-minute episode. V33 showed **05:34** on both defeat screens. The host score reader is missing and the standard gate excludes these episodes. The table shows elapsed time between the first and last sampled resource bars in a continuous sequence. These measurements include any delay before the defeat screen and are not game scores. [Visual evidence, unscored](v34_results.csv)
+
+| Run | Minutes | HUD seconds A | HUD seconds B |
+|---|---:|---:|---:|
+| v34_control_10m | 10 | 337.0 | 337.2 |
+| v34_mine_2m | 2 | 118.8 | 118.8 |
+| v34b_power_2m | 2 | 118.8 | 118.8 |
+| v34c_defend_10m | 10 | 598.8 | 598.8 |
