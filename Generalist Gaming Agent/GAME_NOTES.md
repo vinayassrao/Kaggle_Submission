@@ -172,6 +172,16 @@ Both ten-minute runs entered guard mode at 24.8 seconds. From 26.2 to 598.2 seco
 
 [Paired episodes](v29_results.csv)
 
+### Space Invaders Reimagined
+
+V30 tied v29 at **wave 5 / 5** in ten minutes. The first readings of wave 5 came at 481.2 seconds on both seeds versus 493.2 / 488.2 seconds for v29. Keep the simpler two-action route for this brief. There is no normalized reference or measured score improvement.
+
+The local reader counts waves reached. A new one starts after just over 120 seconds, regardless of kills. The sixth needs more than 600 seconds after starting. A two-minute run cannot distinguish survival through the second wave, so both tests used ten minutes.
+
+Find the pale enabled button inside the loading panel and click it. Confirm it disappears, move left for 80 frames and release to settle on the submerged slope. Incoming shots dissipate near the surface. Both traces used one click and one movement sequence, versus 859 / 847 non-skip replies for v29. Neither agent prevented the eventual Game Over on either seed. This route relies on the tested panel geometry, terrain and wave timer. It does not solve a ten-wave playthrough. Other briefs still use v29.
+
+[Paired episodes](v30_results.csv)
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
@@ -209,7 +219,7 @@ Both ten-minute runs entered guard mode at 24.8 seconds. From 26.2 to 598.2 seco
 | Rogue Reversal | 29 / 29 | 29 / 29 | slow / slow | Check that action buttons render and produce room changes before optimizing choices. |
 | Shapeblocks | 0 / 0 | 0 / 0 | raw only / raw only | Keep v22h. Match cell masks and allow three frames per drag. |
 | Sopwith Back | 200 / 0 | 200 / 0 | scored / slow | Compare starting in Cadet mode with the default. Stabilize heading before firing. |
-| Space Invaders Reimagined | 1 / 1 | 1 / 1 | raw only / raw only | Wait until Start enables. Aim and move independently while tracking incoming fire. |
+| Space Invaders Reimagined | 1 / 1 | 1 / 1 | raw only / raw only | V30 tied v29 at the ten-minute limit of wave 5 on both seeds using two actions. |
 | Star Crasher | 0 / 0 | 0 / 0 | slow / slow | Measure whether short thrust pulses improve lane control. |
 | Stay Off The Line | 667 / 395 | 253 / 360 | scored / scored | Keep v18b. Release before tapping and avoid heads and trails. |
 | Super Bunny | 0 / 0 | 0 / 0 | raw only / raw only | Use v27. Measure the moving green shelf before jumping. |

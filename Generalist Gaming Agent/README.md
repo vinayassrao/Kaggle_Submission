@@ -219,6 +219,7 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v28 | [Code](v28_beach.py) | Read word widths and match shorts, shirt and hair in the flat view | Lost Parents 2m 17 / 24 | Not submitted |
 | v28b | [Code](v28b_water.py) · [Notebook](notebooks/v28b_water.ipynb) | Adjust for underwater colors, beach position and conflicting clothing | Lost Parents 2m 33 / 30 and Lost Parents 10m 47 / 45 | Not submitted |
 | v29 | [Code](v29_intercept.py) · [Notebook](notebooks/v29_intercept.ipynb) | Push the attacker off the wall, intercept successive waves and guard the spawn lane | Protect the Base 2m 54 / 54 and Protect the Base 10m 294 / 294 | Not submitted |
+| v30 | [Code](v30_shelter.py) · [Notebook](notebooks/v30_shelter.ipynb) | Detect Start and move into submerged cover for the timed waves | Space Invaders Reimagined 10m 5 / 5 | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -613,3 +614,12 @@ Keep v29. At ten minutes the notebook export earned **294 / 294 gold** on seeds 
 | v29_control_10m | 10 | 0 | 0 |
 | v29_intercept_2m | 2 | 54 | 54 |
 | v29_intercept_10m | 10 | 294 | 294 |
+
+## V30 — Space Invaders Reimagined
+
+V30 tied v29 at **wave 5 / 5** in ten minutes. The first readings of wave 5 came at 481.2 seconds on both seeds versus 493.2 / 488.2 seconds for v29. Keep the simpler two-action route for this brief. There is no normalized reference or measured score improvement. [Validated episodes](v30_results.csv)
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v30_control_10m | 10 | 5 | 5 |
+| v30_shelter_10m | 10 | 5 | 5 |

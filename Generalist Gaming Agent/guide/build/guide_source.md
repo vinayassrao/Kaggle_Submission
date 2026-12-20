@@ -1186,3 +1186,37 @@ foreach ($minutes in 2,10) {
 ~~~
 
 Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.
+
+## V30 — Space Invaders Reimagined
+
+> **Explain like I'm 5** — A clock rings every two minutes. You earn a point for being there when it rings. Shooting more enemies cannot make it ring sooner.
+
+The first wave starts when play begins. Each later wave needs slightly more than 120 seconds. The highest reachable wave in ten minutes is five. V29 and v30 both reached **5 / 5**. A short test would miss the second wave, so compare the ten-minute traces directly.
+
+> **Explain like I'm 5** — Look for the Start button, then swim down the slope where shots disappear.
+
+The detector finds a light rectangle about 100 pixels wide and 20 pixels tall inside the menu. It retries while the button remains visible. After the menu closes, holding Left for 80 frames at 20 frames per second gives four seconds of movement. Releasing the key lets the player settle. The remaining skip replies leave the controls alone. Wave 5 first appeared at 481.2 seconds on both seeds, compared with 493.2 and 488.2 seconds for v29. This saves actions and start time, with no score gain. All four episodes eventually showed Game Over.
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v30_control_10m | 10 | 5 | 5 |
+| v30_shelter_10m | 10 | 5 | 5 |
+
+![Space Invaders Reimagined raw scores](images/v30.png)
+
+> **Explain like I'm 5** — Give each player the same amount of time on the same playground.
+
+Run from the competition folder after setup. Select fresh output folders for repeats. Change the agent filename to try earlier versions.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($minutes in 10) {
+    $out = "gga_eval/runs/check_v30_$minutes"
+    & $py gga_eval/run_suite.py --agent v30_shelter.py --games space_invaders_reimagined --seeds a,b --minutes $minutes --frames-every 1 --out $out
+    if ($LASTEXITCODE -ne 0) { break }
+    & $py gga_eval/gate.py run $out
+    if ($LASTEXITCODE -ne 0) { break }
+}
+~~~
+
+Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.

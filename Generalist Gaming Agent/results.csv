@@ -79,3 +79,4 @@ v27b,v27b_team.py,Combine the shelf planner with Nine Lives and v25f. Nine Lives
 v28,v28_beach.py,"Read word widths and match shorts, shirt and hair in the flat view. Lost Parents 2m 17 / 24",,,2026-12-20
 v28b,v28b_water.py,"Adjust for underwater colors, beach position and conflicting clothing. Lost Parents 2m 33 / 30 and Lost Parents 10m 47 / 45",,,2026-12-20
 v29,v29_intercept.py,"Push the attacker off the wall, intercept successive waves and guard the spawn lane. Protect the Base 2m 54 / 54 and Protect the Base 10m 294 / 294",,,2026-12-20
+v30,v30_shelter.py,Detect Start and move into submerged cover for the timed waves. Space Invaders Reimagined 10m 5 / 5,,,2026-12-21
