@@ -1,0 +1,13 @@
+run,agent,game,seed,minutes,status,steps,action_errors,raw_best,floor,reference,score,speed,wall_s,has_reader,asset_revision
+v24_control_10m,v23_orbits,domination,a,10.0,ok,2996,0,0,0.0,,,1.0,616.7,True,
+v24_control_10m,v23_orbits,domination,b,10.0,ok,2999,0,0,0.0,,,1.0,615.8,True,
+v24_balanced_2m,v24_balanced,domination,a,2.0,ok,599,0,48,0.0,,,1.0,136.2,True,
+v24_balanced_2m,v24_balanced,domination,b,2.0,ok,599,0,58,0.0,,,1.0,135.7,True,
+v24_balanced_10m,v24_balanced,domination,a,10.0,ok,2999,0,48,0.0,,,1.0,616.4,True,
+v24_balanced_10m,v24_balanced,domination,b,10.0,ok,2999,0,58,0.0,,,1.0,615.9,True,
+v24b_share_2m,v24b_share,domination,a,2.0,ok,599,0,100,0.0,,,1.0,136.0,True,
+v24b_share_2m,v24b_share,domination,b,2.0,ok,599,0,100,0.0,,,1.0,135.6,True,
+v24b_share_10m,v24b_share,domination,a,10.0,ok,2999,0,100,0.0,,,1.0,616.3,True,
+v24b_share_10m,v24b_share,domination,b,10.0,ok,2999,0,100,0.0,,,1.0,616.2,True,
+v24_team_repeat_10m,v25f_team,domination,a,10.0,ok,2999,0,100,0.0,,,0.999,617.4,True,
+v24_team_repeat_10m,v25f_team,domination,b,10.0,ok,2999,0,100,0.0,,,1.0,616.4,True,

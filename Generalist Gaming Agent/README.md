@@ -205,6 +205,14 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v23 | [Code](v23_orbits.py) · [Notebook](notebooks/v23_orbits.ipynb) | Project circular encounters and switch to the safer track | Hyperspace 46 / 40 at 10.0m | Not submitted |
 | v23b | [Code](v23b_plan.py) | Plan both tracks and act on the first frame | Hyperspace 8 / 17 at 2.0m | Not submitted |
 | v23c | [Code](v23c_window.py) · [Notebook](notebooks/v23c_window.ipynb) | Trigger a planned switch within the next five frames | Hyperspace 35 / 18 at 10.0m | Not submitted |
+| v24 | [Code](v24_balanced.py) | Choose the largest immediate territory gain for both sides | Domination 2m 48 / 58 and Domination 10m 48 / 58 | Not submitted |
+| v24b | [Code](v24b_share.py) · [Notebook](notebooks/v24b_share.ipynb) | Cooperate to maximize player one’s territory | Domination 2m 100 / 100 and Domination 10m 100 / 100 | Not submitted |
+| v25 | [Code](v25_shop.py) | Buy the first enabled shop upgrade | The Rainbow Is Right There 2m 38 / 39 | Not submitted |
+| v25b | [Code](v25b_income.py) | Plan income purchases using a single marker line | The Rainbow Is Right There 2m 42 / 41 | Not submitted |
+| v25c | [Code](v25c_pennants.py) | Search a taller strip for pink upgrade markers | The Rainbow Is Right There 10m 1193 / 1186 | Not submitted |
+| v25d | [Code](v25d_combined.py) · [Notebook](notebooks/v25d_combined.ipynb) | Combine v24b and v25c for saved-screen checks only | Saved observations only | Not submitted |
+| v25e | [Code](v25e_colour.py) | Read all three marker colours before buying | The Rainbow Is Right There 2m 42 / 41 and The Rainbow Is Right There 10m 5339 / 5284 | Not submitted |
+| v25f | [Code](v25f_team.py) · [Notebook](notebooks/v25f_team.ipynb) | Combine v24b and v25e with the v23 fallback | Domination 10m 100 / 100 and The Rainbow Is Right There 10m 5339 / 5284 | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -527,3 +535,32 @@ Keep v23. Both ten-minute seeds improved over v22h. The screen counter can advan
 | v23c_window_2m | 2.0 | 32 / 13 | — |
 | v23c_window_10m | 10.0 | 35 / 18 | — |
 | v23_repeat_10m | 10.0 | 46 / 40 | — |
+
+## V24 — Domination
+
+The brief assigns both sides to the agent. The reader measures player one’s share, rounded up. V24b deliberately limits player two’s growth. The displayed 100% represents 398 of 400 cells on A and 397 on B. When both sides maximized their own immediate gain, player one scored 48% and 58%. [Validated episodes](v24_results.csv)
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v24_control_10m | 10 | 0 | 0 |
+| v24_balanced_2m | 2 | 48 | 58 |
+| v24_balanced_10m | 10 | 48 | 58 |
+| v24b_share_2m | 2 | 100 | 100 |
+| v24b_share_10m | 10 | 100 | 100 |
+| v24_team_repeat_10m | 10 | 100 | 100 |
+
+## V25 — The Rainbow Is Right There
+
+The local reader counts all gold collected, including spent coins. V23 collected 156 / 157 automatically. V25e reached 5,339 / 5,284. The combined v25f notebook repeated those results and Domination’s cooperative scores. [Validated episodes](v25_results.csv)
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v25_control_10m | 10 | 156 | 157 |
+| v25_shop_2m | 2 | 38 | 39 |
+| v25b_income_2m | 2 | 42 | 41 |
+| v25c_pennants_10m | 10 | 1193 | 1186 |
+| v25e_colour_2m | 2 | 42 | 41 |
+| v25e_colour_10m | 10 | 5339 | 5284 |
+| v25f_team_10m | 10 | 5339 | 5284 |
+
+Use [v25f_team](notebooks/v25f_team.ipynb) for the combined agent. The local wrapper uses multiple inheritance and the notebook stacks the same policies in order. Both v25d and v25f matched their components on 80 saved observations each across four games. Only v25f ran live as a combined agent. Neither practice game has a calibrated local reference.

@@ -964,3 +964,74 @@ foreach ($minutes in 2,10) {
 ~~~
 
 Check both speeds against 0.95 and confirm zero action errors. Keep the holdout untouched during development. Two seeds give evidence for this game only.
+
+## V24 — Domination
+
+> **Explain like I'm 5** — Pour paint into a corner. It spreads through same-colour squares that share an edge.
+
+The baseline stayed at zero behind the instructions. A flood fill finds all connected squares of one colour by visiting neighbours above, below, left and right. Try a new colour and compare the size of the new region with the old one. Choosing the biggest immediate gain is a greedy rule. It gave player one 48% and 58% on A and B when both sides used it.
+
+> **Explain like I'm 5** — You move both teams, but only the first team’s territory counts here.
+
+V24b takes the smallest legal gain for player two. The actual shares of 99.5% and 99.25% both round upward to 100%. The test measures cooperation. Use the balanced comparison to judge a game where both sides try to expand. A useful next experiment is to look ahead one opposing move.
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v24_control_10m | 10 | 0 | 0 |
+| v24_balanced_2m | 2 | 48 | 58 |
+| v24_balanced_10m | 10 | 48 | 58 |
+| v24b_share_2m | 2 | 100 | 100 |
+| v24b_share_10m | 10 | 100 | 100 |
+| v24_team_repeat_10m | 10 | 100 | 100 |
+
+![Domination raw scores](images/v24.png)
+
+## V25 — The Rainbow Is Right There
+
+> **Explain like I'm 5** — Count every coin you picked up, even if you spent it later.
+
+V25 bought the first affordable upgrade and earned 38 / 39 in two minutes. V25b saved for income purchases and reached 42 / 41. The balance can fall while cumulative gold increases.
+
+> **Explain like I'm 5** — Make the coins bigger or make them come faster. Choose the faster path to buying both.
+
+The plan estimates gold per second as (0.4 + 0.16 × Mane level) × (1 + Sparkle level). At each pair of levels, compare waiting for either purchase plus the remaining wait at its new levels. This technique is dynamic programming. The plan assumes steady arrivals, so the agent still checks the button before buying.
+
+> **Explain like I'm 5** — A filled flag can be orange or blue as well as pink.
+
+V25c searched a taller strip for pink markers and earned 1,193 / 1,186 in ten minutes. V25d combined this version with Domination for saved-screen checks only. V25e looks at the brightest minus the darkest colour channel. It matched v25b at two minutes, yet reached 5,339 / 5,284 in ten. A short test can hide the effect of compounding income.
+
+> **Explain like I'm 5** — Each helper checks whether it knows the game before passing it along.
+
+V25f checks the unicorn brief first, then the territory controls, then the older policies. Each handler delegates unfamiliar briefs and resets its state between games. Test both games again after combining them. Next, compare the order against buying Mane first across more development seeds.
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v25_control_10m | 10 | 156 | 157 |
+| v25_shop_2m | 2 | 38 | 39 |
+| v25b_income_2m | 2 | 42 | 41 |
+| v25c_pennants_10m | 10 | 1193 | 1186 |
+| v25e_colour_2m | 2 | 42 | 41 |
+| v25e_colour_10m | 10 | 5339 | 5284 |
+| v25f_team_10m | 10 | 5339 | 5284 |
+
+![The Rainbow Is Right There raw scores](images/v25.png)
+
+### Repeat the combined tests
+
+> **Explain like I'm 5** — Give each player the same time and check that the game ran fast enough.
+
+From the competition folder after setup, run the following block in one shell per game. Set the other shell's game to rainbow_right_there. Use fresh output folders for repeats. Change the agent filename to reproduce a previous iteration. Both games use raw measurements because the local suite lacks a calibrated reference for them.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+$game = 'domination'
+foreach ($minutes in 2,10) {
+    $out = "gga_eval/runs/check_v25f_${game}_${minutes}"
+    & $py gga_eval/run_suite.py --agent v25f_team.py --games $game --seeds a,b --minutes $minutes --frames-every 2 --out $out
+    if ($LASTEXITCODE -ne 0) { break }
+    & $py gga_eval/gate.py run $out
+    if ($LASTEXITCODE -ne 0) { break }
+}
+~~~
+
+Check for zero action errors and speeds of at least 0.95. Keep holdout games untouched.

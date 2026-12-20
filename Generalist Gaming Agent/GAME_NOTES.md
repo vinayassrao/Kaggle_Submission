@@ -116,6 +116,24 @@ The counter includes enemies leaving the arena during the ending animation. The 
 
 [Paired runs](v23_results.csv)
 
+### Domination
+
+The brief assigns both sides to the agent. The reader measures player one’s share, rounded up. V24b deliberately limits player two’s growth. The displayed 100% represents 398 of 400 cells on A and 397 on B. When both sides maximized their own immediate gain, player one scored 48% and 58%.
+
+Close the instructions, wait one second and sample the centres of 400 squares. Compensate for dimming at setup, group similar colours, read the brighter player header and choose different corner colours. For each legal colour, simulate the change on a copy of the observed board. Count the extra connected cells reachable from the starting corner. Break growth ties by colour population. Stop when no legal colours remain. The agent uses the 1600 by 1000 practice layout and never surrenders.
+
+[Paired episodes](v24_results.csv)
+
+### The Rainbow Is Right There
+
+The local reader counts all gold collected, including spent coins. V23 collected 156 / 157 automatically. V25e reached 5,339 / 5,284. The combined v25f notebook repeated those results and Domination’s cooperative scores.
+
+Open the shop, distinguish enabled pink buttons from tan ones and count filled flags. The row shifts when a purchase completes the upgrade. Look 14 to 47 pixels below the button and sample flags 24 pixels apart. V25c missed orange Sparkle and blue Gallop markers. V25e treats a channel spread above 65 as filled. This assumes the practice shop layout.
+
+Buy Sparkle (S) for more value per coin and Mane (M) for faster arrivals. Follow SMMSMSMMSSMMSMSMSMSS by reading the levels before each purchase. Then buy Gallop. V25e completed the two income rows after 264.8 / 268.4 seconds and Gallop at 307.4 / 311.6 seconds. Hold off on the final purchase to keep collecting gold.
+
+[Paired episodes](v25_results.csv)
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
@@ -129,7 +147,7 @@ The counter includes enemies leaving the arena during the ending animation. The 
 | Captain Katamov | 100 / 1300 | 100 / 1100 | slow / slow | Wait through the title delay. Detect between-level prompts before pressing another key. |
 | Cavebots | – / – | – / – | no reading / no reading | Check that digging opens a new adjacent tile before planning the next dig. |
 | Dodge That Shit | 5.7 / 5.6 | 5.6 / 5.6 | slow / slow | Project falling objects to the player row and pick a reachable safe interval. |
-| Domination | 0 / 0 | 0 / 0 | raw only / raw only | Track whose turn it is and count newly reachable cells for each legal colour. |
+| Domination | 0 / 0 | 0 / 0 | raw only / raw only | Use v24b for cooperative P1 coverage. Use v24 for balanced play. |
 | Falling Down | 7 / 8 | 7 / 8 | scored / scored | Click to launch, steer every frame and keep the crossing target through scroll. See v15e above. |
 | Far From Ground Control | 606 / 697 | 662 / 1306 | slow / slow | Detect Start, then track gaps in the incoming stream before steering. |
 | Fat Kids Trampoline | 0 / 1 | 0 / 1 | scored / scored | Use both key sets. Avoid falls and keep each player on a separate half. |
@@ -146,7 +164,7 @@ The counter includes enemies leaving the arena during the ending animation. The 
 | Petty Kingdoms | 10 / 6 | 10 / 6 | scored / scored | Preserve the initial player configuration. Compare territory after starting and after recruitment. |
 | Protect The Base | 0 / 0 | 0 / 0 | raw only / raw only | Time the last hit by watching health change and staying in range. |
 | Radius Raid | 120 / 145 | 120 / 145 | scored / scored | Separate evasive movement from pointer aim. Compare sustained fire with short bursts. |
-| Rainbow Right There | 31 / 31 | 31 / 31 | raw only / raw only | Track affordable upgrades and compare gold gained per unit cost. |
+| Rainbow Right There | 31 / 31 | 31 / 31 | raw only / raw only | Use v25e inside v25f. Read filled pennants before buying income upgrades. |
 | Ranger Down | 0 / 0 | 0 / 0 | scored / scored | Keep v20d. Verify tile shifts and seek edges with unseen neighbours. |
 | Reverse Ground Battle | 1000 / 1100 | 1000 / 1100 | scored / scored | Detect enemy colour and test switching ground before crossing its path. |
 | Roads | 898 / 916 | 898 / 916 | scored / scored | Keep v11. Detect the yellow button and move the road only when a red obstacle blocks the current height. |

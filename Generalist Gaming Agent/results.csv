@@ -65,3 +65,11 @@ v22h,v22h_adaptive.py,"Shapeblocks only. Scale the cleanup threshold with the gr
 v23,v23_orbits.py,"Hyperspace only. Project circular encounters and switch to the safer track. 2.0m 24 / 20 and 10.0m 46 / 40",,,2026-12-19
 v23b,v23b_plan.py,"Hyperspace only. Plan both tracks and act on the first frame. 2.0m 8 / 17",,,2026-12-19
 v23c,v23c_window.py,"Hyperspace only. Trigger a planned switch within the next five frames. 2.0m 32 / 13 and 10.0m 35 / 18",,,2026-12-19
+v24,v24_balanced.py,Choose the largest immediate territory gain for both sides. Domination 2m 48 / 58 and Domination 10m 48 / 58,,,2026-12-19
+v24b,v24b_share.py,Cooperate to maximize player one’s territory. Domination 2m 100 / 100 and Domination 10m 100 / 100,,,2026-12-19
+v25,v25_shop.py,Buy the first enabled shop upgrade. The Rainbow Is Right There 2m 38 / 39,,,2026-12-19
+v25b,v25b_income.py,Plan income purchases using a single marker line. The Rainbow Is Right There 2m 42 / 41,,,2026-12-19
+v25c,v25c_pennants.py,Search a taller strip for pink upgrade markers. The Rainbow Is Right There 10m 1193 / 1186,,,2026-12-19
+v25d,v25d_combined.py,Combine v24b and v25c for saved-screen checks only. Saved observations only,,,2026-12-19
+v25e,v25e_colour.py,Read all three marker colours before buying. The Rainbow Is Right There 2m 42 / 41 and The Rainbow Is Right There 10m 5339 / 5284,,,2026-12-19
+v25f,v25f_team.py,Combine v24b and v25e with the v23 fallback. Domination 10m 100 / 100 and The Rainbow Is Right There 10m 5339 / 5284,,,2026-12-19
