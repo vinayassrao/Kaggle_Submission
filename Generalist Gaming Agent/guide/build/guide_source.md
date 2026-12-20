@@ -1147,3 +1147,42 @@ foreach ($minutes in 2,10) {
 ~~~
 
 Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.
+
+## V29 — Protect the Base
+
+> **Explain like I'm 5** — You get a coin if you stop a monster before it gets to the wall. If it is already there, push it back first.
+
+The previous agent earned 0 / 0 over ten minutes. A **last hit** is the hit that finishes an enemy. V29 moves diagonally to the first attacker and uses Backspace to push it away from the wall. Space deals damage when released. Two quick press-and-release pairs fit each 0.2-second decision. Holding the key misses those extra hits.
+
+> **Explain like I'm 5** — Watch the little green line above the monster. Aim for where it will be when your hand gets there.
+
+A **color mask** marks dark green pixels. The agent keeps thin horizontal groups of those pixels in the lane to locate the health bar. Each arrow tap moves the hero four pixels. Counting those taps estimates the hero position. Four frames of delay at 20 frames per second let the attacker move another eight pixels. V29 accounts for this delay, steps into range, then follows the attacker during five of its twelve taps. After each win it moves up the lane. A missed tap can put the estimate out of sync.
+
+> **Explain like I'm 5** — Stand near the entrance where you can reach every new monster without chasing it.
+
+At (312, 76) the hero is close enough to attack and avoids making a new enemy dodge. Repeating a one-frame press and one-frame release earned **54 / 54** at two minutes. The ten-minute export earned **294 / 294**, a gain of 294 gold on each seed over v28b. Compare at equal durations. The two seeds produced identical totals on this layout. There is no human reference here for converting gold into a normalized score.
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v29_control_10m | 10 | 0 | 0 |
+| v29_intercept_2m | 2 | 54 | 54 |
+| v29_intercept_10m | 10 | 294 | 294 |
+
+![Protect the Base raw scores](images/v29.png)
+
+> **Explain like I'm 5** — Give each player the same amount of time on the same playground.
+
+Run from the competition folder after setup. Select fresh output folders for repeats. Change the agent filename to try earlier versions.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($minutes in 2,10) {
+    $out = "gga_eval/runs/check_v29_$minutes"
+    & $py gga_eval/run_suite.py --agent v29_intercept.py --games protect_the_base --seeds a,b --minutes $minutes --frames-every 1 --out $out
+    if ($LASTEXITCODE -ne 0) { break }
+    & $py gga_eval/gate.py run $out
+    if ($LASTEXITCODE -ne 0) { break }
+}
+~~~
+
+Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.

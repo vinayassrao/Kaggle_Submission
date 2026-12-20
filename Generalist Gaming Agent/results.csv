@@ -78,3 +78,4 @@ v27,v27_shelves.py,Read the moving shelf and plan five safe landings. Super Bunn
 v27b,v27b_team.py,Combine the shelf planner with Nine Lives and v25f. Nine Lives 10m 50 / 70 and Super Bunny 10m 13500 / 13500,,,2026-12-20
 v28,v28_beach.py,"Read word widths and match shorts, shirt and hair in the flat view. Lost Parents 2m 17 / 24",,,2026-12-20
 v28b,v28b_water.py,"Adjust for underwater colors, beach position and conflicting clothing. Lost Parents 2m 33 / 30 and Lost Parents 10m 47 / 45",,,2026-12-20
+v29,v29_intercept.py,"Push the attacker off the wall, intercept successive waves and guard the spawn lane. Protect the Base 2m 54 / 54 and Protect the Base 10m 294 / 294",,,2026-12-20

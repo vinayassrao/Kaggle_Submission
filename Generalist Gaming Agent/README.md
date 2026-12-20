@@ -218,6 +218,7 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v27b | [Code](v27b_team.py) · [Notebook](notebooks/v27b_team.ipynb) | Combine the shelf planner with Nine Lives and v25f | Nine Lives 10m 50 / 70 and Super Bunny 10m 13500 / 13500 | Not submitted |
 | v28 | [Code](v28_beach.py) | Read word widths and match shorts, shirt and hair in the flat view | Lost Parents 2m 17 / 24 | Not submitted |
 | v28b | [Code](v28b_water.py) · [Notebook](notebooks/v28b_water.ipynb) | Adjust for underwater colors, beach position and conflicting clothing | Lost Parents 2m 33 / 30 and Lost Parents 10m 47 / 45 | Not submitted |
+| v29 | [Code](v29_intercept.py) · [Notebook](notebooks/v29_intercept.ipynb) | Push the attacker off the wall, intercept successive waves and guard the spawn lane | Protect the Base 2m 54 / 54 and Protect the Base 10m 294 / 294 | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -602,3 +603,13 @@ Keep v28b. The exported notebook agent peaked at **47 / 45** parents found on se
 | v28_beach_2m | 2 | 17 | 24 |
 | v28b_water_2m | 2 | 33 | 30 |
 | v28b_water_10m | 10 | 47 | 45 |
+
+## V29 — Protect the Base
+
+Keep v29. At ten minutes the notebook export earned **294 / 294 gold** on seeds A / B versus **0 / 0** for v28b. The short test earned **54 / 54** in two minutes. All six local episodes passed the speed and action checks. There is no calibrated reference, so these are raw gold totals. [Validated episodes](v29_results.csv)
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v29_control_10m | 10 | 0 | 0 |
+| v29_intercept_2m | 2 | 54 | 54 |
+| v29_intercept_10m | 10 | 294 | 294 |

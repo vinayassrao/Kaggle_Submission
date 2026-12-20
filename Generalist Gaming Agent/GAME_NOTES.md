@@ -160,6 +160,18 @@ At two minutes v28 scored **17 / 24**. Its water boundary cut into the sand, exc
 
 [Paired episodes](v28_results.csv)
 
+### Protect the Base
+
+Keep v29. At ten minutes the notebook export earned **294 / 294 gold** on seeds A / B versus **0 / 0** for v28b. The short test earned **54 / 54** in two minutes. All six local episodes passed the speed and action checks. There is no calibrated reference, so these are raw gold totals.
+
+The hero needs to finish each enemy before it reaches the wall. In the opening frame the first enemy was already at the wall. Move down and left together, then use Backspace to push it back into the lane. Press and release Space repeatedly to secure the first gold. The first increase was visible in both short traces at 4.2 seconds.
+
+Move up one step outside attack range so the next enemy keeps moving straight. Find its dark green bar and allow for the four frames between a screenshot and the next action. When close, step left and tap Space twelve times, moving down during five taps to stay in range. Repeat, climbing higher after each win. Once at (312, 76), stay still and alternate one frame of Space with one frame of release. Standing lower can trigger a sidestep. Holding Space would lose the repeated releases that deal damage.
+
+Both ten-minute runs entered guard mode at 24.8 seconds. From 26.2 to 598.2 seconds, the reader recorded one more gold every two seconds. The policy uses the brief and screen at runtime and delegates other briefs to v28b. It estimates hero position by counting taps and assumes the tested opening, resolution and timing. A dropped move or changed spawn location could break the pattern. If the score stalls, check the enemy bar, hero alignment and press/release timing first.
+
+[Paired episodes](v29_results.csv)
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
@@ -188,7 +200,7 @@ At two minutes v28 scored **17 / 24**. Its water boundary cut into the sand, exc
 | Nine Lives | 0 / 0 | 0 / 0 | raw only / raw only | Use v26. Track eyes and cheese and project enemy motion. |
 | Off Line | 36 / 28 | 36 / 28 | scored / scored | See v14b above for the tested dodge and healing strategy. |
 | Petty Kingdoms | 10 / 6 | 10 / 6 | scored / scored | Preserve the initial player configuration. Compare territory after starting and after recruitment. |
-| Protect The Base | 0 / 0 | 0 / 0 | raw only / raw only | Time the last hit by watching health change and staying in range. |
+| Protect The Base | 0 / 0 | 0 / 0 | raw only / raw only | Keep v29. Push back the first attacker, then guard the lane for 294 / 294 gold at ten minutes. |
 | Radius Raid | 120 / 145 | 120 / 145 | scored / scored | Separate evasive movement from pointer aim. Compare sustained fire with short bursts. |
 | Rainbow Right There | 31 / 31 | 31 / 31 | raw only / raw only | Use v25e inside v25f. Read filled pennants before buying income upgrades. |
 | Ranger Down | 0 / 0 | 0 / 0 | scored / scored | Keep v20d. Verify tile shifts and seek edges with unseen neighbours. |
