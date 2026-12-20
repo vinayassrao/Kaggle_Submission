@@ -1,0 +1,7 @@
+run,agent,game,seed,minutes,status,steps,action_errors,raw_best,floor,reference,score,speed,wall_s,has_reader,asset_revision
+v33_control_10m,v32_patrol,backout,a,10.0,ok,2999,0,227,,,,1.0,620.3,True,
+v33_control_10m,v32_patrol,backout,b,10.0,ok,2999,0,304,,,,1.0,619.7,True,
+v33_paddles_2m,v33_paddles,backout,a,2.0,ok,599,0,4158,,,,1.0,140.2,True,
+v33_paddles_2m,v33_paddles,backout,b,2.0,ok,599,0,1784,,,,1.0,139.7,True,
+v33_paddles_10m,v33_paddles,backout,a,10.0,ok,2999,0,4158,,,,1.0,620.3,True,
+v33_paddles_10m,v33_paddles,backout,b,10.0,ok,2999,0,6142,,,,1.0,619.7,True,

@@ -1290,3 +1290,38 @@ foreach ($minutes in 2,10) {
 ~~~
 
 Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.
+
+## V33 — Backout
+
+> **Explain like I'm 5** — Imagine the ball is hot. Move the paddle out of its way before it arrives.
+
+V33 measures the distance the ball traveled between two pictures and divides by four frames to estimate its speed. It estimates where the ball will touch an edge, accounting for reflections. Light and dark green distinguish opposite paddle directions. Because a key moves two paddles together, the agent checks which edge the ball is approaching. The agent keeps tapping Space to boost and retry. When the ball vanishes it waits for a new pair of positions before steering again.
+
+> **Explain like I'm 5** — Keep the best round even after a new round begins.
+
+The old scoring helper was looking at the sound system. The corrected local reader keeps the larger of the displayed score and the previous high score. Both versions used that reader. V33 went from 4,158 / 1,784 at two minutes to 4,158 / 6,142 at ten. Against the ten-minute v32 control the gains were 3,931 and 5,838. Seed B needed more time to reach its high score. These are two examples and cannot predict every run.
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v33_control_10m | 10 | 227 | 304 |
+| v33_paddles_2m | 2 | 4158 | 1784 |
+| v33_paddles_10m | 10 | 4158 | 6142 |
+
+![Backout raw scores](images/v33.png)
+
+> **Explain like I'm 5** — Give each player the same amount of time on the same playground.
+
+Run from the competition folder after setup. Select fresh output folders for repeats. Change the agent filename to try earlier versions.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($minutes in 2,10) {
+    $out = "gga_eval/runs/check_v33_$minutes"
+    & $py gga_eval/run_css.py --agent v33_paddles.py --games backout --seeds a,b --minutes $minutes --frames-every 1 --out $out
+    if ($LASTEXITCODE -ne 0) { break }
+    & $py gga_eval/gate.py run $out
+    if ($LASTEXITCODE -ne 0) { break }
+}
+~~~
+
+Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.

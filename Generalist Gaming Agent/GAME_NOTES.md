@@ -202,12 +202,22 @@ All accepted comparisons use stylesheet-v2 and [software compositing](gga_eval/r
 
 [Paired episodes](v32_results.csv)
 
+### Backout
+
+V33 reached **4,158 / 6,142** at ten minutes versus **227 / 304** for v32. The same specialist reached **4,158 / 1,784** in two minutes. These are raw peaks with no normalized reference. All six tests used the corrected reader and software renderer.
+
+The old reader stayed on loading even as the display showed points. It observed the audio object. The local scoring hook now observes the shared score and high score across retries. The agent never sees that object.
+
+Tap Space on alternating frames to start, retry and sustain the boost. Find the gray ball center at half resolution and use the shade of green to infer paddle direction. Predict the ball’s first crossing on each axis from successive frames, reflecting its position at the opposite boundaries. Allow four frames for the previous input to run. Steer away when a crossing threatens a paddle, avoiding a direction flip near a corner. When tracking fails, keep boosting. Screen shake, abrupt reversals and fast collisions still cause misses. Seed B’s late high score shows why a short peak alone is noisy.
+
+[Paired episodes](v33_results.csv)
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
 |---|---|---|---|---|
 | Asteroid Capitalist | 360 / 420 | 360 / 420 | scored / scored | Keep v17f. See the patrol and late payout notes above. |
-| Backout | – / – | – / – | no reading / no reading | Predict the next paddle contact and steer away before it happens. |
+| Backout | – / – | – / – | no reading / no reading | Corrected reader. V33 reached 4,158 / 6,142 in ten minutes. |
 | Backspace Figadore | 9 / 9 | 9 / 9 | slow / slow | Respect the initial delay and compare short jumps with longer holds. |
 | Blarglike | 3 / 3 | 3 / 3 | scored / scored | Release after each tile. Track failed moves to avoid spending battery on walls. |
 | Boing Kat | 178 / 178 | 178 / 178 | scored / scored | Time Space from the distance to the next edge and the automatic forward speed. |

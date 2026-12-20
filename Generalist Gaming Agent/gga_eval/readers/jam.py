@@ -244,10 +244,10 @@ _reader("master_13k_suns", "Clicker/master_13k_suns/index.html",
         "the #empire-science text (index.html:258 `Science: <span> / 13000`), written by drawStats (src/game.js:202) from empire.data.science, which only grows (+rate per tick, src/Empire.js:515); entry is the built dist/ copy",
         html=True)
 _reader("backout", "Sports/backout/bundle.js",
-        "const g = globalThis.__ourBO; if (!g || !g.data || !g.data.game) return {state: 'loading', value: 0};"
-        f"return {{{_PLAY}, value: Math.max(Number(g.data.game.score) || 0, Number(g.data.highscore) || 0)}};",
-        "data.game.score of the game instance (dist/bundle.js:1 minified: state from x() `game:{score:0,...}`, drawn as score; reset() keeps the best in data.highscore), exposed where rt() creates it (`let i=new T(r)`)",
-        replace=(("let i=new T(r);", "let i=new T(r);globalThis.__ourBO=i;"),))
+        "const g = globalThis.__ourBO; if (!g || !g.game) return {state: 'loading', value: 0};"
+        f"return {{{_PLAY}, value: Math.max(Number(g.game.score) || 0, Number(g.highscore) || 0)}};",
+        "The shared state r in rt() retains the best score across resets. T handles audio.",
+        replace=(("let i=new T(r);", "let i=new T(r);globalThis.__ourBO=r;"),))
 _reader("boing_kat", "Platformer/boing_kat/js/game.js",
         "const t = game && game.scoreText ? String(game.scoreText.text) : '';"
         f"return /Score: \\d/.test(t) ? {{{_PLAY}, value: parseInt(t.replace(/\\D+/g, ''), 10) || 0}} : {{state: 'menu', value: 0}};",

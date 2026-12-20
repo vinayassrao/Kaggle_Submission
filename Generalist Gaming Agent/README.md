@@ -223,6 +223,7 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v31 | [Code](v31_dungeon.py) | Time one-button jumps from each visible room hint | Theos Escape 2m 3 / 3 | Not submitted |
 | v31b | [Code](v31b_vault.py) · [Notebook](notebooks/v31b_vault.ipynb) | Shorten the routes through the first ten rooms | Theos Escape 10m 10 / 10 | Not submitted |
 | v32 | [Code](v32_patrol.py) · [Notebook](notebooks/v32_patrol.ipynb) | Verify both movement arrows and walk a three-row patrol | Rogue Reversal 2m 1196 / 1196 and Rogue Reversal 10m 5996 / 5996 | Not submitted |
+| v33 | [Code](v33_paddles.py) · [Notebook](notebooks/v33_paddles.ipynb) | Project edge crossings and steer paired paddles away while boosting | Backout 2m 4158 / 1784 and Backout 10m 4158 / 6142 | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -646,3 +647,13 @@ V32 earned **5,996 / 5,996 steps** in ten minutes versus **143 / 143** for v31b.
 | v32_control_css_10m | 10 | 143 | 143 |
 | v32_patrol_css_2m | 2 | 1196 | 1196 |
 | v32_patrol_css_10m | 10 | 5996 | 5996 |
+
+## V33 — Backout
+
+V33 reached **4,158 / 6,142** at ten minutes versus **227 / 304** for v32. The same specialist reached **4,158 / 1,784** in two minutes. These are raw peaks with no normalized reference. All six tests used the corrected reader and software renderer. [Validated episodes](v33_results.csv)
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v33_control_10m | 10 | 227 | 304 |
+| v33_paddles_2m | 2 | 4158 | 1784 |
+| v33_paddles_10m | 10 | 4158 | 6142 |
