@@ -1107,3 +1107,43 @@ foreach ($minutes in 2,10) {
 ~~~
 
 Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.
+
+## V28 — Lost Parents
+
+> **Explain like I'm 5** — If a child says their dad has a red shirt and blue shorts, find all the blue shorts first. Then look above each pair for red.
+
+V28 opens the flat view. Each line of the bubble occupies 18 pixels vertically. A gap of more than four columns between ink positions separates words. Because the vocabulary and font are fixed, the width of each word in its sentence position identifies the desired features. A different font could break this shortcut. A color mask marks pixels in a chosen color range. Outlines around these pixels give possible shorts. Looking above and sideways handles standing and reclining people. The distance transform measures how far each pixel is from the edge, so the agent can click inside the patch. This reached **17 / 24** in two minutes.
+
+> **Explain like I'm 5** — Swimming trunks can look different through blue water. Look at where the person is standing before deciding what color you see.
+
+V28b moves the water boundary right to keep beachgoers near the shore in the search. For a shirtless target it accepts water-tinted colors in the sea. It gives a lower rank to a candidate wearing the wrong shirt. This combination gained **16 on A and 6 on B** at two minutes. An automatic skip after three mistakes gets more expensive each time, so a few wrong choices can use much of a round.
+
+> **Explain like I'm 5** — When the timer runs out and another round begins, keep the biggest number from a single round.
+
+The ten-minute comparison uses the highest number of parents found in one round. V27b reached **0 / 9** and the v28b notebook export reached **47 / 45**. Use the raw readings because the normalized score is unavailable. These two seeds test the current layout and do not measure performance on unseen games.
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v28_control_10m | 10 | 0 | 9 |
+| v28_beach_2m | 2 | 17 | 24 |
+| v28b_water_2m | 2 | 33 | 30 |
+| v28b_water_10m | 10 | 47 | 45 |
+
+![Lost Parents raw scores](images/v28.png)
+
+> **Explain like I'm 5** — Give each player the same amount of time on the same playground.
+
+Run from the competition folder after setup. Select fresh output folders for repeats. Change the agent filename to try earlier versions.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($minutes in 2,10) {
+    $out = "gga_eval/runs/check_v28_$minutes"
+    & $py gga_eval/run_suite.py --agent v28b_water.py --games lost_parents --seeds a,b --minutes $minutes --frames-every 1 --out $out
+    if ($LASTEXITCODE -ne 0) { break }
+    & $py gga_eval/gate.py run $out
+    if ($LASTEXITCODE -ne 0) { break }
+}
+~~~
+
+Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.

@@ -1,0 +1,9 @@
+run,agent,game,seed,minutes,status,steps,action_errors,raw_best,floor,reference,score,speed,wall_s,has_reader,asset_revision
+v28_control_10m,v27b_team,lost_parents,a,10.0,ok,2989,0,0,0,,,0.991,623.6,True,
+v28_control_10m,v27b_team,lost_parents,b,10.0,ok,2999,0,9,0,,,0.99,621.9,True,
+v28_beach_2m,v28_beach,lost_parents,a,2.0,ok,599,0,17,0,,,0.983,138.8,True,
+v28_beach_2m,v28_beach,lost_parents,b,2.0,ok,599,0,24,0,,,0.984,138.0,True,
+v28b_water_2m,v28b_water,lost_parents,a,2.0,ok,599,0,33,0,,,0.985,138.3,True,
+v28b_water_2m,v28b_water,lost_parents,b,2.0,ok,599,0,30,0,,,0.985,137.9,True,
+v28b_water_10m,v28b_water,lost_parents,a,10.0,ok,2999,0,47,0,,,0.984,625.7,True,
+v28b_water_10m,v28b_water,lost_parents,b,10.0,ok,2999,0,45,0,,,0.984,631.2,True,

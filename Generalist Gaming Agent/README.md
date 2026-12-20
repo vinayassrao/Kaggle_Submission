@@ -216,6 +216,8 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v26 | [Code](v26_chase.py) | Track the cat, cheese and dogs and predict two steering moves | Nine Lives 2m 22 / 19 and Nine Lives 10m 50 / 70 | Not submitted |
 | v27 | [Code](v27_shelves.py) | Read the moving shelf and plan five safe landings | Super Bunny 2m 13500 / 13500 and Super Bunny 10m 13500 / 13500 | Not submitted |
 | v27b | [Code](v27b_team.py) · [Notebook](notebooks/v27b_team.ipynb) | Combine the shelf planner with Nine Lives and v25f | Nine Lives 10m 50 / 70 and Super Bunny 10m 13500 / 13500 | Not submitted |
+| v28 | [Code](v28_beach.py) | Read word widths and match shorts, shirt and hair in the flat view | Lost Parents 2m 17 / 24 | Not submitted |
+| v28b | [Code](v28b_water.py) · [Notebook](notebooks/v28b_water.ipynb) | Adjust for underwater colors, beach position and conflicting clothing | Lost Parents 2m 33 / 30 and Lost Parents 10m 47 / 45 | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -589,3 +591,14 @@ Both seeds reached the completion screen and 13,500 points from a zero baseline.
 | v27_shelves_2m | 2 | 13500 | 13500 |
 | v27_shelves_10m | 10 | 13500 | 13500 |
 | v27b_team_10m | 10 | 13500 | 13500 |
+
+## V28 — Lost Parents
+
+Keep v28b. The exported notebook agent peaked at **47 / 45** parents found on seeds A / B in ten minutes, up from **0 / 9** for v27b. Both pairs passed the speed and action checks. These are local raw peaks within a round. There is no calibrated reference for this game. [Validated episodes](v28_results.csv)
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v28_control_10m | 10 | 0 | 9 |
+| v28_beach_2m | 2 | 17 | 24 |
+| v28b_water_2m | 2 | 33 | 30 |
+| v28b_water_10m | 10 | 47 | 45 |

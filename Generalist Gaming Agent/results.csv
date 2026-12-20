@@ -76,3 +76,5 @@ v25f,v25f_team.py,Combine v24b and v25e with the v23 fallback. Domination 10m 10
 v26,v26_chase.py,"Track the cat, cheese and dogs and predict two steering moves. Nine Lives 2m 22 / 19 and Nine Lives 10m 50 / 70",,,2026-12-20
 v27,v27_shelves.py,Read the moving shelf and plan five safe landings. Super Bunny 2m 13500 / 13500 and Super Bunny 10m 13500 / 13500,,,2026-12-20
 v27b,v27b_team.py,Combine the shelf planner with Nine Lives and v25f. Nine Lives 10m 50 / 70 and Super Bunny 10m 13500 / 13500,,,2026-12-20
+v28,v28_beach.py,"Read word widths and match shorts, shirt and hair in the flat view. Lost Parents 2m 17 / 24",,,2026-12-20
+v28b,v28b_water.py,"Adjust for underwater colors, beach position and conflicting clothing. Lost Parents 2m 33 / 30 and Lost Parents 10m 47 / 45",,,2026-12-20

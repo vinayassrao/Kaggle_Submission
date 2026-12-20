@@ -150,6 +150,16 @@ Press Space and measure the green shelf beneath the fish. Estimate elapsed movem
 
 [Paired episodes](v27_results.csv)
 
+### Lost Parents
+
+Keep v28b. The exported notebook agent peaked at **47 / 45** parents found on seeds A / B in ten minutes, up from **0 / 9** for v27b. Both pairs passed the speed and action checks. These are local raw peaks within a round. There is no calibrated reference for this game.
+
+Each child describes a parent. Start the round and switch to the flat overhead view. Use the printed widths of words in the speech bubble to read hair, shirt and shorts, including the reworded hint after a mistake. The matcher uses these three features, leaving the parent label out of the ranking. Start with shorts and check for a plausible head and torso above or to either side. Click inside the color patch, wait for the reply and avoid repeating a location for the same clue. Three misses force a skip. Successive skips cost more time, so early accuracy matters.
+
+At two minutes v28 scored **17 / 24**. Its water boundary cut into the sand, excluding some dressed figures, and its color filters missed swimmers. Moving the boundary to screen x=830, adding underwater colors and penalizing contradictory shirts helped v28b reach **33 / 30**. These changes were tested together. The short v28b traces had no explicit skip-button clicks, but forced waits still occurred. Overlapping bodies and similar clothing remain difficult. The reader assumes the current 1600 × 1000 layout and font. Other game briefs route to v27b.
+
+[Paired episodes](v28_results.csv)
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
@@ -173,7 +183,7 @@ Press Space and measure the green shelf beneath the fish. Estimate elapsed movem
 | Jam Off Line | 315 / 399 | 315 / 399 | scored / scored | See v16 above for the centred board and arrow steering. |
 | Junojs | 1895 / 1895 | 1895 / 1895 | scored / scored | Wait for the countdown and steer by angle around the centre, not pointer distance. |
 | Lazer Car | 300 / 353 | 300 / 353 | scored / scored | Estimate time to the next laser and send one direction change per crossing. |
-| Lost Parents | 1 / 4 | 4 / 4 | raw only / raw only | Read the requested features before matching people. Log ambiguous choices. |
+| Lost Parents | 1 / 4 | 4 / 4 | raw only / raw only | Keep v28b. Flat view and water-aware clothing matching reached 47 / 45 at ten minutes. |
 | Lovely Drive | 19 / 21 | 19 / 21 | scored / scored | Keep v19f. Use the nearby stripe and paired steering controls. |
 | Nine Lives | 0 / 0 | 0 / 0 | raw only / raw only | Use v26. Track eyes and cheese and project enemy motion. |
 | Off Line | 36 / 28 | 36 / 28 | scored / scored | See v14b above for the tested dodge and healing strategy. |
