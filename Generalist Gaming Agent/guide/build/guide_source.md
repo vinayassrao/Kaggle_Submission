@@ -1255,3 +1255,38 @@ foreach ($minutes in 2,10) {
 ~~~
 
 Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.
+
+## V32 — Rogue Reversal
+
+> **Explain like I'm 5** — The counter is a pedometer. Each trip down the hallway and back adds steps.
+
+V32 checks for two stacked arrowheads in each direction by comparing dark pixels at the tips and sides. Two backward taps leave the first dialogue area. Then the hero walks three rows down and three up. Each mouse press lasts one frame and the release lasts one frame. In a 20-frame second that permits ten steps. Repeating timed sequences reached **1,196 / 1,196** in two minutes and **5,996 / 5,996** in ten. The ten-minute control reached **143 / 143**. This measures walking, with no quest completion.
+
+> **Explain like I'm 5** — If the ruler ends at eight, two longer walks can both reach the end of the ruler.
+
+The proxy divides steps by eight and caps the result at one. Both agents scored 1.0. Keep the raw counts alongside it. Software compositing means Chromium uses the CPU to assemble this game's pictures. Use the included local launcher for these comparisons and check the speed gate before accepting results. The agent itself needs no special launcher for inference.
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v32_control_css_10m | 10 | 143 | 143 |
+| v32_patrol_css_2m | 2 | 1196 | 1196 |
+| v32_patrol_css_10m | 10 | 5996 | 5996 |
+
+![Rogue Reversal raw scores](images/v32.png)
+
+> **Explain like I'm 5** — Give each player the same amount of time on the same playground.
+
+Run from the competition folder after setup. Select fresh output folders for repeats. Change the agent filename to try earlier versions.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($minutes in 2,10) {
+    $out = "gga_eval/runs/check_v32_$minutes"
+    & $py gga_eval/run_css.py --agent v32_patrol.py --games rogue_reversal --seeds a,b --minutes $minutes --frames-every 1 --out $out
+    if ($LASTEXITCODE -ne 0) { break }
+    & $py gga_eval/gate.py run $out
+    if ($LASTEXITCODE -ne 0) { break }
+}
+~~~
+
+Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.

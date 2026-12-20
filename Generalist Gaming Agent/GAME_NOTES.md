@@ -192,6 +192,16 @@ Space starts a room. The hero runs automatically and jumps on ground or wall con
 
 [Paired episodes](v31_results.csv)
 
+### Rogue Reversal
+
+V32 earned **5,996 / 5,996 steps** in ten minutes versus **143 / 143** for v31b. Both policies scored 1.0 on the local proxy because it clips at eight steps. The patrol maximizes the visible step counter and leaves the first quest unfinished.
+
+The first button moves forward, the second backward. Check both dark double chevrons. Starting in row 1, walk back twice to row 3, then three steps each way between rows 3 and 6 to stay clear of the boundaries and avoid the bat dialogue. One frame down and one frame up gives ten steps per second after startup. The evaluator counts steps regardless of quest progress. No external controls are needed.
+
+All accepted comparisons use stylesheet-v2 and [software compositing](gga_eval/run_css.py) on this CSS game. The local launcher requests 1 ms Windows timer resolution temporarily and leaves input timing, the game clock and validation unchanged. The first control pair ran at 0.948×. An uncapped GPU presentation trial passed short patrol tests but its long controls hit the wall limit. Exclude both control pairs. The software controls passed at 0.950×. The notebook export ran at full speed on both seeds. Do not use this launcher for games requiring hardware WebGL.
+
+[Paired episodes](v32_results.csv)
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
@@ -226,7 +236,7 @@ Space starts a room. The hero runs automatically and jumps on ground or wall con
 | Ranger Down | 0 / 0 | 0 / 0 | scored / scored | Keep v20d. Verify tile shifts and seek edges with unseen neighbours. |
 | Reverse Ground Battle | 1000 / 1100 | 1000 / 1100 | scored / scored | Detect enemy colour and test switching ground before crossing its path. |
 | Roads | 898 / 916 | 898 / 916 | scored / scored | Keep v11. Detect the yellow button and move the road only when a red obstacle blocks the current height. |
-| Rogue Reversal | 29 / 29 | 29 / 29 | slow / slow | Check that action buttons render and produce room changes before optimizing choices. |
+| Rogue Reversal | 29 / 29 | 29 / 29 | slow / slow | V32 walked 5,996 steps on each seed. The proxy was already capped. Quests remain unfinished. |
 | Shapeblocks | 0 / 0 | 0 / 0 | raw only / raw only | Keep v22h. Match cell masks and allow three frames per drag. |
 | Sopwith Back | 200 / 0 | 200 / 0 | scored / slow | Compare starting in Cadet mode with the default. Stabilize heading before firing. |
 | Space Invaders Reimagined | 1 / 1 | 1 / 1 | raw only / raw only | V30 tied v29 at the ten-minute limit of wave 5 on both seeds using two actions. |

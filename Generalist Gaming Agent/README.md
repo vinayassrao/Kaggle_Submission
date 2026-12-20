@@ -222,6 +222,7 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v30 | [Code](v30_shelter.py) · [Notebook](notebooks/v30_shelter.ipynb) | Detect Start and move into submerged cover for the timed waves | Space Invaders Reimagined 10m 5 / 5 | Not submitted |
 | v31 | [Code](v31_dungeon.py) | Time one-button jumps from each visible room hint | Theos Escape 2m 3 / 3 | Not submitted |
 | v31b | [Code](v31b_vault.py) · [Notebook](notebooks/v31b_vault.ipynb) | Shorten the routes through the first ten rooms | Theos Escape 10m 10 / 10 | Not submitted |
+| v32 | [Code](v32_patrol.py) · [Notebook](notebooks/v32_patrol.ipynb) | Verify both movement arrows and walk a three-row patrol | Rogue Reversal 2m 1196 / 1196 and Rogue Reversal 10m 5996 / 5996 | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -635,3 +636,13 @@ In Theo’s Escape, the v31b notebook export reached **room index 10 / 10** vers
 | v31_control_fixed_10m | 10 | 1 | 1 |
 | v31_dungeon_2m | 2 | 3 | 3 |
 | v31b_vault_10m | 10 | 10 | 10 |
+
+## V32 — Rogue Reversal
+
+V32 earned **5,996 / 5,996 steps** in ten minutes versus **143 / 143** for v31b. Both policies scored 1.0 on the local proxy because it clips at eight steps. The patrol maximizes the visible step counter and leaves the first quest unfinished. [Validated episodes](v32_results.csv)
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v32_control_css_10m | 10 | 143 | 143 |
+| v32_patrol_css_2m | 2 | 1196 | 1196 |
+| v32_patrol_css_10m | 10 | 5996 | 5996 |
