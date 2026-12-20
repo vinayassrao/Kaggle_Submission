@@ -73,3 +73,6 @@ v25c,v25c_pennants.py,Search a taller strip for pink upgrade markers. The Rainbo
 v25d,v25d_combined.py,Combine v24b and v25c for saved-screen checks only. Saved observations only,,,2026-12-19
 v25e,v25e_colour.py,Read all three marker colours before buying. The Rainbow Is Right There 2m 42 / 41 and The Rainbow Is Right There 10m 5339 / 5284,,,2026-12-19
 v25f,v25f_team.py,Combine v24b and v25e with the v23 fallback. Domination 10m 100 / 100 and The Rainbow Is Right There 10m 5339 / 5284,,,2026-12-19
+v26,v26_chase.py,"Track the cat, cheese and dogs and predict two steering moves. Nine Lives 2m 22 / 19 and Nine Lives 10m 50 / 70",,,2026-12-20
+v27,v27_shelves.py,Read the moving shelf and plan five safe landings. Super Bunny 2m 13500 / 13500 and Super Bunny 10m 13500 / 13500,,,2026-12-20
+v27b,v27b_team.py,Combine the shelf planner with Nine Lives and v25f. Nine Lives 10m 50 / 70 and Super Bunny 10m 13500 / 13500,,,2026-12-20

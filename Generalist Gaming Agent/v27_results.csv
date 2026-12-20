@@ -1,0 +1,9 @@
+run,agent,game,seed,minutes,status,steps,action_errors,raw_best,floor,reference,score,speed,wall_s,has_reader,asset_revision
+v27_control_10m,v25f_team,super_bunny,a,10.0,ok,2988,0,0,,,,0.988,624.3,True,
+v27_control_10m,v25f_team,super_bunny,b,10.0,ok,2999,0,0,,,,0.992,621.1,True,
+v27_shelves_2m,v27_shelves,super_bunny,a,2.0,ok,599,0,13500,,,,0.997,137.2,True,
+v27_shelves_2m,v27_shelves,super_bunny,b,2.0,ok,599,0,13500,,,,0.997,136.8,True,
+v27_shelves_10m,v27_shelves,super_bunny,a,10.0,ok,2999,0,13500,,,,0.999,617.3,True,
+v27_shelves_10m,v27_shelves,super_bunny,b,10.0,ok,2999,0,13500,,,,0.999,617.0,True,
+v27b_team_10m,v27b_team,super_bunny,a,10.0,ok,2999,0,13500,,,,0.999,617.5,True,
+v27b_team_10m,v27b_team,super_bunny,b,10.0,ok,2999,0,13500,,,,0.999,617.1,True,

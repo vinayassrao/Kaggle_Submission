@@ -134,6 +134,22 @@ Buy Sparkle (S) for more value per coin and Mane (M) for faster arrivals. Follow
 
 [Paired episodes](v25_results.csv)
 
+### Nine Lives
+
+V26 reached 50 / 70 at ten minutes against 0 / 1 for v25f. The peaks occurred at 234.2 and 353.2 seconds. Dense groups of dogs can still end a run. Scores are local raw cheese counts.
+
+Press Space on the menu. Resize the top 900 pixels of the 1600-wide screenshot to 960 by 540. Find green eyes, yellow cheese and dogs using red bodies and white eyes. Project observed motion through the input delay. Compare 81 paths over eight then sixteen frames, aiming within 24 pixels of the cheese. Penalize near misses below 57 pixels, especially below 37. Replan at the next observation.
+
+[Paired episodes](v26_results.csv)
+
+### Super Bunny
+
+Both seeds reached the completion screen and 13,500 points from a zero baseline. The practice build starts on the last stage. Both showed the same shelf timing, so these results establish repeatability on that layout only.
+
+Press Space and measure the green shelf beneath the fish. Estimate elapsed movement from its height. Search safe landing times for five hops, including the four-frame delay, ten-frame jump and forty-frame eating animation. The observed phase was four on both seeds and the calculated landing ticks were 21, 59, 96, 177 and 255. The score first appeared at 14.2 seconds in the short tests. It commits to the sequence once and cannot retry a missed jump. Revisit the stage geometry if the viewport or opening level changes.
+
+[Paired episodes](v27_results.csv)
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
@@ -159,7 +175,7 @@ Buy Sparkle (S) for more value per coin and Mane (M) for faster arrivals. Follow
 | Lazer Car | 300 / 353 | 300 / 353 | scored / scored | Estimate time to the next laser and send one direction change per crossing. |
 | Lost Parents | 1 / 4 | 4 / 4 | raw only / raw only | Read the requested features before matching people. Log ambiguous choices. |
 | Lovely Drive | 19 / 21 | 19 / 21 | scored / scored | Keep v19f. Use the nearby stripe and paired steering controls. |
-| Nine Lives | 0 / 0 | 0 / 0 | raw only / raw only | Detect the cat, cheese and danger. Prefer the nearest reachable safe item. |
+| Nine Lives | 0 / 0 | 0 / 0 | raw only / raw only | Use v26. Track eyes and cheese and project enemy motion. |
 | Off Line | 36 / 28 | 36 / 28 | scored / scored | See v14b above for the tested dodge and healing strategy. |
 | Petty Kingdoms | 10 / 6 | 10 / 6 | scored / scored | Preserve the initial player configuration. Compare territory after starting and after recruitment. |
 | Protect The Base | 0 / 0 | 0 / 0 | raw only / raw only | Time the last hit by watching health change and staying in range. |
@@ -174,7 +190,7 @@ Buy Sparkle (S) for more value per coin and Mane (M) for faster arrivals. Follow
 | Space Invaders Reimagined | 1 / 1 | 1 / 1 | raw only / raw only | Wait until Start enables. Aim and move independently while tracking incoming fire. |
 | Star Crasher | 0 / 0 | 0 / 0 | slow / slow | Measure whether short thrust pulses improve lane control. |
 | Stay Off The Line | 667 / 395 | 253 / 360 | scored / scored | Keep v18b. Release before tapping and avoid heads and trails. |
-| Super Bunny | 0 / 0 | 0 / 0 | raw only / raw only | Track facing direction. Allow a turn before expecting a hop. |
+| Super Bunny | 0 / 0 | 0 / 0 | raw only / raw only | Use v27. Measure the moving green shelf before jumping. |
 | Super Section | 1652 / 2302 | 1652 / 2302 | scored / scored | Wait for the Space prompt. Keep Space available for restarts and test shield purchases separately. |
 | Terraform | 78 / 67 | 80 / 32 | scored / scored | Wait through the intro. Match the next falling element to a tile using the shortest rotation. |
 | Theos Escape | 0 / 0 | 0 / 0 | raw only / raw only | Distinguish interaction prompts from jump opportunities before tapping. |

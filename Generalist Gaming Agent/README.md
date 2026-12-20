@@ -213,6 +213,9 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v25d | [Code](v25d_combined.py) · [Notebook](notebooks/v25d_combined.ipynb) | Combine v24b and v25c for saved-screen checks only | Saved observations only | Not submitted |
 | v25e | [Code](v25e_colour.py) | Read all three marker colours before buying | The Rainbow Is Right There 2m 42 / 41 and The Rainbow Is Right There 10m 5339 / 5284 | Not submitted |
 | v25f | [Code](v25f_team.py) · [Notebook](notebooks/v25f_team.ipynb) | Combine v24b and v25e with the v23 fallback | Domination 10m 100 / 100 and The Rainbow Is Right There 10m 5339 / 5284 | Not submitted |
+| v26 | [Code](v26_chase.py) | Track the cat, cheese and dogs and predict two steering moves | Nine Lives 2m 22 / 19 and Nine Lives 10m 50 / 70 | Not submitted |
+| v27 | [Code](v27_shelves.py) | Read the moving shelf and plan five safe landings | Super Bunny 2m 13500 / 13500 and Super Bunny 10m 13500 / 13500 | Not submitted |
+| v27b | [Code](v27b_team.py) · [Notebook](notebooks/v27b_team.ipynb) | Combine the shelf planner with Nine Lives and v25f | Nine Lives 10m 50 / 70 and Super Bunny 10m 13500 / 13500 | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -564,3 +567,25 @@ The local reader counts all gold collected, including spent coins. V23 collected
 | v25f_team_10m | 10 | 5339 | 5284 |
 
 Use [v25f_team](notebooks/v25f_team.ipynb) for the combined agent. The local wrapper uses multiple inheritance and the notebook stacks the same policies in order. Both v25d and v25f matched their components on 80 saved observations each across four games. Only v25f ran live as a combined agent. Neither practice game has a calibrated local reference.
+
+## V26 — Nine Lives
+
+V26 reached 50 / 70 at ten minutes against 0 / 1 for v25f. The peaks occurred at 234.2 and 353.2 seconds. Dense groups of dogs can still end a run. Scores are local raw cheese counts. [Validated episodes](v26_results.csv)
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v26_control_10m | 10 | 0 | 1 |
+| v26_chase_2m | 2 | 22 | 19 |
+| v26_chase_10m | 10 | 50 | 70 |
+| v26_team_repeat_10m | 10 | 50 | 70 |
+
+## V27 — Super Bunny
+
+Both seeds reached the completion screen and 13,500 points from a zero baseline. The practice build starts on the last stage. Both showed the same shelf timing, so these results establish repeatability on that layout only. [Validated episodes](v27_results.csv)
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v27_control_10m | 10 | 0 | 0 |
+| v27_shelves_2m | 2 | 13500 | 13500 |
+| v27_shelves_10m | 10 | 13500 | 13500 |
+| v27b_team_10m | 10 | 13500 | 13500 |

@@ -1035,3 +1035,75 @@ foreach ($minutes in 2,10) {
 ~~~
 
 Check for zero action errors and speeds of at least 0.95. Keep holdout games untouched.
+
+## V26 — Nine Lives
+
+> **Explain like I'm 5** — Look for the cat’s eyes and the cheese. Check where the dogs are going before you run.
+
+Colour masks keep pixels in a chosen range. Matching two green eyes helps distinguish the cat from isolated green objects. Compare the dogs’ current positions with the last screen to estimate their speed.
+
+> **Explain like I'm 5** — Try two moves in your head and take the safest first step.
+
+With nine steering choices twice, there are 81 possible paths. Score each by distance to cheese and predicted distance from dogs. Only commit to the first direction before checking again. The two-minute peaks were 22 / 19. Over ten minutes they reached 50 / 70 from the old 0 / 1. Fast-moving packs still cause restarts. Test whether more safety margin helps in crowds.
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v26_control_10m | 10 | 0 | 1 |
+| v26_chase_2m | 2 | 22 | 19 |
+| v26_chase_10m | 10 | 50 | 70 |
+| v26_team_repeat_10m | 10 | 50 | 70 |
+
+![Nine Lives raw scores](images/v26.png)
+
+> **Explain like I'm 5** — Give each player the same amount of time on the same playground.
+
+Run from the competition folder after setup. Select fresh output folders for repeats. Change the agent filename to try earlier versions.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($minutes in 2,10) {
+    $out = "gga_eval/runs/check_v26_$minutes"
+    & $py gga_eval/run_suite.py --agent v27b_team.py --games nine_lives --seeds a,b --minutes $minutes --frames-every 1 --out $out
+    if ($LASTEXITCODE -ne 0) { break }
+    & $py gga_eval/gate.py run $out
+    if ($LASTEXITCODE -ne 0) { break }
+}
+~~~
+
+Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.
+
+## V27 — Super Bunny
+
+> **Explain like I'm 5** — Wait for the moving step to come to you before you jump.
+
+The green shelf moves two arena pixels per frame. Its vertical position gives the phase, meaning where the platform is in its repeating motion. The policy uses measured practice-stage spacing and speeds.
+
+> **Explain like I'm 5** — Check that the next jump will still work after you finish eating.
+
+A recursive search tries a landing, then looks for a valid continuation. It backs up when a later jump fails. Reserve ten frames in the air and forty for eating. Both seeds scored 13,500 in two and ten minutes, up from zero. The v27b notebook combines both routes. A different starting stage would require new measurements.
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v27_control_10m | 10 | 0 | 0 |
+| v27_shelves_2m | 2 | 13500 | 13500 |
+| v27_shelves_10m | 10 | 13500 | 13500 |
+| v27b_team_10m | 10 | 13500 | 13500 |
+
+![Super Bunny raw scores](images/v27.png)
+
+> **Explain like I'm 5** — Give each player the same amount of time on the same playground.
+
+Run from the competition folder after setup. Select fresh output folders for repeats. Change the agent filename to try earlier versions.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($minutes in 2,10) {
+    $out = "gga_eval/runs/check_v27_$minutes"
+    & $py gga_eval/run_suite.py --agent v27b_team.py --games super_bunny --seeds a,b --minutes $minutes --frames-every 1 --out $out
+    if ($LASTEXITCODE -ne 0) { break }
+    & $py gga_eval/gate.py run $out
+    if ($LASTEXITCODE -ne 0) { break }
+}
+~~~
+
+Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.

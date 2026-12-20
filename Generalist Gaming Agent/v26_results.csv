@@ -1,0 +1,9 @@
+run,agent,game,seed,minutes,status,steps,action_errors,raw_best,floor,reference,score,speed,wall_s,has_reader,asset_revision
+v26_control_10m,v25f_team,nine_lives,a,10.0,ok,2999,0,0,0.0,,,0.999,618.4,True,
+v26_control_10m,v25f_team,nine_lives,b,10.0,ok,2999,0,1,0.0,,,1.0,616.3,True,
+v26_chase_2m,v26_chase,nine_lives,a,2.0,ok,599,0,22,0.0,,,0.998,136.9,True,
+v26_chase_2m,v26_chase,nine_lives,b,2.0,ok,599,0,19,0.0,,,0.998,136.3,True,
+v26_chase_10m,v26_chase,nine_lives,a,10.0,ok,2999,0,50,0.0,,,1.0,616.6,True,
+v26_chase_10m,v26_chase,nine_lives,b,10.0,ok,2999,0,70,0.0,,,1.0,616.2,True,
+v26_team_repeat_10m,v27b_team,nine_lives,a,10.0,ok,2999,0,50,0.0,,,1.0,617.3,True,
+v26_team_repeat_10m,v27b_team,nine_lives,b,10.0,ok,2999,0,70,0.0,,,1.0,616.3,True,
