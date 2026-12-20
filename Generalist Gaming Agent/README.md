@@ -220,6 +220,8 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v28b | [Code](v28b_water.py) · [Notebook](notebooks/v28b_water.ipynb) | Adjust for underwater colors, beach position and conflicting clothing | Lost Parents 2m 33 / 30 and Lost Parents 10m 47 / 45 | Not submitted |
 | v29 | [Code](v29_intercept.py) · [Notebook](notebooks/v29_intercept.ipynb) | Push the attacker off the wall, intercept successive waves and guard the spawn lane | Protect the Base 2m 54 / 54 and Protect the Base 10m 294 / 294 | Not submitted |
 | v30 | [Code](v30_shelter.py) · [Notebook](notebooks/v30_shelter.ipynb) | Detect Start and move into submerged cover for the timed waves | Space Invaders Reimagined 10m 5 / 5 | Not submitted |
+| v31 | [Code](v31_dungeon.py) | Time one-button jumps from each visible room hint | Theos Escape 2m 3 / 3 | Not submitted |
+| v31b | [Code](v31b_vault.py) · [Notebook](notebooks/v31b_vault.ipynb) | Shorten the routes through the first ten rooms | Theos Escape 10m 10 / 10 | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -623,3 +625,13 @@ V30 tied v29 at **wave 5 / 5** in ten minutes. The first readings of wave 5 came
 |---|---:|---:|---:|
 | v30_control_10m | 10 | 5 | 5 |
 | v30_shelter_10m | 10 | 5 | 5 |
+
+## V31 — Theos Escape
+
+In Theo’s Escape, the v31b notebook export reached **room index 10 / 10** versus **1 / 1** for v30 in ten minutes. V31 reached **3 / 3** in two minutes. Each result is a raw zero-based room index. The final room is index 19. [Validated episodes](v31_results.csv)
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v31_control_fixed_10m | 10 | 1 | 1 |
+| v31_dungeon_2m | 2 | 3 | 3 |
+| v31b_vault_10m | 10 | 10 | 10 |

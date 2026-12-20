@@ -182,6 +182,16 @@ Find the pale enabled button inside the loading panel and click it. Confirm it d
 
 [Paired episodes](v30_results.csv)
 
+### Theos Escape
+
+In Theo’s Escape, the v31b notebook export reached **room index 10 / 10** versus **1 / 1** for v30 in ten minutes. V31 reached **3 / 3** in two minutes. Each result is a raw zero-based room index. The final room is index 19.
+
+The opening room visibly changed while the old reader still reported zero. The controller is scoped inside onload, so the old global lookup found the canvas. The local evaluator now observes the room index saved on each transition. The original control run was interrupted and excluded. Historical zeros in the inventory are unreliable. Both accepted controls and both candidates used the corrected reader. No game asset changed.
+
+Space starts a room. The hero runs automatically and jumps on ground or wall contact. Wall jumps reverse direction. For practice, we searched possible jump times offline against the local game physics, comparing routes by duration and testing their key and door contacts. The agent uses the gray hint panel to synchronize a sequence of taps. A changed panel selects the next route. The notebook has no access to the evaluation reader. Both long traces reached index 10 at 556.2 seconds after ten traversal sequences. The policy stops there. It depends on the fixed practice rooms, prompt layout and 20 fps input timing, and a missed jump can derail the sequence.
+
+[Paired episodes](v31_results.csv)
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
@@ -225,5 +235,5 @@ Find the pale enabled button inside the loading panel and click it. Confirm it d
 | Super Bunny | 0 / 0 | 0 / 0 | raw only / raw only | Use v27. Measure the moving green shelf before jumping. |
 | Super Section | 1652 / 2302 | 1652 / 2302 | scored / scored | Wait for the Space prompt. Keep Space available for restarts and test shield purchases separately. |
 | Terraform | 78 / 67 | 80 / 32 | scored / scored | Wait through the intro. Match the next falling element to a tile using the shortest rotation. |
-| Theos Escape | 0 / 0 | 0 / 0 | raw only / raw only | Distinguish interaction prompts from jump opportunities before tapping. |
+| Theos Escape | 0 / 0 | 0 / 0 | raw only / raw only | Historical zeros used a faulty reader. Corrected v30 reached 1 / 1, v31b 10 / 10 in ten minutes. |
 | Tir | 1 / 1 | 1 / 1 | scored / scored | Keep v21d. Resume thrust after each scan and stop when the sky clears. |

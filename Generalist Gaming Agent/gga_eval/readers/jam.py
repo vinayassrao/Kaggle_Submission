@@ -1,8 +1,8 @@
 """Score readers for the 54 js13k jam games of the community test set
 (Kaggle dataset alexchilton/gga-open-jam-games-test-set, tools/extra_games.py, 2026-11-26).
 
-The reader bodies below are copied from that file unchanged (its README: "Our files ... are free to use
-and change"); only the helper differs: paths are relative to our asset root (data/), the jam copy of
+The readers below are adapted from that file (its README: "Our files ... are free to use
+and change"). Theo's Escape reads the saved room index. Paths are relative to our asset root (data/), the jam copy of
 off_line is registered as jam_off_line, and each hooked file is pinned to the sha256 recorded in PINS
 when this module was generated (theirs recomputed the hash from the file at import, which pins nothing).
 """
@@ -111,8 +111,10 @@ _reader("glitch_blob", "Platformer/glitch_blob/js/game.js",
         f"return {{{_PLAY}, value: Number(points) || 0}};",
         "top-level `points` of js/game.js:16 (the game's own currency, starts at 130, shown at :67)")
 _reader("theos_escape", "Platformer/theos_escape/script.js",
-        f"return {{{_PLAY}, value: Number(game.index) || 0}};",
-        "DEFINED from state: room reached = `game.index` (script.js, `var game = new Game(...)`; Game.prototype.load reads this.index); the game has no score")
+        "const saved = JSON.parse(localStorage.getItem('theos') || '{}');"
+        f"return {{{_PLAY}, value: Number(saved.index) || 0}};",
+        "Room reached, saved by Game.prototype.next after each transition. "
+        "The controller is local to onload and window.game refers to a canvas.")
 _reader("domination", "Strategy/domination/docs/domination.32fceb40.js",
         "const e = document.getElementById('s1');"
         f"return e ? {{{_PLAY}, value: parseInt(e.textContent, 10) || 0}} : {{state: 'loading', value: 0}};",

@@ -1,0 +1,7 @@
+run,agent,game,seed,minutes,status,steps,action_errors,raw_best,floor,reference,score,speed,wall_s,has_reader,asset_revision
+v31_control_fixed_10m,v30_shelter,theos_escape,a,10.0,ok,2999,0,1,0.0,,,1.0,617.2,True,
+v31_control_fixed_10m,v30_shelter,theos_escape,b,10.0,ok,2999,0,1,0.0,,,1.0,616.4,True,
+v31_dungeon_2m,v31_dungeon,theos_escape,a,2.0,ok,599,0,3,0.0,,,1.0,137.3,True,
+v31_dungeon_2m,v31_dungeon,theos_escape,b,2.0,ok,599,0,3,0.0,,,1.0,136.5,True,
+v31b_vault_10m,v31b_vault,theos_escape,a,10.0,ok,2999,0,10,0.0,,,1.0,617.5,True,
+v31b_vault_10m,v31b_vault,theos_escape,b,10.0,ok,2999,0,10,0.0,,,1.0,617.0,True,

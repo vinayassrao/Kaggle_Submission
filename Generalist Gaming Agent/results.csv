@@ -80,3 +80,5 @@ v28,v28_beach.py,"Read word widths and match shorts, shirt and hair in the flat 
 v28b,v28b_water.py,"Adjust for underwater colors, beach position and conflicting clothing. Lost Parents 2m 33 / 30 and Lost Parents 10m 47 / 45",,,2026-12-20
 v29,v29_intercept.py,"Push the attacker off the wall, intercept successive waves and guard the spawn lane. Protect the Base 2m 54 / 54 and Protect the Base 10m 294 / 294",,,2026-12-20
 v30,v30_shelter.py,Detect Start and move into submerged cover for the timed waves. Space Invaders Reimagined 10m 5 / 5,,,2026-12-21
+v31,v31_dungeon.py,Time one-button jumps from each visible room hint. Theos Escape 2m 3 / 3,,,2026-12-21
+v31b,v31b_vault.py,Shorten the routes through the first ten rooms. Theos Escape 10m 10 / 10,,,2026-12-21

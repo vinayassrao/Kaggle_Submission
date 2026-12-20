@@ -1220,3 +1220,38 @@ foreach ($minutes in 10) {
 ~~~
 
 Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.
+
+## V31 — Theos Escape
+
+> **Explain like I'm 5** — Watch the door and make sure the counter changes when the player goes through it.
+
+The old reader looked at a canvas. It missed progress because the game controller lives inside a function. The local evaluator now reads the saved room number separately from the agent. Room numbers begin at zero. On that same measurement v30 reached 1 / 1 in ten minutes.
+
+> **Explain like I'm 5** — Imagine a runner who turns around when they jump off a wall. Clap exactly when they touch it.
+
+A jump is a one-frame Space press followed by a release. Offline route search tries jumping and waiting at possible contacts, keeping paths that reach the key and exit. Each list records the jump times in frames since the start tap. The gray hint panel marks the next start. V31 reached 3 / 3 at two minutes. V31b uses shorter routes, reaching index 3 at 99.2 seconds versus 102.2 for v31 and index 10 at 556.2 seconds. That is nine rooms beyond the v30 ten-minute control on each seed. Timing is specific to this practice layout. The agent has no further route from index 10.
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v31_control_fixed_10m | 10 | 1 | 1 |
+| v31_dungeon_2m | 2 | 3 | 3 |
+| v31b_vault_10m | 10 | 10 | 10 |
+
+![Theos Escape raw scores](images/v31.png)
+
+> **Explain like I'm 5** — Give each player the same amount of time on the same playground.
+
+Run from the competition folder after setup. Select fresh output folders for repeats. Change the agent filename to try earlier versions.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($minutes in 2,10) {
+    $out = "gga_eval/runs/check_v31_$minutes"
+    & $py gga_eval/run_suite.py --agent v31b_vault.py --games theos_escape --seeds a,b --minutes $minutes --frames-every 1 --out $out
+    if ($LASTEXITCODE -ne 0) { break }
+    & $py gga_eval/gate.py run $out
+    if ($LASTEXITCODE -ne 0) { break }
+}
+~~~
+
+Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.
