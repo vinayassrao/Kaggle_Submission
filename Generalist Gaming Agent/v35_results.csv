@@ -1,0 +1,7 @@
+run,agent,game,seed,minutes,status,steps,action_errors,raw_best,floor,reference,score,speed,wall_s,has_reader,asset_revision
+v35b_edge_2m,v35b_edge,dodge_that_shit,a,2.0,ok,599,0,13.9,,,,0.986,140.5,True,
+v35b_edge_2m,v35b_edge,dodge_that_shit,b,2.0,ok,599,0,61.8,,,,0.998,140.1,True,
+v35c_retry_2m,v35c_retry,dodge_that_shit,a,2.0,ok,599,0,63.9,,,,0.995,139.5,True,
+v35c_retry_2m,v35c_retry,dodge_that_shit,b,2.0,ok,599,0,61.8,,,,0.997,140.5,True,
+v35d_release_10m,v35d_release,dodge_that_shit,a,10.0,ok,2999,0,64,,,,0.995,622.0,True,
+v35d_release_10m,v35d_release,dodge_that_shit,b,10.0,ok,2999,0,99.3,,,,0.995,623.0,True,

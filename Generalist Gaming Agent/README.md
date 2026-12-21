@@ -227,6 +227,10 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v34 | [Code](v34_mine.py) | Prioritize green bot blocks | Cavebots 2m HUD span 118.8 / 118.8 s (unscored) | Not submitted |
 | v34b | [Code](v34b_power.py) | Build the generator early | Cavebots 2m HUD span 118.8 / 118.8 s (unscored) | Not submitted |
 | v34c | [Code](v34c_defend.py) · [Notebook](notebooks/v34c_defend.ipynb) | Mine iron for defenses and retreat the Core | Cavebots 10m HUD span 598.8 / 598.8 s (unscored) | Not submitted |
+| v35 | [Code](v35_dodge.py) | Track falling silhouettes and plan reachable gaps | No accepted pair | Not submitted |
+| v35b | [Code](v35b_edge.py) | Use color contrast for player position and favor the right edge | Dodge That Shit 2m 13.9 / 61.8 | Not submitted |
+| v35c | [Code](v35c_retry.py) · [Notebook](notebooks/v35c_retry.ipynb) | Alternate edges and clearance on retries | Dodge That Shit 2m 63.9 / 61.8 | Not submitted |
+| v35d | [Code](v35d_release.py) · [Notebook](notebooks/v35d_release.ipynb) | Release stalled movement after a reload | Dodge That Shit 10m 64 / 99.3 | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -671,3 +675,13 @@ Both v34c notebook runs showed a living Core at the last sampled frame, 599.6 se
 | v34_mine_2m | 2 | 118.8 | 118.8 |
 | v34b_power_2m | 2 | 118.8 | 118.8 |
 | v34c_defend_10m | 10 | 598.8 | 598.8 |
+
+## V35 — Dodge That Shit
+
+The v35d notebook export survived **64.0 / 99.3 seconds** at best in ten minutes. Both runs passed at 0.995× with zero action errors. The v34c control failed the speed gate at 0.915 / 0.901. There is no valid ten-minute control comparison or normalized reference. [Validated episodes](v35_results.csv)
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v35b_edge_2m | 2 | 13.9 | 61.8 |
+| v35c_retry_2m | 2 | 63.9 | 61.8 |
+| v35d_release_10m | 10 | 64 | 99.3 |

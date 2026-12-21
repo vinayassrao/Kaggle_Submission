@@ -222,6 +222,16 @@ The timed opening depends on the starting layout and camera. The screen policy c
 
 [Paired episodes](v34_results.csv)
 
+### Dodge That Shit
+
+The v35d notebook export survived **64.0 / 99.3 seconds** at best in ten minutes. Both runs passed at 0.995× with zero action errors. The v34c control failed the speed gate at 0.915 / 0.901. There is no valid ten-minute control comparison or normalized reference.
+
+Learn a silhouette from a single falling object, then match it across two pictures to separate overlapping threats. Measure their vertical speeds, forecast when their boxes overlap the player row and plan a reachable left, right or stationary move. A gray background confused the v35 player mask. V35b used red minus blue contrast and a half-pixel grid. It kept repeating one failure on A. V35c switched sides and clearance on restarts, lifting A from 13.9 to 63.9 seconds in two minutes with B unchanged at 61.8.
+
+A hit reloads the game. In the v35c long B trace, dozens of consecutive right commands left the player at the center. V35d explicitly released keys after two stalled observations and narrowed the clearance options. The release fired five times on B. Avoid treating any individual adjustment as the sole cause. The control, v35 short and v35c long pairs failed validation on at least one seed and are excluded from the table. The table uses the software renderer. Other briefs go to v34c.
+
+[Paired episodes](v35_results.csv)
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
@@ -234,7 +244,7 @@ The timed opening depends on the starting layout and camera. The screen policy c
 | Bridge The Gap | 0 / 2 | 26 / 45 | scored / scored | Keep v10b. Aim for the marker from the facing edge and measure growth during the hold. |
 | Captain Katamov | 100 / 1300 | 100 / 1100 | slow / slow | Wait through the title delay. Detect between-level prompts before pressing another key. |
 | Cavebots | – / – | – / – | no reading / no reading | V34c Core still visible at 599.6 s on both seeds. Visual check only. |
-| Dodge That Shit | 5.7 / 5.6 | 5.6 / 5.6 | slow / slow | Project falling objects to the player row and pick a reachable safe interval. |
+| Dodge That Shit | 5.7 / 5.6 | 5.6 / 5.6 | slow / slow | V35d survived 64.0 / 99.3 seconds. Prior control too slow. |
 | Domination | 0 / 0 | 0 / 0 | raw only / raw only | Use v24b for cooperative P1 coverage. Use v24 for balanced play. |
 | Falling Down | 7 / 8 | 7 / 8 | scored / scored | Click to launch, steer every frame and keep the crossing target through scroll. See v15e above. |
 | Far From Ground Control | 606 / 697 | 662 / 1306 | slow / slow | Detect Start, then track gaps in the incoming stream before steering. |

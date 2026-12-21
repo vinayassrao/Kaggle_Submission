@@ -1361,3 +1361,42 @@ foreach ($minutes in 2,10) {
 ~~~
 
 The standard gate excludes these runs because the host reader is missing. Use gga_eval/cavebots_spans.py on the recorded folders listed in the table, or update its folder list for new tests. The control used a 0.2-second capture request. Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.
+
+## V35 — Dodge That Shit
+
+> **Explain like I'm 5** — Look at two pictures to see which objects are falling fastest. Choose a gap you can reach before they land.
+
+V35 used template matching, which finds copies of a small shape in a larger picture. This separates overlapping objects. It confused gray background pixels with the player. Seed B failed the playback check. V35b required more red than blue in the player region and reached **13.9 / 61.8** in two minutes.
+
+> **Explain like I'm 5** — Imagine drawing all the safe paths on graph paper and tracing back from the safest finishing point.
+
+Dynamic programming assigns a cost to every position and future frame. Danger near a falling object costs more than moving. One frame allows 4.5 pixels of movement, represented by nine half-pixel cells. The first four frames are already committed. V35c looked ahead 38 frames and varied the preferred edge after a reset. The new peaks were **63.9 / 61.8** in two minutes, a gain of 50 seconds on A.
+
+> **Explain like I'm 5** — If a restarted game ignores a held key, let go and try again.
+
+V35c’s ten-minute B trace showed a stuck player and slow playback. V35d releases the arrow when the player stays still at spawn despite repeated movement commands. Both ten-minute tests passed with **64.0 / 99.3** seconds. Use the best single life. The prior long control also failed playback, so a matched long gain is unknown.
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v35b_edge_2m | 2 | 13.9 | 61.8 |
+| v35c_retry_2m | 2 | 63.9 | 61.8 |
+| v35d_release_10m | 10 | 64 | 99.3 |
+
+![Dodge That Shit raw scores](images/v35.png)
+
+> **Explain like I'm 5** — Give each player the same amount of time on the same playground.
+
+Run from the competition folder after setup. Select fresh output folders for repeats. Change the agent filename to try earlier versions.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+foreach ($minutes in 2,10) {
+    $out = "gga_eval/runs/check_v35_$minutes"
+    & $py gga_eval/run_css.py --agent v35d_release.py --games dodge_that_shit --seeds a,b --minutes $minutes --frames-every 1 --out $out
+    if ($LASTEXITCODE -ne 0) { break }
+    & $py gga_eval/gate.py run $out
+    if ($LASTEXITCODE -ne 0) { break }
+}
+~~~
+
+Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.
