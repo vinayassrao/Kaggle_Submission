@@ -239,6 +239,9 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v36f | [Code](v36f_pulse.py) · [Notebook](notebooks/v36f_pulse.ipynb) | Pulse the first bomb for two frames on late stages | No accepted pair | Not submitted |
 | v36g | [Code](v36g_recover.py) · [Notebook](notebooks/v36g_recover.ipynb) | Recover from hidden prompts and let the loss panel settle | Captain Katamov 2m 8900 / 6000 | Not submitted |
 | v36h | [Code](v36h_bend.py) · [Notebook](notebooks/v36h_bend.ipynb) | Turn back at the last bend to avoid the first virus spawn | Captain Katamov 10m 8900 / 8900 | Not submitted |
+| v36i | [Code](v36i_corridor.py) · [Notebook](notebooks/v36i_corridor.ipynb) | Cut both user groups on level two and trap two possible spawns on level five | Captain Katamov 2m 6000 / 6000 | Not submitted |
+| v36j | [Code](v36j_finish.py) · [Notebook](notebooks/v36j_finish.ipynb) | Hold the victory screen after checking the banner and trailing zeros | Captain Katamov 10m 13000 / 13000 | Not submitted |
+| v36k | [Code](v36k_perfect.py) · [Notebook](notebooks/v36k_perfect.ipynb) | Verify the thousands digit before holding the perfect finish | Captain Katamov 2m 6000 / 6000 and Captain Katamov 10m 13000 / 13000 | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -696,9 +699,21 @@ The v35d notebook export survived **64.0 / 99.3 seconds** at best in ten minutes
 
 ## V36 — Captain Katamov
 
-Keep v36h for Captain Katamov. The notebook export reached 8,900 / 8,900 at ten minutes with no action errors and playback at 0.962× / 0.959×. Both seeds cleared four levels. Level five remains unsolved. The only accepted two-minute pair is v36g at 8,900 / 6,000. These are raw episode peaks from different policies. The control failed the speed check, so there is no validated improvement estimate. [Validated episodes](v36_results.csv)
+The original v36 series selected v36h, since superseded by v36k. The notebook export reached 8,900 / 8,900 at ten minutes with no action errors and playback at 0.962× / 0.959×. Both seeds cleared four levels. That version stopped at level five. The only accepted two-minute pair is v36g at 8,900 / 6,000. These are raw episode peaks from different policies. The control failed the speed check, so there is no validated improvement estimate. [Validated episodes](v36_results.csv)
 
 | Run | Minutes | A | B |
 |---|---:|---:|---:|
 | v36g_recover_2m | 2 | 8900 | 6000 |
 | v36h_bend_10m | 10 | 8900 | 8900 |
+
+## V36i–k — Captain Katamov
+
+Use v36k for Captain Katamov. Both ten-minute notebook runs cleared all five levels and ended at the maximum 13,000 points, up 4,100 per seed from v36h. Seed A first showed 13,000 at 196.2 s and B at 341.2 s. The victory detector confirmed the end screen at 200.4 s and 345.0 s. Playback was 0.982× / 0.971× with zero action errors. The two-minute peaks were 6,000 each, so short episodes missed both wins. [Validated episodes](v36i_results.csv)
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v36h_bend_10m | 10 | 8900 | 8900 |
+| v36i_corridor_2m | 2 | 6000 | 6000 |
+| v36j_finish_10m | 10 | 13000 | 13000 |
+| v36k_perfect_2m | 2 | 6000 | 6000 |
+| v36k_perfect_10m | 10 | 13000 | 13000 |

@@ -234,7 +234,7 @@ A hit reloads the game. In the v35c long B trace, dozens of consecutive right co
 
 ### Captain Katamov
 
-Keep v36h for Captain Katamov. The notebook export reached 8,900 / 8,900 at ten minutes with no action errors and playback at 0.962× / 0.959×. Both seeds cleared four levels. Level five remains unsolved. The only accepted two-minute pair is v36g at 8,900 / 6,000. These are raw episode peaks from different policies. The control failed the speed check, so there is no validated improvement estimate.
+The original v36 series selected v36h, since superseded by v36k. The notebook export reached 8,900 / 8,900 at ten minutes with no action errors and playback at 0.962× / 0.959×. Both seeds cleared four levels. That version stopped at level five. The only accepted two-minute pair is v36g at 8,900 / 6,000. These are raw episode peaks from different policies. The control failed the speed check, so there is no validated improvement estimate.
 
 Read the brief, then detect the heading and the short centered completion prompt on a quarter-size grayscale image. Only this route expects the 1600 × 1000 view. Sequence durations are in 20 Hz frames. The camera follows the ship. Hold Space to drop charges at tile centers. Double back on the central path, turn right and escape. On level two, teleport as controls unlock and reverse below the server. On horizontal lanes, mine both exits but leave the server available until a virus appears. Later stages delay that maneuver by one second per stage. The spawn server varies, so a sound route can still lose.
 
@@ -246,6 +246,22 @@ v36g had a valid short pair, but the ten-minute A runs were too slow (0.941×, 0
 
 [Paired episodes](v36_results.csv)
 
+#### Five-level finish (v36i–k)
+
+Use v36k for Captain Katamov. Both ten-minute notebook runs cleared all five levels and ended at the maximum 13,000 points, up 4,100 per seed from v36h. Seed A first showed 13,000 at 196.2 s and B at 341.2 s. The victory detector confirmed the end screen at 200.4 s and 345.0 s. Playback was 0.982× / 0.971× with zero action errors. The two-minute peaks were 6,000 each, so short episodes missed both wins.
+
+A perfect level awards 100 points per disconnected user, 200 more per offline user at completion and a 500-point clean bonus. The five maps have 2, 5, 8, 8 and 12 users. With no infections, cumulative scores are 1,100 → 3,100 → 6,000 → 8,900 → 13,000. The last screen showed 12 offline and zero infected on both seeds.
+
+v36i keeps the first bend and the middle routes from v36h. On the second map, turn back over the bridge to the lower pair, teleport facing north and mine the three upper junctions. This avoids relying on the virus spawning at one particular server. On the last map, disable a central server, teleport east and place charges on either side of the long upper lane. Two possible spawn sites are trapped in the same section. The last cut lands just after the virus appears. A different spawn can still cost an attempt.
+
+v36i could restart after a win. v36j checks the victory banner, field widths and zero digits before holding the end screen. v36k also checks the shape of the thousands digit so a lower score ending in three zeros cannot pass that test. The detector uses the 1600 × 1000 screen and the English prompt layout. A hidden alert can cause a speculative advance, as on A at 108 s. The confirmation check rejected that attempt and play resumed. The policy reads no private game state.
+
+The ten-minute comparison uses the previous validated specialist v36h on the same seeds. These are local raw scores on two DEV seeds. There is no calibrated normalized reference, and results on other seeds or display layouts are unverified.
+
+The old v35d control, v36i ten-minute pair and v36j two-minute pair each missed the 0.95× playback requirement on at least one seed through three attempts. They are excluded. v36j and v36k tied at 13,000 on both accepted long runs. The reason for choosing v36k is its stricter finish check.
+
+[Paired episodes](v36i_results.csv)
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
@@ -256,7 +272,7 @@ v36g had a valid short pair, but the ten-minute A runs were too slow (0.941×, 0
 | Blarglike | 3 / 3 | 3 / 3 | scored / scored | Release after each tile. Track failed moves to avoid spending battery on walls. |
 | Boing Kat | 178 / 178 | 178 / 178 | scored / scored | Time Space from the distance to the next edge and the automatic forward speed. |
 | Bridge The Gap | 0 / 2 | 26 / 45 | scored / scored | Keep v10b. Aim for the marker from the facing edge and measure growth during the hold. |
-| Captain Katamov | 100 / 1300 | 100 / 1100 | slow / slow | Keep v36h. Four levels cleared, 8,900 / 8,900 at ten minutes. |
+| Captain Katamov | 100 / 1300 | 100 / 1100 | slow / slow | Use v36k. All five maps cleared, 13,000 / 13,000 at ten minutes. |
 | Cavebots | – / – | – / – | no reading / no reading | V34c Core still visible at 599.6 s on both seeds. Visual check only. |
 | Dodge That Shit | 5.7 / 5.6 | 5.6 / 5.6 | slow / slow | V35d survived 64.0 / 99.3 seconds. Prior control too slow. |
 | Domination | 0 / 0 | 0 / 0 | raw only / raw only | Use v24b for cooperative P1 coverage. Use v24 for balanced play. |

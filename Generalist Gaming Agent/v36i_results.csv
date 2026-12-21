@@ -1,0 +1,11 @@
+run,agent,game,seed,minutes,status,steps,action_errors,raw_best,floor,reference,score,speed,wall_s,has_reader,asset_revision
+v36h_bend_10m,v36h_bend,captain_katamov,a,10.0,ok,2999,0,8900,0,,,0.962,640.0,True,
+v36h_bend_10m,v36h_bend,captain_katamov,b,10.0,ok,2999,0,8900,0,,,0.959,641.8,True,
+v36i_corridor_2m,v36i_corridor,captain_katamov,a,2.0,ok,599,0,6000,0,,,0.952,143.8,True,
+v36i_corridor_2m,v36i_corridor,captain_katamov,b,2.0,ok,599,0,6000,0,,,0.954,142.5,True,
+v36j_finish_10m,v36j_finish,captain_katamov,a,10.0,ok,2999,0,13000,0,,,0.984,627.6,True,
+v36j_finish_10m,v36j_finish,captain_katamov,b,10.0,ok,2999,0,13000,0,,,0.975,631.7,True,
+v36k_perfect_2m,v36k_perfect,captain_katamov,a,2.0,ok,599,0,6000,0,,,0.952,143.7,True,
+v36k_perfect_2m,v36k_perfect,captain_katamov,b,2.0,ok,599,0,6000,0,,,0.951,143.0,True,
+v36k_perfect_10m,v36k_perfect,captain_katamov,a,10.0,ok,2999,0,13000,0,,,0.982,629.5,True,
+v36k_perfect_10m,v36k_perfect,captain_katamov,b,10.0,ok,2999,0,13000,0,,,0.971,635.2,True,

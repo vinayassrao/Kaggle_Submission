@@ -99,3 +99,6 @@ v36e,v36e_cross.py,Shorten the approach to avoid mining the server. No accepted 
 v36f,v36f_pulse.py,Pulse the first bomb for two frames on late stages. No accepted pair,,,2026-12-21
 v36g,v36g_recover.py,Recover from hidden prompts and let the loss panel settle. Captain Katamov 2m 8900 / 6000,,,2026-12-21
 v36h,v36h_bend.py,Turn back at the last bend to avoid the first virus spawn. Captain Katamov 10m 8900 / 8900,,,2026-12-21
+v36i,v36i_corridor.py,Cut both user groups on level two and trap two possible spawns on level five. Captain Katamov 2m 6000 / 6000,,,2026-12-21
+v36j,v36j_finish.py,Hold the victory screen after checking the banner and trailing zeros. Captain Katamov 10m 13000 / 13000,,,2026-12-21
+v36k,v36k_perfect.py,Verify the thousands digit before holding the perfect finish. Captain Katamov 2m 6000 / 6000 and Captain Katamov 10m 13000 / 13000,,,2026-12-21

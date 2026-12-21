@@ -1448,3 +1448,56 @@ foreach ($minutes in 2,10) {
 ~~~
 
 Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.
+
+## V36i–k — Captain Katamov
+
+> **Explain like I'm 5** — If the bug can start in two places, close both ends of the hallway they share.
+
+v36i keeps the first bend and the middle routes from v36h. On the second map, turn back over the bridge to the lower pair, teleport facing north and mine the three upper junctions. This avoids relying on the virus spawning at one particular server. On the last map, disable a central server, teleport east and place charges on either side of the long upper lane. Two possible spawn sites are trapped in the same section. The last cut lands just after the virus appears. A different spawn can still cost an attempt.
+
+> **Explain like I'm 5** — A scoreboard can show a big number for a moment and then reset. Read the winner sign and check the whole score before putting the controls down.
+
+v36i could restart after a win. v36j checks the victory banner, field widths and zero digits before holding the end screen. v36k also checks the shape of the thousands digit so a lower score ending in three zeros cannot pass that test. The detector uses the 1600 × 1000 screen and the English prompt layout. A hidden alert can cause a speculative advance, as on A at 108 s. The confirmation check rejected that attempt and play resumed. The policy reads no private game state.
+
+> **Explain like I'm 5** — A race that ends after two minutes cannot tell us who crosses the finish line in minute six.
+
+Use v36k for Captain Katamov. Both ten-minute notebook runs cleared all five levels and ended at the maximum 13,000 points, up 4,100 per seed from v36h. Seed A first showed 13,000 at 196.2 s and B at 341.2 s. The victory detector confirmed the end screen at 200.4 s and 345.0 s. Playback was 0.982× / 0.971× with zero action errors. The two-minute peaks were 6,000 each, so short episodes missed both wins.
+
+A perfect level awards 100 points per disconnected user, 200 more per offline user at completion and a 500-point clean bonus. The five maps have 2, 5, 8, 8 and 12 users. With no infections, cumulative scores are 1,100 → 3,100 → 6,000 → 8,900 → 13,000. The last screen showed 12 offline and zero infected on both seeds.
+
+Replay uses the Windows laptop with psutil, six selected logical processors, above-normal priority, a 1 ms timer request and Chromium rendering flags. Adapt the CPU list on other machines. Start from the competition folder. The ten-minute command exports the agent from the notebook. Preserve the logs and screenshots locally. After a successful pair, run the included checker with Python assertions enabled. It substitutes individual digits in memory to make sure the agent rejects 10,000, 11,000 and 12,000.
+
+The old v35d control, v36i ten-minute pair and v36j two-minute pair each missed the 0.95× playback requirement on at least one seed through three attempts. They are excluded. v36j and v36k tied at 13,000 on both accepted long runs. The reason for choosing v36k is its stricter finish check.
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v36h_bend_10m | 10 | 8900 | 8900 |
+| v36i_corridor_2m | 2 | 6000 | 6000 |
+| v36j_finish_10m | 10 | 13000 | 13000 |
+| v36k_perfect_2m | 2 | 6000 | 6000 |
+| v36k_perfect_10m | 10 | 13000 | 13000 |
+
+![Captain Katamov raw scores](images/v36i.png)
+
+> **Explain like I'm 5** — Give each player the same amount of time on the same playground.
+
+Run from the competition folder after setup. Select fresh output folders for repeats. Change the agent filename to try earlier versions.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+$agent = 'v36k_perfect.py'
+foreach ($minutes in 2,10) {
+    $out = "gga_eval/runs/check_v36i_$minutes"
+    if ($minutes -eq 10) {
+        $agent = "$out-export.py"
+        & $py -c "import sys,json,pathlib; nb=json.loads(pathlib.Path('notebooks/v36k_perfect.ipynb').read_text(encoding='utf8'));pathlib.Path(sys.argv[1]).write_text(''.join(nb['cells'][2]['source'][1:]),encoding='utf8')" $agent
+        if ($LASTEXITCODE -ne 0) { break }
+    }
+    & $py -u -c "import sys,ctypes,psutil;p=psutil.Process();p.cpu_affinity([0,2,4,6,8,10]);p.nice(psutil.ABOVE_NORMAL_PRIORITY_CLASS);sys.path.insert(0,'gga_eval');import run_suite;from gga import browser;ctypes.windll.winmm.timeBeginPeriod(1);browser.CHROMIUM_ARGS.extend('--enable-gpu-rasterization --enable-zero-copy --disable-accelerated-2d-canvas --disable-gpu-vsync --disable-background-timer-throttling --disable-renderer-backgrounding --disable-backgrounding-occluded-windows'.split());run_suite.main()" --agent $agent --games captain_katamov --seeds a,b --minutes $minutes --frames-every 1 --out $out
+    if ($LASTEXITCODE -ne 0) { break }
+    & $py gga_eval/gate.py run $out
+    if ($LASTEXITCODE -ne 0) { break }
+}
+~~~
+
+Verify the saved ten-minute run with `& $py gga_eval/check_katamov.py gga_eval/runs/check_v36i_10`. Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.
