@@ -232,6 +232,20 @@ A hit reloads the game. In the v35c long B trace, dozens of consecutive right co
 
 [Paired episodes](v35_results.csv)
 
+### Captain Katamov
+
+Keep v36h for Captain Katamov. The notebook export reached 8,900 / 8,900 at ten minutes with no action errors and playback at 0.962× / 0.959×. Both seeds cleared four levels. Level five remains unsolved. The only accepted two-minute pair is v36g at 8,900 / 6,000. These are raw episode peaks from different policies. The control failed the speed check, so there is no validated improvement estimate.
+
+Read the brief, then detect the heading and the short centered completion prompt on a quarter-size grayscale image. Only this route expects the 1600 × 1000 view. Sequence durations are in 20 Hz frames. The camera follows the ship. Hold Space to drop charges at tile centers. Double back on the central path, turn right and escape. On level two, teleport as controls unlock and reverse below the server. On horizontal lanes, mine both exits but leave the server available until a virus appears. Later stages delay that maneuver by one second per stage. The spawn server varies, so a sound route can still lose.
+
+The v35d control had no accepted pair. A reached 1,100 and all three B attempts fell below 0.95×. No calibrated reference or matched gain is claimed. v36 was an offline draft. In slow two-minute diagnostics, v36b reached 3,100 / 3,100 and v36c–e reached 6,000 / 6,000. The five-frame first press in v36e still planted on the server. A two-frame pulse in v36f left it intact and produced 8,900 / 6,000. At ten minutes v36f reached 8,900 on each seed, but B ran at 0.947×. These incomplete or slow pairs are excluded.
+
+In the v36f A trace a transient alert replaced the level-complete prompt after the 114 s attempt. The HUD showed two offline and 1,100 points but no new sequence followed. v36g tries the next route after 12 s without a prompt and lets a loss panel settle for 2.5 s. Recovery is a guess. A visible loss resets the route. The policy uses screen prompts and elapsed time, with no score reader or game internals at runtime.
+
+v36g had a valid short pair, but the ten-minute A runs were too slow (0.941×, 0.943×, 0.947×). The first route often ended in a collision on the right server. v36h adds a six-frame left turn at frame 50 to double back at the bend. Its short pair scored 6,000 each but B ran at 0.949× on all three attempts. At ten minutes the 41 / 36 stage-one starts led to 41 / 36 stage-two sequences. A first recorded 8,900 at 436.2 s and B at 516.2 s. Both kept issuing sequences through 595.8 s. The next opportunity is the fifth stage, where the first virus has more possible spawn points.
+
+[Paired episodes](v36_results.csv)
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
@@ -242,7 +256,7 @@ A hit reloads the game. In the v35c long B trace, dozens of consecutive right co
 | Blarglike | 3 / 3 | 3 / 3 | scored / scored | Release after each tile. Track failed moves to avoid spending battery on walls. |
 | Boing Kat | 178 / 178 | 178 / 178 | scored / scored | Time Space from the distance to the next edge and the automatic forward speed. |
 | Bridge The Gap | 0 / 2 | 26 / 45 | scored / scored | Keep v10b. Aim for the marker from the facing edge and measure growth during the hold. |
-| Captain Katamov | 100 / 1300 | 100 / 1100 | slow / slow | Wait through the title delay. Detect between-level prompts before pressing another key. |
+| Captain Katamov | 100 / 1300 | 100 / 1100 | slow / slow | Keep v36h. Four levels cleared, 8,900 / 8,900 at ten minutes. |
 | Cavebots | – / – | – / – | no reading / no reading | V34c Core still visible at 599.6 s on both seeds. Visual check only. |
 | Dodge That Shit | 5.7 / 5.6 | 5.6 / 5.6 | slow / slow | V35d survived 64.0 / 99.3 seconds. Prior control too slow. |
 | Domination | 0 / 0 | 0 / 0 | raw only / raw only | Use v24b for cooperative P1 coverage. Use v24 for balanced play. |

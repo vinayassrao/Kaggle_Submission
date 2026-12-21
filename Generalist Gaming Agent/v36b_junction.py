@@ -1,0 +1,62 @@
+"""Recognize restart prompts and cut junctions before the virus spreads."""
+import cv2
+import numpy as np
+from gga.protocol import Action
+from v35d_release import Agent as SurveyBase
+
+
+def kat_prompt(jpeg):
+    im = cv2.imdecode(np.frombuffer(jpeg, np.uint8), cv2.IMREAD_REDUCED_GRAYSCALE_4)
+    if im is None or im.shape != (250, 400):
+        return None
+    white = im > 165
+    # Require a lower prompt and a heading, ignoring brief centered alerts.
+    if white[134:186, 104:297].sum() < 100 or white[90:130, 104:297].sum() < 130:
+        return None
+    # The completion panel has a short centered last line and four rows above.
+    line = white[150:161, 104:297]
+    return bool(line.sum() > 100 and line[:, :57].sum() < 8
+                and white[90:130, 104:297].sum() > 445)
+
+
+class Agent(SurveyBase):
+    def reset_game(self, info):
+        super().reset_game(info)
+        self.kat_since = None
+        self.kat_due = self.kat_level = self.kat_tries = 0
+
+    def step(self, obs, tools):
+        info = obs.info or {}
+        if not ("cut infected users" in info.get("description", "").lower()
+                and "teleport" in info.get("controls", "").lower()):
+            return super().step(obs, tools)
+        t = obs.elapsed_s
+        if t <= self.last_elapsed:
+            self.reset_game(info)
+        self.last_elapsed = t
+        if t < self.kat_due:
+            return Action("skip")
+        cleared = kat_prompt(obs.image)
+        if cleared is None:
+            self.kat_since = None
+            return Action("skip")
+        if self.kat_since is None:
+            self.kat_since = t
+        if t - self.kat_since < .85:
+            return Action("skip")
+        self.kat_level = self.kat_level + 1 if cleared and self.kat_level else 1
+        self.kat_due, self.kat_since = t + 2, None
+        if self.kat_level == 1:
+            # Double back on the spine, then leave before the tiles disappear.
+            route = [(31, "Space ArrowDown"), (5, "Space ArrowRight")]
+        else:
+            # Teleport to the right, mine below the server and turn back.
+            # Leave the server intact and cut the top row on the way out.
+            self.kat_tries += 1
+            route = [(7, "Space"), (6, "Enter"), (6, "Space ArrowUp"),
+                     (8, ""), (24, "Space")]
+        steps = [{"keys": keys.split(), "duration_frames": duration}
+                 for duration, keys in route]
+        steps.append({"keys": [], "duration_frames": 0})
+        return Action("sequence", {"steps": steps},
+                      {"event": "cut", "level": self.kat_level, "advanced": self.kat_tries})

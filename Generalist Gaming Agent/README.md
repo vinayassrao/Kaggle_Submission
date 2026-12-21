@@ -231,6 +231,14 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v35b | [Code](v35b_edge.py) | Use color contrast for player position and favor the right edge | Dodge That Shit 2m 13.9 / 61.8 | Not submitted |
 | v35c | [Code](v35c_retry.py) · [Notebook](notebooks/v35c_retry.ipynb) | Alternate edges and clearance on retries | Dodge That Shit 2m 63.9 / 61.8 | Not submitted |
 | v35d | [Code](v35d_release.py) · [Notebook](notebooks/v35d_release.ipynb) | Release stalled movement after a reload | Dodge That Shit 10m 64 / 99.3 | Not submitted |
+| v36 | [Code](v36_cut.py) | Draft prompted cuts and delayed teleport, inspected offline only | No accepted pair | Not submitted |
+| v36b | [Code](v36b_junction.py) | Teleport as soon as controls unlock and reverse below the right server | No accepted pair | Not submitted |
+| v36c | [Code](v36c_lane.py) | Bracket the horizontal server on the third stage | No accepted pair | Not submitted |
+| v36d | [Code](v36d_wave.py) | Postpone later teleports to match the first wave | No accepted pair | Not submitted |
+| v36e | [Code](v36e_cross.py) | Shorten the approach to avoid mining the server | No accepted pair | Not submitted |
+| v36f | [Code](v36f_pulse.py) · [Notebook](notebooks/v36f_pulse.ipynb) | Pulse the first bomb for two frames on late stages | No accepted pair | Not submitted |
+| v36g | [Code](v36g_recover.py) · [Notebook](notebooks/v36g_recover.ipynb) | Recover from hidden prompts and let the loss panel settle | Captain Katamov 2m 8900 / 6000 | Not submitted |
+| v36h | [Code](v36h_bend.py) · [Notebook](notebooks/v36h_bend.ipynb) | Turn back at the last bend to avoid the first virus spawn | Captain Katamov 10m 8900 / 8900 | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -685,3 +693,12 @@ The v35d notebook export survived **64.0 / 99.3 seconds** at best in ten minutes
 | v35b_edge_2m | 2 | 13.9 | 61.8 |
 | v35c_retry_2m | 2 | 63.9 | 61.8 |
 | v35d_release_10m | 10 | 64 | 99.3 |
+
+## V36 — Captain Katamov
+
+Keep v36h for Captain Katamov. The notebook export reached 8,900 / 8,900 at ten minutes with no action errors and playback at 0.962× / 0.959×. Both seeds cleared four levels. Level five remains unsolved. The only accepted two-minute pair is v36g at 8,900 / 6,000. These are raw episode peaks from different policies. The control failed the speed check, so there is no validated improvement estimate. [Validated episodes](v36_results.csv)
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v36g_recover_2m | 2 | 8900 | 6000 |
+| v36h_bend_10m | 10 | 8900 | 8900 |

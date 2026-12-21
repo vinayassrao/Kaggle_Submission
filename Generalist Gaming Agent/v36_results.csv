@@ -1,0 +1,5 @@
+run,agent,game,seed,minutes,status,steps,action_errors,raw_best,floor,reference,score,speed,wall_s,has_reader,asset_revision
+v36g_recover_2m,v36g_recover,captain_katamov,a,2.0,ok,599,0,8900,0,,,0.952,144.1,True,
+v36g_recover_2m,v36g_recover,captain_katamov,b,2.0,ok,599,0,6000,0,,,0.953,142.5,True,
+v36h_bend_10m,v36h_bend,captain_katamov,a,10.0,ok,2999,0,8900,0,,,0.962,640.0,True,
+v36h_bend_10m,v36h_bend,captain_katamov,b,10.0,ok,2999,0,8900,0,,,0.959,641.8,True,

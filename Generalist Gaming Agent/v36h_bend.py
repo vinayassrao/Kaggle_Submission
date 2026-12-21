@@ -1,0 +1,86 @@
+"""Recognize restart prompts and cut junctions before the virus spreads."""
+import cv2
+import numpy as np
+from gga.protocol import Action
+from v35d_release import Agent as SurveyBase
+
+
+def kat_prompt(jpeg):
+    im = cv2.imdecode(np.frombuffer(jpeg, np.uint8), cv2.IMREAD_REDUCED_GRAYSCALE_4)
+    if im is None or im.shape != (250, 400):
+        return None
+    white = im > 165
+    # Require a lower prompt and a heading, ignoring brief centered alerts.
+    if white[134:186, 104:297].sum() < 100 or white[90:130, 104:297].sum() < 130:
+        return None
+    # The completion panel has a short centered last line and four rows above.
+    line = white[150:161, 104:297]
+    return bool(line.sum() > 100 and line[:, :57].sum() < 8
+                and white[90:130, 104:297].sum() > 445)
+
+
+class Agent(SurveyBase):
+    def reset_game(self, info):
+        super().reset_game(info)
+        self.kat_since = None
+        self.kat_due = self.kat_level = 0
+
+    def step(self, obs, tools):
+        info = obs.info or {}
+        if not ("cut infected users" in info.get("description", "").lower()
+                and "teleport" in info.get("controls", "").lower()):
+            return super().step(obs, tools)
+        t = obs.elapsed_s
+        if t <= self.last_elapsed:
+            self.reset_game(info)
+        self.last_elapsed = t
+        if t < self.kat_due:
+            return Action("skip")
+        cleared = kat_prompt(obs.image)
+        # A transient alert can overwrite the completion prompt permanently.
+        # After 12 seconds without a prompt, try the next route once. A loss
+        # panel will resynchronize us if the level estimate was wrong.
+        recover = cleared is None and self.kat_level > 0 and t >= self.kat_due + 9
+        if recover:
+            cleared = True
+        else:
+            if cleared is None:
+                self.kat_since = None
+                return Action("skip")
+            if self.kat_since is None:
+                self.kat_since = t
+            # Allow the full loss animation to settle before a fresh attempt.
+            settle = 2.5 if self.kat_level and not cleared else .85
+            if t - self.kat_since < settle:
+                return Action("skip")
+        self.kat_level = self.kat_level + 1 if cleared and self.kat_level else 1
+        self.kat_due, self.kat_since = t + 3, None
+        if self.kat_level == 1:
+            # Double back on the spine, then leave before the tiles disappear.
+            # Reverse at the last bend so neither spawn can hit the ship.
+            route = [(31, "Space ArrowDown"), (5, "Space ArrowRight"),
+                     (14, ""), (6, "ArrowLeft")]
+        elif self.kat_level >= 3:
+            # On the horizontal server lane, turn right at the first cut.
+            # Let the ship cross the server without planting on it.
+            # Later waves arrive one second later per stage. Keep one exit
+            # open until the wave appears, then let the second charge go off.
+            delay = 20 * (min(self.kat_level, 5) - 3)
+            route = [(7, "Space")]
+            if delay:
+                route.append((delay + 3, "ArrowLeft"))
+            # After the initial half-second control lock, Enter takes effect
+            # immediately. Shorten the first hold so we don't mine the server.
+            route.extend([(4 if delay else 6, "Enter ArrowLeft"),
+                          (2 if delay else 6, "Space ArrowRight"),
+                          (12 if delay else 8, ""), (18, "Space ArrowRight")])
+        else:
+            # Teleport to the right, mine below the server and turn back.
+            # Leave the server intact and cut the top row on the way out.
+            route = [(7, "Space"), (6, "Enter"), (6, "Space ArrowUp"),
+                     (8, ""), (24, "Space")]
+        steps = [{"keys": keys.split(), "duration_frames": duration}
+                 for duration, keys in route]
+        steps.append({"keys": [], "duration_frames": 0})
+        return Action("sequence", {"steps": steps},
+                      {"event": "recover" if recover else "cut", "level": self.kat_level})

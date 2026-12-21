@@ -91,3 +91,11 @@ v35,v35_dodge.py,Track falling silhouettes and plan reachable gaps. No accepted 
 v35b,v35b_edge.py,Use color contrast for player position and favor the right edge. Dodge That Shit 2m 13.9 / 61.8,,,2026-12-21
 v35c,v35c_retry.py,Alternate edges and clearance on retries. Dodge That Shit 2m 63.9 / 61.8,,,2026-12-21
 v35d,v35d_release.py,Release stalled movement after a reload. Dodge That Shit 10m 64 / 99.3,,,2026-12-21
+v36,v36_cut.py,"Draft prompted cuts and delayed teleport, inspected offline only. No accepted pair",,,2026-12-21
+v36b,v36b_junction.py,Teleport as soon as controls unlock and reverse below the right server. No accepted pair,,,2026-12-21
+v36c,v36c_lane.py,Bracket the horizontal server on the third stage. No accepted pair,,,2026-12-21
+v36d,v36d_wave.py,Postpone later teleports to match the first wave. No accepted pair,,,2026-12-21
+v36e,v36e_cross.py,Shorten the approach to avoid mining the server. No accepted pair,,,2026-12-21
+v36f,v36f_pulse.py,Pulse the first bomb for two frames on late stages. No accepted pair,,,2026-12-21
+v36g,v36g_recover.py,Recover from hidden prompts and let the loss panel settle. Captain Katamov 2m 8900 / 6000,,,2026-12-21
+v36h,v36h_bend.py,Turn back at the last bend to avoid the first virus spawn. Captain Katamov 10m 8900 / 8900,,,2026-12-21

@@ -1400,3 +1400,51 @@ foreach ($minutes in 2,10) {
 ~~~
 
 Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.
+
+## V36 — Captain Katamov
+
+> **Explain like I'm 5** — Imagine a bug on a train track. Remove the tracks on both sides of the bug before it can reach any houses. Leave yourself a way out.
+
+Read the brief, then detect the heading and the short centered completion prompt on a quarter-size grayscale image. Only this route expects the 1600 × 1000 view. Sequence durations are in 20 Hz frames. The camera follows the ship. Hold Space to drop charges at tile centers. Double back on the central path, turn right and escape. On level two, teleport as controls unlock and reverse below the server. On horizontal lanes, mine both exits but leave the server available until a virus appears. Later stages delay that maneuver by one second per stage. The spawn server varies, so a sound route can still lose.
+
+> **Explain like I'm 5** — A sign can disappear before you read it. Try the next move if the game stays quiet for too long.
+
+In the v36f A trace a transient alert replaced the level-complete prompt after the 114 s attempt. The HUD showed two offline and 1,100 points but no new sequence followed. v36g tries the next route after 12 s without a prompt and lets a loss panel settle for 2.5 s. Recovery is a guess. A visible loss resets the route. The policy uses screen prompts and elapsed time, with no score reader or game internals at runtime.
+
+> **Explain like I'm 5** — A slow clock can give a player extra thinking time. Check the clock on both games before counting their points.
+
+The v35d control had no accepted pair. A reached 1,100 and all three B attempts fell below 0.95×. No calibrated reference or matched gain is claimed. v36 was an offline draft. In slow two-minute diagnostics, v36b reached 3,100 / 3,100 and v36c–e reached 6,000 / 6,000. The five-frame first press in v36e still planted on the server. A two-frame pulse in v36f left it intact and produced 8,900 / 6,000. At ten minutes v36f reached 8,900 on each seed, but B ran at 0.947×. These incomplete or slow pairs are excluded.
+
+v36g had a valid short pair, but the ten-minute A runs were too slow (0.941×, 0.943×, 0.947×). The first route often ended in a collision on the right server. v36h adds a six-frame left turn at frame 50 to double back at the bend. Its short pair scored 6,000 each but B ran at 0.949× on all three attempts. At ten minutes the 41 / 36 stage-one starts led to 41 / 36 stage-two sequences. A first recorded 8,900 at 436.2 s and B at 516.2 s. Both kept issuing sequences through 595.8 s. The next opportunity is the fifth stage, where the first virus has more possible spawn points.
+
+The chart shows only passing pairs, with a different version in each panel. The command below uses the Windows laptop's CPU selection, above-normal process priority, 1 ms timer request and Chromium rendering options. It needs psutil and logical processors 0, 2, 4, 6, 8 and 10. Adapt the CPU list for another machine. The 10-minute command extracts the notebook agent into the ignored runs folder.
+
+| Run | Minutes | A | B |
+|---|---:|---:|---:|
+| v36g_recover_2m | 2 | 8900 | 6000 |
+| v36h_bend_10m | 10 | 8900 | 8900 |
+
+![Captain Katamov raw scores](images/v36.png)
+
+> **Explain like I'm 5** — Give each player the same amount of time on the same playground.
+
+Run from the competition folder after setup. Select fresh output folders for repeats. Change the agent filename to try earlier versions.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+$agent = 'v36g_recover.py'
+foreach ($minutes in 2,10) {
+    $out = "gga_eval/runs/check_v36_$minutes"
+    if ($minutes -eq 10) {
+        $agent = "$out-export.py"
+        & $py -c "import sys,json,pathlib; nb=json.loads(pathlib.Path('notebooks/v36h_bend.ipynb').read_text(encoding='utf8'));pathlib.Path(sys.argv[1]).write_text(''.join(nb['cells'][2]['source'][1:]),encoding='utf8')" $agent
+        if ($LASTEXITCODE -ne 0) { break }
+    }
+    & $py -u -c "import sys,ctypes,psutil;p=psutil.Process();p.cpu_affinity([0,2,4,6,8,10]);p.nice(psutil.ABOVE_NORMAL_PRIORITY_CLASS);sys.path.insert(0,'gga_eval');import run_suite;from gga import browser;ctypes.windll.winmm.timeBeginPeriod(1);browser.CHROMIUM_ARGS.extend('--enable-gpu-rasterization --enable-zero-copy --disable-accelerated-2d-canvas --disable-gpu-vsync --disable-background-timer-throttling --disable-renderer-backgrounding --disable-backgrounding-occluded-windows'.split());run_suite.main()" --agent $agent --games captain_katamov --seeds a,b --minutes $minutes --frames-every 1 --out $out
+    if ($LASTEXITCODE -ne 0) { break }
+    & $py gga_eval/gate.py run $out
+    if ($LASTEXITCODE -ne 0) { break }
+}
+~~~
+
+Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.
