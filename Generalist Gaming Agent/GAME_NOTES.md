@@ -319,3 +319,16 @@ The route uses the description and controls and preserves the v36k fallback. It 
 | Terraform | 78 / 67 | 80 / 32 | scored / scored | Wait through the intro. Match the next falling element to a tile using the shortest rotation. |
 | Theos Escape | 0 / 0 | 0 / 0 | raw only / raw only | Historical zeros used a faulty reader. Corrected v30 reached 1 / 1, v31b 10 / 10 in ten minutes. |
 | Tir | 1 / 1 | 1 / 1 | scored / scored | Keep v21d. Resume thrust after each scan and stop when the sky clears. |
+
+### Backspace Figadore follow-up
+
+Both two-minute trials used the notebook exports, seed A then B. Each pair ran twice. The table records the retries. The first speeds were 0.889 / 0.889 for v37e and 0.895 / 0.897 for v37f. Each retry reproduced the first scores with zero action errors. Neither cleared 0.95× or matched v37d's provisional 72 / 72. Both remain diagnostic and were dropped before ten minutes.
+
+| Trial | Points A / B | Retry speed A / B |
+|---|---:|---:|
+| v37e_pursuit | 64 / 64 | 0.888 / 0.886 |
+| v37f_track | 51 / 51 | 0.897 / 0.895 |
+
+In v37e the ship accelerates toward distant targets once aligned, accounts for extra travel and scans in three-frame turns. In v37f it ranks ships by their predicted bearing after the pending turn, rejects more uncertain motion estimates and limits turns to three frames while continuing the previous search direction. Each test changed several things together, so the scores cannot isolate any single change.
+
+A separate 15-second v37d diagnostic captured six Chromium FpsRateLimited events on compositor updates and 42 rate-limited refresh attempts. The first gap between capture requests was about 309 ms, compared with 50 ms per simulated frame. The other five gaps followed the same pattern. Switching Chromium modes did not eliminate the stalls. The trace identifies a capture delay but does not establish its underlying cause. The evaluator and cutoff are unchanged.

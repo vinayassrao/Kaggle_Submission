@@ -734,3 +734,16 @@ Keep v36k as the release. Candidate v37d scored 72 / 72 at two minutes and 450 /
 | v37c_saved | 2 | 0 / 0 | 1.0 / 1.0 | Rejected false win |
 | v37d_rescue | 2 | 72 / 72 | 0.89 / 0.891 | Below speed cutoff |
 | v37d_rescue | 10 | 450 / 450 | 0.887 / 0.899 | Below speed cutoff |
+
+### Backspace Figadore follow-up
+
+Both two-minute trials used the notebook exports, seed A then B. Each pair ran twice. The table records the retries. The first speeds were 0.889 / 0.889 for v37e and 0.895 / 0.897 for v37f. Each retry reproduced the first scores with zero action errors. Neither cleared 0.95× or matched v37d's provisional 72 / 72. Both remain diagnostic and were dropped before ten minutes.
+
+| Trial | Points A / B | Retry speed A / B |
+|---|---:|---:|
+| v37e_pursuit | 64 / 64 | 0.888 / 0.886 |
+| v37f_track | 51 / 51 | 0.897 / 0.895 |
+
+In v37e the ship accelerates toward distant targets once aligned, accounts for extra travel and scans in three-frame turns. In v37f it ranks ships by their predicted bearing after the pending turn, rejects more uncertain motion estimates and limits turns to three frames while continuing the previous search direction. Each test changed several things together, so the scores cannot isolate any single change.
+
+A separate 15-second v37d diagnostic captured six Chromium FpsRateLimited events on compositor updates and 42 rate-limited refresh attempts. The first gap between capture requests was about 309 ms, compared with 50 ms per simulated frame. The other five gaps followed the same pattern. Switching Chromium modes did not eliminate the stalls. The trace identifies a capture delay but does not establish its underlying cause. The evaluator and cutoff are unchanged.

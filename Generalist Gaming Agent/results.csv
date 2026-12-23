@@ -106,3 +106,5 @@ v37,v37_intercept.py,Estimate range and lead red ships. Diagnostic only. See v37
 v37b,v37b_hull.py,Exclude the gold scoreboard and small tree trunks. Diagnostic only. See v37_diagnostics.csv,,,2026-12-23
 v37c,v37c_saved.py,Rejected. Title animation falsely detected as a victory. Diagnostic only. See v37_diagnostics.csv,,,2026-12-23
 v37d,v37d_rescue.py,Require prior gameplay and two lines of victory text. Diagnostic only. See v37_diagnostics.csv,,,2026-12-23
+v37e,v37e_pursuit.py,Aligned acceleration and shorter scans. Rejected at two minutes. See v37_diagnostics.csv,,,2026-12-24
+v37f,v37f_track.py,Projected target ranking and direction memory. Rejected at two minutes. See v37_diagnostics.csv,,,2026-12-24
