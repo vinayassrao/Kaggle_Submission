@@ -242,6 +242,10 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v36i | [Code](v36i_corridor.py) · [Notebook](notebooks/v36i_corridor.ipynb) | Cut both user groups on level two and trap two possible spawns on level five | Captain Katamov 2m 6000 / 6000 | Not submitted |
 | v36j | [Code](v36j_finish.py) · [Notebook](notebooks/v36j_finish.ipynb) | Hold the victory screen after checking the banner and trailing zeros | Captain Katamov 10m 13000 / 13000 | Not submitted |
 | v36k | [Code](v36k_perfect.py) · [Notebook](notebooks/v36k_perfect.ipynb) | Verify the thousands digit before holding the perfect finish | Captain Katamov 2m 6000 / 6000 and Captain Katamov 10m 13000 / 13000 | Not submitted |
+| v37 | [Code](v37_intercept.py) | Estimate range and lead red ships | Diagnostic only | Not submitted |
+| v37b | [Code](v37b_hull.py) | Exclude the gold scoreboard and small tree trunks | Diagnostic only | Not submitted |
+| v37c | [Code](v37c_saved.py) | Rejected. Title animation falsely detected as a victory | Diagnostic only | Not submitted |
+| v37d | [Code](v37d_rescue.py) · [Notebook](notebooks/v37d_rescue.ipynb) | Require prior gameplay and two lines of victory text | Diagnostic only | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -717,3 +721,16 @@ Use v36k for Captain Katamov. Both ten-minute notebook runs cleared all five lev
 | v36j_finish_10m | 10 | 13000 | 13000 |
 | v36k_perfect_2m | 2 | 6000 | 6000 |
 | v36k_perfect_10m | 10 | 13000 | 13000 |
+
+## V37 — Backspace Figadore
+
+Keep v36k as the release. Candidate v37d scored 72 / 72 at two minutes and 450 / 450 at ten minutes. All three ten-minute attempts on each seed produced the same peak and final score with zero action errors. Speeds were 0.899 / 0.900, 0.880 / 0.887 and 0.887 / 0.899. All missed the 0.95 cutoff. The control also failed, so there is no accepted gain. The table shows the last attempt per folder. [Diagnostic rows](v37_diagnostics.csv)
+
+| Trial | Minutes | Points A / B | Speed A / B | Decision |
+|---|---:|---:|---:|---|
+| v36k_perfect | 2 | 12 / 12 | 0.799 / 0.81 | Below speed cutoff |
+| v37_intercept | 2 | 35 / 35 | 0.901 / 0.901 | Below speed cutoff |
+| v37b_hull | 2 | 72 / 72 | 0.881 / 0.856 | Below speed cutoff |
+| v37c_saved | 2 | 0 / 0 | 1.0 / 1.0 | Rejected false win |
+| v37d_rescue | 2 | 72 / 72 | 0.89 / 0.891 | Below speed cutoff |
+| v37d_rescue | 10 | 450 / 450 | 0.887 / 0.899 | Below speed cutoff |

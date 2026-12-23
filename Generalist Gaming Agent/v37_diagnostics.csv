@@ -1,0 +1,13 @@
+run,decision,agent,game,seed,minutes,status,steps,action_errors,raw_best,floor,reference,score,speed,wall_s,has_reader,asset_revision
+v37_control_2m,Below speed cutoff,v36k_perfect,backspace_figadore,a,2.0,ok,599,0,12,0.0,,,0.799,166.5,True,
+v37_control_2m,Below speed cutoff,v36k_perfect,backspace_figadore,b,2.0,ok,599,0,12,0.0,,,0.81,164.1,True,
+v37_intercept_2m,Below speed cutoff,v37_intercept,backspace_figadore,a,2.0,ok,599,0,35,0.0,,,0.901,149.4,True,
+v37_intercept_2m,Below speed cutoff,v37_intercept,backspace_figadore,b,2.0,ok,599,0,35,0.0,,,0.901,149.1,True,
+v37b_hull_2m,Below speed cutoff,v37b_hull,backspace_figadore,a,2.0,ok,599,0,72,0.0,,,0.881,154.5,True,
+v37b_hull_2m,Below speed cutoff,v37b_hull,backspace_figadore,b,2.0,ok,599,0,72,0.0,,,0.856,156.2,True,
+v37c_saved_2m,Rejected false win,v37c_saved,backspace_figadore,a,2.0,ok,599,0,0,0.0,,,1.0,136.3,True,
+v37c_saved_2m,Rejected false win,v37c_saved,backspace_figadore,b,2.0,ok,599,0,0,0.0,,,1.0,135.9,True,
+v37d_rescue_2m,Below speed cutoff,v37d_rescue,backspace_figadore,a,2.0,ok,599,0,72,0.0,,,0.89,150.9,True,
+v37d_rescue_2m,Below speed cutoff,v37d_rescue,backspace_figadore,b,2.0,ok,599,0,72,0.0,,,0.891,150.6,True,
+v37d_rescue_10m,Below speed cutoff,v37d_rescue,backspace_figadore,a,10.0,ok,2999,0,450,0.0,,,0.887,692.7,True,
+v37d_rescue_10m,Below speed cutoff,v37d_rescue,backspace_figadore,b,10.0,ok,2999,0,450,0.0,,,0.899,683.2,True,

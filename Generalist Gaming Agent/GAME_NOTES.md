@@ -262,13 +262,25 @@ The old v35d control, v36i ten-minute pair and v36j two-minute pair each missed 
 
 [Paired episodes](v36i_results.csv)
 
+### V37 — Backspace Figadore
+
+Keep v36k as the release. Candidate v37d scored 72 / 72 at two minutes and 450 / 450 at ten minutes. All three ten-minute attempts on each seed produced the same peak and final score with zero action errors. Speeds were 0.899 / 0.900, 0.880 / 0.887 and 0.887 / 0.899. All missed the 0.95 cutoff. The control also failed, so there is no accepted gain. The table shows the last attempt per folder.
+
+Despite the platformer brief, the player pilots a ship. A hit turns a red invader grey and earns one point. Nearby ships can become infected again, so 39 initial red ships across five waves do not imply a score ceiling. Both long traces reached wave five and kept scoring, with no confirmed victory. The game uses a fixed internal randomizer, so matching A and B scores provide limited evidence about different trajectories.
+
+The original v37 detector mistook gold score digits for distant enemies. v37b masked that area and tightened the red filter. v37c stopped on the rotating title model. Its 1.0× playback and zero score illustrate why we check the actual actions. v37d requires a live infection gauge before accepting the two-line gold end screen. The victory branch still needs a live win to test. On the final export, each seed logged one launch, 2,691 aiming decisions and 301 scans. No second launch occurred.
+
+The route uses the description and controls and preserves the v36k fallback. It assumes 1600 × 1000 and estimates range using the settled camera pitch. This is less precise during level transitions. Retest the exact notebook on faster rendering hardware before promotion. No normalized reference is available.
+
+[Diagnostic rows](v37_diagnostics.csv)
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
 |---|---|---|---|---|
 | Asteroid Capitalist | 360 / 420 | 360 / 420 | scored / scored | Keep v17f. See the patrol and late payout notes above. |
 | Backout | – / – | – / – | no reading / no reading | Corrected reader. V33 reached 4,158 / 6,142 in ten minutes. |
-| Backspace Figadore | 9 / 9 | 9 / 9 | slow / slow | Respect the initial delay and compare short jumps with longer holds. |
+| Backspace Figadore | 9 / 9 | 9 / 9 | slow / slow | Aim missiles at red hulls. v37d reached 450 / 450 at ten minutes below the speed cutoff. |
 | Blarglike | 3 / 3 | 3 / 3 | scored / scored | Release after each tile. Track failed moves to avoid spending battery on walls. |
 | Boing Kat | 178 / 178 | 178 / 178 | scored / scored | Time Space from the distance to the next edge and the automatic forward speed. |
 | Bridge The Gap | 0 / 2 | 26 / 45 | scored / scored | Keep v10b. Aim for the marker from the facing edge and measure growth during the hold. |

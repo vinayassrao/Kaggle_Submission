@@ -1501,3 +1501,43 @@ foreach ($minutes in 2,10) {
 ~~~
 
 Verify the saved ten-minute run with `& $py gga_eval/check_katamov.py gga_eval/runs/check_v36i_10`. Check for zero action errors and playback speed of at least 0.95. Use the holdout only for final evaluation.
+
+## V37 — Backspace Figadore
+
+> **Explain like I'm 5** — Aim where the ship will be when the missile gets there. If you turn your head, the whole scene moves too.
+
+The agent measures red shapes in a half-size picture. It uses the camera angle to estimate range, then subtracts the effect of its own turn before estimating sideways speed. The lead covers four frames of input delay plus the estimated missile flight time. Turn by about six degrees per frame, up to four frames per decision, and keep Space held. Sweep right when the target disappears.
+
+> **Explain like I'm 5** — The scoreboard can look like a target and a shiny spaceship can look like a trophy. Check where the colors appear and what happened just before.
+
+Despite the platformer brief, the player pilots a ship. A hit turns a red invader grey and earns one point. Nearby ships can become infected again, so 39 initial red ships across five waves do not imply a score ceiling. Both long traces reached wave five and kept scoring, with no confirmed victory. The game uses a fixed internal randomizer, so matching A and B scores provide limited evidence about different trajectories.
+
+The original v37 detector mistook gold score digits for distant enemies. v37b masked that area and tightened the red filter. v37c stopped on the rotating title model. Its 1.0× playback and zero score illustrate why we check the actual actions. v37d requires a live infection gauge before accepting the two-line gold end screen. The victory branch still needs a live win to test. On the final export, each seed logged one launch, 2,691 aiming decisions and 301 scans. No second launch occurred.
+
+The route uses the description and controls and preserves the v36k fallback. It assumes 1600 × 1000 and estimates range using the settled camera pitch. This is less precise during level transitions. Retest the exact notebook on faster rendering hardware before promotion. No normalized reference is available.
+
+> **Explain like I'm 5** — A slow game gives more time to react. Check both clocks before trusting the score.
+
+Keep v36k as the release. Candidate v37d scored 72 / 72 at two minutes and 450 / 450 at ten minutes. All three ten-minute attempts on each seed produced the same peak and final score with zero action errors. Speeds were 0.899 / 0.900, 0.880 / 0.887 and 0.887 / 0.899. All missed the 0.95 cutoff. The control also failed, so there is no accepted gain. The table shows the last attempt per folder.
+
+| Trial | Minutes | Points A / B | Speed A / B | Decision |
+|---|---:|---:|---:|---|
+| v36k_perfect | 2 | 12 / 12 | 0.799 / 0.81 | Below speed cutoff |
+| v37_intercept | 2 | 35 / 35 | 0.901 / 0.901 | Below speed cutoff |
+| v37b_hull | 2 | 72 / 72 | 0.881 / 0.856 | Below speed cutoff |
+| v37c_saved | 2 | 0 / 0 | 1.0 / 1.0 | Rejected false win |
+| v37d_rescue | 2 | 72 / 72 | 0.89 / 0.891 | Below speed cutoff |
+| v37d_rescue | 10 | 450 / 450 | 0.887 / 0.899 | Below speed cutoff |
+
+![Diagnostic scores and playback](images/v37.png)
+
+From the competition folder after setup, try the module first. For ten minutes extract the notebook cell exactly. The commands below use the repository software launcher. The recorded Windows trials also selected logical CPUs 0, 2, 4, 6, 8 and 10, above-normal priority and four raster threads with partial raster disabled. Rendering speed varies by machine. Run each check in a fresh folder. A failed speed check excludes that episode.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+& $py gga_eval/run_css.py --agent v37d_rescue.py --games backspace_figadore --seeds a,b --minutes 2 --frames-every 2 --out gga_eval/runs/check_v37_short
+& $py gga_eval/gate.py run gga_eval/runs/check_v37_short
+& $py -c "import pathlib,json; p=pathlib.Path; nb=json.loads(p('notebooks/v37d_rescue.ipynb').read_text(encoding='utf8'));p('gga_eval/runs/check_v37.py').write_text(''.join(nb['cells'][2]['source'][1:]),encoding='utf8')"
+& $py gga_eval/run_css.py --agent gga_eval/runs/check_v37.py --games backspace_figadore --seeds a,b --minutes 10 --frames-every 2 --out gga_eval/runs/check_v37_long
+& $py gga_eval/gate.py run gga_eval/runs/check_v37_long
+~~~
