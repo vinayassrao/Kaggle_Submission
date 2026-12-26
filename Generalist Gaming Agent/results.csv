@@ -108,3 +108,4 @@ v37c,v37c_saved.py,Rejected. Title animation falsely detected as a victory. Diag
 v37d,v37d_rescue.py,Require prior gameplay and two lines of victory text. Diagnostic only. See v37_diagnostics.csv,,,2026-12-23
 v37e,v37e_pursuit.py,Aligned acceleration and shorter scans. Rejected at two minutes. See v37_diagnostics.csv,,,2026-12-24
 v37f,v37f_track.py,Projected target ranking and direction memory. Rejected at two minutes. See v37_diagnostics.csv,,,2026-12-24
+v38,v38_probe.py,Track meteors and project nine routes with delayed steering and drift. Far From Ground Control 2m 1433 / 1433 and 10m 7194 / 7194,,,2026-12-26

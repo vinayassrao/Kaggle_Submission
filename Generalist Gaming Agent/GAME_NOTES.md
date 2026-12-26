@@ -274,6 +274,28 @@ The route uses the description and controls and preserves the v36k fallback. It 
 
 [Diagnostic rows](v37_diagnostics.csv)
 
+### Far From Ground Control
+
+The exported v38 agent survived the full ten minutes in one life on both seeds. It reached 7,194 points on each, within six points of the 7,200 available before startup time. Playback was 0.997× on A and 0.955× on the B retry. The original B attempt scored the same at 0.935× and is excluded. All three attempts logged zero action errors. Keep v38 as the specialist for this game. The comparison with v36k remains provisional because no control pair passed the playback cutoff on both seeds.
+
+A life earns about 12 points per game second. Each restart clears the live counter. The best reading therefore tracks the longest survival streak. This game has no calibrated reference in the DEV suite. The [episode ledger](v38_results.csv) records raw readings, including trials below 0.95× for troubleshooting.
+
+The pilot estimates the positions of the red probe and dark meteors on a flat surface, accounting for perspective. It matches each rock to a nearby detection in the last observation and predicts separation along nine possible routes. That forecast includes the pending command and the drift after key release. The target near the center leaves room to dodge attacks from several directions.
+
+The two-minute traces contain one start each, with no replay. A steered 30 times and coasted 567 times. B steered 65 times and coasted 532 times. Both reached the same peak of 1,433 with different actions. In the qualifying ten-minute traces, A steered 256 times and coasted 2,741 times. The B retry steered 233 times and coasted 2,764 times. Each started once and had zero replays or observed score drops.
+
+The first two control pairs used different rendering settings and fell below the speed cutoff. The two matched control attempts use the specialist’s Chromium presentation flags. The first control used NVIDIA graphics and the initial retry used Intel graphics. The episode ledger lists the renderer for each trial. The evidence establishes the specialist’s survival time. It cannot isolate why the control ran slowly. All trials ran seed A before B, one at a time.
+
+| Run | Minutes | Best points A / B | Final points A / B | Speed A / B | Qualified seeds |
+|---|---:|---:|---:|---:|---|
+| v38_control_2m | 2 | 812 / 564 | 368 / 325 | 0.822 / 0.815 | None |
+| v38_control_retry_2m | 2 | 606 / 682 | 1 / 308 | 0.834 / 0.79 | None |
+| v38_probe_2m | 2 | 1433 / 1433 | 1433 / 1433 | 0.998 / 0.997 | A, B |
+| v38_matched_2m | 2 | 652 / 493 | 538 / 221 | 0.52 / 0.547 | None |
+| v38_probe_10m | 10 | 7194 / 7194 | 7194 / 7194 | 0.997 / 0.935 | A |
+| v38_probe_retry_10m | 10 | — / 7194 | — / 7194 | — / 0.955 | B |
+| v38_matched_retry_2m | 2 | 667 / 702 | 58 / 478 | 0.562 / 0.525 | None |
+
 ## DEV inventory
 
 | Game | v6 raw A / B | v10b raw A / B | v10b validation | Keep or test next |
@@ -289,7 +311,7 @@ The route uses the description and controls and preserves the v36k fallback. It 
 | Dodge That Shit | 5.7 / 5.6 | 5.6 / 5.6 | slow / slow | V35d survived 64.0 / 99.3 seconds. Prior control too slow. |
 | Domination | 0 / 0 | 0 / 0 | raw only / raw only | Use v24b for cooperative P1 coverage. Use v24 for balanced play. |
 | Falling Down | 7 / 8 | 7 / 8 | scored / scored | Click to launch, steer every frame and keep the crossing target through scroll. See v15e above. |
-| Far From Ground Control | 606 / 697 | 662 / 1306 | slow / slow | Detect Start, then track gaps in the incoming stream before steering. |
+| Far From Ground Control | 606 / 697 | 662 / 1306 | slow / slow | v38 survived ten minutes on both seeds at 7,194 points each. Predict drift and choose among nine routes. |
 | Fat Kids Trampoline | 0 / 1 | 0 / 1 | scored / scored | Use both key sets. Avoid falls and keep each player on a separate half. |
 | Gauntlet 13C | 10 / 10 | 10 / 10 | scored / scored | Test climbing first and measure whether collecting a nearby power-up justifies the detour. |
 | Gravity Golf | 1 / 0 | 1 / 0 | raw only / raw only | Keep v13f. Check intermediate frames for motion and use sideways strokes on small rims. |

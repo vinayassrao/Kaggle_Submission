@@ -1562,3 +1562,83 @@ Both two-minute trials used the notebook exports, seed A then B. Each pair ran t
 | v37f_track | 51 / 51 | 0.897 / 0.895 |
 
 To repeat the test, use the notebook extraction command above with v37e_pursuit and then v37f_track in place of v37d_rescue. Give each export and output directory a fresh name. Use the two-minute setting and --frames-every 1 with each export. Check each run with gate.py before comparing scores.
+
+## V38 — Far From Ground Control
+
+> **Explain like I'm 5** The longer the spaceship keeps flying, the more stars it gets. When it crashes, a new flight starts from zero.
+
+A life earns about 12 points per simulated second. That puts a two-minute flight near 1,440 points if it starts immediately. Menu time reduces that ceiling. A hit costs 20 health and the ship regains about 0.9 health per second up to 100. Meteors can arrive from any direction and become more numerous every 500 points. The ship keeps sliding for a while after you let go of an arrow.
+
+> **Explain like I'm 5** Watch a rock twice to see where it is going. Before you steer, imagine where both you and the rock will be when the ship stops sliding.
+
+The agent uses the description and controls to select this game. It looks for the words “planetary probe” and “joystick”. Other games go to v36k. The menu and replay buttons have different red borders. The agent clears its movement history on each fresh start.
+
+The detector shrinks the screenshot by half, then crops the 300-pixel-wide middle strip. HSV separates hue (color), saturation (how vivid it is), and value (brightness). Connected components group touching pixels. The largest vivid red patch locates the ship. Dark or olive patches below the health bar mark possible meteors.
+
+> **Explain like I'm 5** A step near the far end of a playground looks smaller than the same step near you.
+
+Perspective changes the number of pixels between objects. The agent converts each patch center to a position on the playing surface before matching it to a nearby patch from four frames earlier. The change in position divided by four estimates motion per frame. A new rock initially has zero estimated speed.
+
+> **Explain like I'm 5** Try nine routes in your head, then pick one that leaves room to turn again.
+
+At 20 frames per second, four frames pass in 0.2 seconds. The planner projects 18 frames, or 0.9 seconds, into the future. It allows four frames for the command already on its way, four frames for one of eight directions or coasting, and ten frames for the ship to slow down. Nearby meteors, the distance from a central resting point and the cost of moving help it choose a route. When rocks overlap, their patches can merge and the motion estimate can be wrong.
+
+> **Explain like I'm 5** A stopwatch can keep running while a slow screen catches up. Check both clocks before comparing pilots.
+
+The local runner divides game seconds by elapsed playback seconds. It excludes loading time from that ratio. The dashed line in the chart marks the minimum 0.95×. Compare runs at the same duration and settings, with both seeds passing. The best reading is the largest score observed during the episode. The final reading is the score at the end. A drop in sampled scores suggests a restart, but two readings can miss an intervening restart.
+
+The exported v38 agent survived the full ten minutes in one life on both seeds. It reached 7,194 points on each, within six points of the 7,200 available before startup time. Playback was 0.997× on A and 0.955× on the B retry. The original B attempt scored the same at 0.935× and is excluded. All three attempts logged zero action errors. Keep v38 as the specialist for this game. The comparison with v36k remains provisional because no control pair passed the playback cutoff on both seeds.
+
+| Run | Minutes | Best points A / B | Final points A / B | Speed A / B | Qualified seeds |
+|---|---:|---:|---:|---:|---|
+| v38_control_2m | 2 | 812 / 564 | 368 / 325 | 0.822 / 0.815 | None |
+| v38_control_retry_2m | 2 | 606 / 682 | 1 / 308 | 0.834 / 0.79 | None |
+| v38_probe_2m | 2 | 1433 / 1433 | 1433 / 1433 | 0.998 / 0.997 | A, B |
+| v38_matched_2m | 2 | 652 / 493 | 538 / 221 | 0.52 / 0.547 | None |
+| v38_probe_10m | 10 | 7194 / 7194 | 7194 / 7194 | 0.997 / 0.935 | A |
+| v38_probe_retry_10m | 10 | — / 7194 | — / 7194 | — / 0.955 | B |
+| v38_matched_retry_2m | 2 | 667 / 702 | 58 / 478 | 0.562 / 0.525 | None |
+
+![Far From Ground Control scores and playback by seed](images/v38.png)
+
+Run from the competition folder after setup. Use the same launcher for the control and the candidate. Set the list in the loop to just the exported specialist to reproduce its ten-minute pair. The Windows settings below select six logical CPUs and request a one-millisecond timer while the Python process runs. Choose a fresh output folder for every repeat.
+
+~~~powershell
+$py = 'E:/envs/kaggle/Scripts/python.exe'
+$launch = @'
+import ctypes
+import sys
+import psutil
+
+process = psutil.Process()
+process.cpu_affinity([0, 2, 4, 6, 8, 10])
+process.nice(psutil.ABOVE_NORMAL_PRIORITY_CLASS)
+sys.path.insert(0, 'gga_eval')
+import run_suite
+from gga import browser
+
+ctypes.windll.winmm.timeBeginPeriod(1)
+browser.CHROMIUM_ARGS.extend([
+    '--disable-frame-rate-limit',
+    '--disable-gpu-vsync',
+    '--use-angle=d3d11',
+    '--disable-background-timer-throttling',
+    '--disable-renderer-backgrounding',
+    '--disable-backgrounding-occluded-windows',
+    '--num-raster-threads=4',
+])
+run_suite.main()
+'@
+& $py -c "import pathlib,json; p=pathlib.Path; nb=json.loads(p('notebooks/v38_probe.ipynb').read_text(encoding='utf8')); p('gga_eval/runs/check_v38_agent.py').write_text(''.join(nb['cells'][2]['source'][1:]),encoding='utf8')"
+$minutes = 2
+foreach ($agent in 'v36k_perfect.py', 'gga_eval/runs/check_v38_agent.py') {
+    $name = [IO.Path]::GetFileNameWithoutExtension($agent)
+    $out = "gga_eval/runs/check_v38_${name}_${minutes}m"
+    & $py -u -c $launch --agent $agent --games far_from_ground_control --seeds a,b --minutes $minutes --frames-every 1 --out $out
+    if ($LASTEXITCODE -ne 0) { break }
+    & $py gga_eval/gate.py run $out
+    if ($LASTEXITCODE -ne 0) { Write-Warning "Exclude failed episodes in $out" }
+}
+~~~
+
+Inspect both seeds’ scores and speed before increasing `$minutes` to 10. If playback falls below 0.95× or the run reports an action error, retry the failed episode and keep its original result for diagnostics.

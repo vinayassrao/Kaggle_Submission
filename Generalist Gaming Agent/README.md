@@ -246,6 +246,7 @@ The explorer improved after minute two in all eight long episodes. Super Section
 | v37b | [Code](v37b_hull.py) | Exclude the gold scoreboard and small tree trunks | Diagnostic only | Not submitted |
 | v37c | [Code](v37c_saved.py) | Rejected. Title animation falsely detected as a victory | Diagnostic only | Not submitted |
 | v37d | [Code](v37d_rescue.py) · [Notebook](notebooks/v37d_rescue.ipynb) | Require prior gameplay and two lines of victory text | Diagnostic only | Not submitted |
+| v38 | [Code](v38_probe.py) · [Notebook](notebooks/v38_probe.ipynb) | Track meteors and project nine routes with delayed steering and drift | Far From Ground Control 2m 1433 / 1433 and 10m 7194 / 7194 | Not submitted |
 
 Every iteration is a numbered `vN_<name>.py` agent file in this folder plus its submission notebook in `notebooks/`. Scores are logged in `results.csv`.
 ## Does two-minute screening preserve the agent ranking?
@@ -747,3 +748,19 @@ Both two-minute trials used the notebook exports, seed A then B. Each pair ran t
 In v37e the ship accelerates toward distant targets once aligned, accounts for extra travel and scans in three-frame turns. In v37f it ranks ships by their predicted bearing after the pending turn, rejects more uncertain motion estimates and limits turns to three frames while continuing the previous search direction. Each test changed several things together, so the scores cannot isolate any single change.
 
 A separate 15-second v37d diagnostic captured six Chromium FpsRateLimited events on compositor updates and 42 rate-limited refresh attempts. The first gap between capture requests was about 309 ms, compared with 50 ms per simulated frame. The other five gaps followed the same pattern. Switching Chromium modes did not eliminate the stalls. The trace identifies a capture delay but does not establish its underlying cause. The evaluator and cutoff are unchanged.
+
+## V38 — Far From Ground Control
+
+The exported v38 agent survived the full ten minutes in one life on both seeds. It reached 7,194 points on each, within six points of the 7,200 available before startup time. Playback was 0.997× on A and 0.955× on the B retry. The original B attempt scored the same at 0.935× and is excluded. All three attempts logged zero action errors. Keep v38 as the specialist for this game. The comparison with v36k remains provisional because no control pair passed the playback cutoff on both seeds.
+
+A life earns about 12 points per game second. Each restart clears the live counter. The best reading therefore tracks the longest survival streak. This game has no calibrated reference in the DEV suite. The [episode ledger](v38_results.csv) records raw readings, including trials below 0.95× for troubleshooting.
+
+| Run | Minutes | Best points A / B | Final points A / B | Speed A / B | Qualified seeds |
+|---|---:|---:|---:|---:|---|
+| v38_control_2m | 2 | 812 / 564 | 368 / 325 | 0.822 / 0.815 | None |
+| v38_control_retry_2m | 2 | 606 / 682 | 1 / 308 | 0.834 / 0.79 | None |
+| v38_probe_2m | 2 | 1433 / 1433 | 1433 / 1433 | 0.998 / 0.997 | A, B |
+| v38_matched_2m | 2 | 652 / 493 | 538 / 221 | 0.52 / 0.547 | None |
+| v38_probe_10m | 10 | 7194 / 7194 | 7194 / 7194 | 0.997 / 0.935 | A |
+| v38_probe_retry_10m | 10 | — / 7194 | — / 7194 | — / 0.955 | B |
+| v38_matched_retry_2m | 2 | 667 / 702 | 58 / 478 | 0.562 / 0.525 | None |
