@@ -332,7 +332,7 @@ The first two control pairs used different rendering settings and fell below the
 | Roads | 898 / 916 | 898 / 916 | scored / scored | Keep v11. Detect the yellow button and move the road only when a red obstacle blocks the current height. |
 | Rogue Reversal | 29 / 29 | 29 / 29 | slow / slow | V32 walked 5,996 steps on each seed. The proxy was already capped. Quests remain unfinished. |
 | Shapeblocks | 0 / 0 | 0 / 0 | raw only / raw only | Keep v22h. Match cell masks and allow three frames per drag. |
-| Sopwith Back | 200 / 0 | 200 / 0 | scored / slow | Compare starting in Cadet mode with the default. Stabilize heading before firing. |
+| Sopwith Back | 200 / 0 | 200 / 0 | scored / slow | V39b reached 2,900 points on each seed at ten minutes. See the Sopwith Back follow-up below. |
 | Space Invaders Reimagined | 1 / 1 | 1 / 1 | raw only / raw only | V30 tied v29 at the ten-minute limit of wave 5 on both seeds using two actions. |
 | Star Crasher | 0 / 0 | 0 / 0 | slow / slow | Measure whether short thrust pulses improve lane control. |
 | Stay Off The Line | 667 / 395 | 253 / 360 | scored / scored | Keep v18b. Release before tapping and avoid heads and trails. |
@@ -354,3 +354,7 @@ Both two-minute trials used the notebook exports, seed A then B. Each pair ran t
 In v37e the ship accelerates toward distant targets once aligned, accounts for extra travel and scans in three-frame turns. In v37f it ranks ships by their predicted bearing after the pending turn, rejects more uncertain motion estimates and limits turns to three frames while continuing the previous search direction. Each test changed several things together, so the scores cannot isolate any single change.
 
 A separate 15-second v37d diagnostic captured six Chromium FpsRateLimited events on compositor updates and 42 rate-limited refresh attempts. The first gap between capture requests was about 309 ms, compared with 50 ms per simulated frame. The other five gaps followed the same pattern. Switching Chromium modes did not eliminate the stalls. The trace identifies a capture delay but does not establish its underlying cause. The evaluator and cutoff are unchanged.
+
+### Sopwith Back follow-up
+
+Keep v39b. The two-minute screen gave v39b 1,000 / 700 peak points against 200 / 0 for the matched control. V39 scored zero on both seeds. The ten-minute confirmation gave v39b 2,900 / 2,900 against 400 / 700. Both v39b episodes ended at 2,500, ran at 0.986× and recorded zero action errors. The first control attempt ran below the cutoff on A and was excluded. The ledger records peak, final and calibrated scores alongside playback and duration. [Episode ledger](v39_results.csv)

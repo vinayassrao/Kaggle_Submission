@@ -109,3 +109,5 @@ v37d,v37d_rescue.py,Require prior gameplay and two lines of victory text. Diagno
 v37e,v37e_pursuit.py,Aligned acceleration and shorter scans. Rejected at two minutes. See v37_diagnostics.csv,,,2026-12-24
 v37f,v37f_track.py,Projected target ranking and direction memory. Rejected at two minutes. See v37_diagnostics.csv,,,2026-12-24
 v38,v38_probe.py,Track meteors and project nine routes with delayed steering and drift. Far From Ground Control 2m 1433 / 1433 and 10m 7194 / 7194,,,2026-12-26
+v39,v39_sortie.py,Two-minute Sopwith Back screen. Peak points A/B 0/0 versus matched v38 control 200/0. Rejected.,,,2026-12-27
+v39b,v39b_focus.py,Keep v39b. Two-minute peaks 1000/700; ten-minute peaks 2900/2900 versus matched control 400/700. Both calibrated scores 1.0.,,,2026-12-27

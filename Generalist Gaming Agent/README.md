@@ -764,3 +764,19 @@ A life earns about 12 points per game second. Each restart clears the live count
 | v38_probe_10m | 10 | 7194 / 7194 | 7194 / 7194 | 0.997 / 0.935 | A |
 | v38_probe_retry_10m | 10 | — / 7194 | — / 7194 | — / 0.955 | B |
 | v38_matched_retry_2m | 2 | 667 / 702 | 58 / 478 | 0.562 / 0.525 | None |
+
+## V39 series — Sopwith Back
+
+The two-minute screen compares each agent on the same game and seeds, with the same Windows timer and browser settings. On the matched setup the v38 control peaked at 200 points on A and zero on B. V39 peaked at zero on each, a paired change of −200 / 0. The earlier control reached only 0.549× playback on A and was interrupted before B. That attempt is retained in the [episode ledger](v39_results.csv) for diagnosis.
+
+V39b added a click to give the game keyboard focus. It peaked at 1,000 / 700 on A / B, up 800 / 700 from the matched v38 control and 1,000 / 700 from v39. It ended at 400 / 0. Both episodes qualified, with zero action errors and playback of 0.984× / 0.986×.
+
+**Keep v39b for Sopwith Back.** In the matched ten-minute runs, it peaked at 2,900 points on both seeds and ended at 2,500 on both. The control peaked at 400 / 700, giving v39b gains of 2,500 / 2,200. Both candidate episodes ran at 0.986× with zero action errors and reached the calibrated maximum of 1.0000. The control scored 0.2857 / 0.5000. These results cover two local seeds for one game.
+
+| Agent | Minutes | Peak points A / B | Final points A / B | Playback A / B |
+|---|---:|---:|---:|---:|
+| v38 control | 2 | 200 / 0 | 0 / −1,200 | 0.954× / 0.950× |
+| v39 | 2 | 0 / 0 | 0 / 0 | 0.998× / 0.998× |
+| v39b | 2 | 1,000 / 700 | 400 / 0 | 0.984× / 0.986× |
+| v38 control | 10 | 400 / 700 | −1,400 / 0 | 0.957× / 0.951× |
+| v39b | 10 | 2,900 / 2,900 | 2,500 / 2,500 | 0.986× / 0.986× |

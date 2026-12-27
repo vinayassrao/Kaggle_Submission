@@ -1642,3 +1642,46 @@ foreach ($agent in 'v36k_perfect.py', 'gga_eval/runs/check_v38_agent.py') {
 ~~~
 
 Inspect both seeds’ scores and speed before increasing `$minutes` to 10. If playback falls below 0.95× or the run reports an action error, retry the failed episode and keep its original result for diagnostics.
+
+## V39 series — reading the Sopwith Back scoreboard
+
+> **Explain like I'm 5.** Imagine writing down your highest score on one slip of paper and your score when the timer rings on another. If you lose points while playing, the slips show different numbers.
+
+Sopwith Back can subtract points during an episode. The local evaluation records the highest score observed. For the two-minute v38 control on seed B, the peak was zero and the final reading was −1,200. V39 ended at zero on that seed and also peaked at zero. Its higher final score earned no improvement on the benchmark. On seed A, the control peaked at 200 and v39 at zero. Across those two seeds the mean peak fell from 100 to zero.
+
+![Peak and final points for qualified Sopwith Back episodes](images/v39.png)
+
+### Terms and techniques
+
+> **Explain like I'm 5.** Give each player a turn on the same two levels and let the game clock run at the same pace.
+
+A **matched seed** fixes the game’s starting random input for a comparison. Compare A with A and B with B across agents, using the same game duration and browser settings. Two seeds can disagree. Report the individual differences before interpreting their average.
+
+> **Explain like I'm 5.** If a game clock advances 95 seconds while your stopwatch advances 100, the game is running a little slowly.
+
+**Playback speed** is the ratio of elapsed game time to episode wall time. The cutoff is 0.95×. The first control on A ran at 0.549×. For the matched repeats, the local runner used a high-resolution Windows timer and software compositing. The control then ran at 0.954× on A and 0.950× on B. Both qualify as measured. The first run remains in the ledger.
+
+### Reproduce the comparison from the results
+
+From the competition folder, run the commands below. The first command displays the measurements, including excluded attempts. The second regenerates the chart from the ledger. Each dot shows one completed episode that met the cutoff.
+
+~~~powershell
+Import-Csv v39_results.csv | Format-Table run,seed,minutes,raw_best,final,speed,qualified
+& E:/envs/kaggle/Scripts/python.exe guide/build/make_diagrams_v39.py
+~~~
+
+### V39b and keyboard focus
+
+> **Explain like I'm 5.** When two windows are open, you click the one you want before you type.
+
+**Keyboard focus** determines which part of the browser receives a keypress. V39b added an explicit focus click. The run logs contain four such clicks on each seed. In two minutes, its peak scores rose to 1,000 / 700 from v39’s 0 / 0. The matched v38 control scored 200 / 0, giving v39b a mean gain of 750 peak points against the control. Final scores of 400 / 0 show how far each episode ended below its peak. The two episodes had zero action errors.
+
+The game’s calibrated reference is 1,400 points and the calibrated floor is zero. The benchmark expresses the peak relative to that range. For seed A, 1,000 ÷ 1,400 gives 0.7143. For B, 700 ÷ 1,400 gives 0.5000. These are scores for individual local episodes. The public competition score covers additional games.
+
+### Why we kept v39b after ten minutes
+
+> **Explain like I'm 5.** A longer turn gives both players more chances to earn points. Give them the same time and compare their highest scores again.
+
+The ten-minute v38 control peaked at 400 on A and 700 on B. V39b reached 2,900 on both, gains of 2,500 and 2,200. It finished each episode at 2,500. All four runs passed the playback cutoff with zero action errors. The confirmed gain on both seeds is the reason to keep v39b for this game.
+
+The calibrated score stops at 1.0000 when the peak reaches the reference of 1,400. This caps both v39b episodes at 1.0000, while the matched control earned 0.2857 and 0.5000. Keep the raw readings when comparing future versions so that further gains above 1,400 remain visible. Test additional seeds if you need to estimate how often the agent reaches that level in unfamiliar starts.
