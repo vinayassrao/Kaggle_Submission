@@ -1685,3 +1685,37 @@ The game’s calibrated reference is 1,400 points and the calibrated floor is ze
 The ten-minute v38 control peaked at 400 on A and 700 on B. V39b reached 2,900 on both, gains of 2,500 and 2,200. It finished each episode at 2,500. All four runs passed the playback cutoff with zero action errors. The confirmed gain on both seeds is the reason to keep v39b for this game.
 
 The calibrated score stops at 1.0000 when the peak reaches the reference of 1,400. This caps both v39b episodes at 1.0000, while the matched control earned 0.2857 and 0.5000. Keep the raw readings when comparing future versions so that further gains above 1,400 remain visible. Test additional seeds if you need to estimate how often the agent reaches that level in unfamiliar starts.
+
+## V40 · Star Crasher
+
+> **Explain like I'm 5.** A spaceship with a broken solar panel cannot charge its battery. Click to fix the panel, give the repair time to finish, then open the panel so it can collect energy.
+
+The v39b control relied on its existing general policy for this game. V40 recognises the phrase “quasi-3d space lane” in the game description and uses four clicks. It dismisses the opening screen, waits three game seconds, begins the repair, waits thirteen seconds, ends the repair and deploys the panel one second later. It then sends only skip actions, leaving the game to update the dashboard. The elapsed game clock determines when each action is due. An index records which of the four buttons to click next and prevents duplicate clicks across consecutive screenshots.
+
+### Reading progress from the dashboard
+
+> **Explain like I'm 5.** If the dashboard shows three numbers, add them together to make a single number you can follow.
+
+The local reader adds energy, fuel and parts. A **peak** is the largest sum seen so far. A **final reading** is the sum at the end. Star Crasher has no native score, and the local evaluator has no calibrated reference for this game. For instance, a peak of 255 is a sum of gauge readings. It does not tell us which gauge contributed how much or whether the agent finished the game.
+
+### Comparing the two-minute runs
+
+> **Explain like I'm 5.** If one spaceship gets two minutes to charge and the other has to stop after forty seconds, the batteries have had different amounts of time to fill up.
+
+Both v40 seeds reached a peak of 255 and finished at 255 after 120 game seconds. Each recorded four clicks and 595 skips. On both traces, the first positive gauge sum was 4 at 18.2 game seconds, one second after deploying the panel. It reached 255 at 69.2 seconds. The v39b control peaked at zero on both seeds, but its real-time limit cut the trials short after 43.75 and 36.65 game seconds. The control ran at 0.141× and 0.117× playback, and the candidate ran at 0.753× and 0.773×. All four missed the required 0.95× speed, so the observed increase of 255 on each seed is diagnostic. There is no eligible paired score change at this duration.
+
+![Star Crasher playback by run and seed with the qualification cutoff](images/v40.png)
+
+To inspect the measurements and regenerate the chart, run these commands in the competition folder.
+
+~~~powershell
+Import-Csv v40_results.csv | Format-Table run,seed,raw_best,final,game_s,speed,qualified
+& E:/envs/kaggle/Scripts/python.exe guide/build/make_diagrams_v40.py
+& E:/envs/kaggle/Scripts/python.exe guide/build/build_guide.py
+~~~
+
+### Why v40 remains experimental
+
+> **Explain like I'm 5.** A snapshot taken partway through a race tells you where the runner was at that moment. You still need to see the finish.
+
+The first ten-minute trial stopped when another game began running on the same machine. Seed A last reported 255 at 124.2 game seconds, and seed B never started. The hardware-rendering attempt also stopped before the evaluator saved an episode. Neither attempt produced a playback measurement. Once the machine is free, repeat the short screen and qualify the control and candidate at matching game speed before drawing a conclusion from ten-minute trials.

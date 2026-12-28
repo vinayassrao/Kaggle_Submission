@@ -1,0 +1,7 @@
+run,agent,game,seed,minutes,status,steps,action_errors,raw_best,floor,reference,score,speed,wall_s,has_reader,asset_revision,renderer,final,game_s,wall_cap_s,observed_score_drops,median_agent_ms,qualified
+v40_control_2m,v39b_focus,star_crasher,a,2.0,ok,205,0,0,0.0,,,0.141,330.9,True,,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",0,43.75,43.75,0,2.5,False
+v40_control_2m,v39b_focus,star_crasher,b,2.0,ok,183,0,0,0.0,,,0.117,330.6,True,,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",0,36.65,36.65,0,2.9,False
+v40_cockpit_2m,v40_cockpit,star_crasher,a,2.0,ok,599,0,255,0.0,,,0.753,179.3,True,,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",255,120,,0,1.2,False
+v40_cockpit_2m,v40_cockpit,star_crasher,b,2.0,ok,599,0,255,0.0,,,0.773,174.2,True,,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",255,120,,0,1.2,False
+v40_cockpit_10m,v40_cockpit,star_crasher,a,10.0,interrupted,621,,,,,,,,,,,,,,,,False
+v40_gpu_screen,v40_cockpit,star_crasher,a,2.0,interrupted,,,,,,,,,,,,,,,,,False

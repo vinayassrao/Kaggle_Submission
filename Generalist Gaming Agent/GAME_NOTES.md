@@ -334,7 +334,7 @@ The first two control pairs used different rendering settings and fell below the
 | Shapeblocks | 0 / 0 | 0 / 0 | raw only / raw only | Keep v22h. Match cell masks and allow three frames per drag. |
 | Sopwith Back | 200 / 0 | 200 / 0 | scored / slow | V39b reached 2,900 points on each seed at ten minutes. See the Sopwith Back follow-up below. |
 | Space Invaders Reimagined | 1 / 1 | 1 / 1 | raw only / raw only | V30 tied v29 at the ten-minute limit of wave 5 on both seeds using two actions. |
-| Star Crasher | 0 / 0 | 0 / 0 | slow / slow | Measure whether short thrust pulses improve lane control. |
+| Star Crasher | 0 / 0 | 0 / 0 | slow / slow | V40 repaired and deployed the solar panel. Two-minute gauge peaks reached 255 / 255 below the playback cutoff. See the Star Crasher follow-up. |
 | Stay Off The Line | 667 / 395 | 253 / 360 | scored / scored | Keep v18b. Release before tapping and avoid heads and trails. |
 | Super Bunny | 0 / 0 | 0 / 0 | raw only / raw only | Use v27. Measure the moving green shelf before jumping. |
 | Super Section | 1652 / 2302 | 1652 / 2302 | scored / scored | Wait for the Space prompt. Keep Space available for restarts and test shield purchases separately. |
@@ -358,3 +358,7 @@ A separate 15-second v37d diagnostic captured six Chromium FpsRateLimited events
 ### Sopwith Back follow-up
 
 Keep v39b. The two-minute screen gave v39b 1,000 / 700 peak points against 200 / 0 for the matched control. V39 scored zero on both seeds. The ten-minute confirmation gave v39b 2,900 / 2,900 against 400 / 700. Both v39b episodes ended at 2,500, ran at 0.986× and recorded zero action errors. The first control attempt ran below the cutoff on A and was excluded. The ledger records peak, final and calibrated scores alongside playback and duration. [Episode ledger](v39_results.csv)
+
+### Star Crasher follow-up
+
+V40 clicked the splash screen at 0.2 game seconds, began solar repair at 3.2, stopped repair at 16.2 and deployed the panel at 17.2 on each seed. The energy + fuel + parts reader reached 255 at 69.2 on both runs and stayed there through 120 seconds. Playback was 0.753× / 0.773×. The v39b controls recorded zero and hit their time limits at 43.75 / 36.65 game seconds. A ten-minute trial and a hardware screen on seed A were interrupted when another game was running. Qualification remains pending exclusive machine time. [Episode ledger](v40_results.csv)

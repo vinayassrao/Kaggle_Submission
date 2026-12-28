@@ -780,3 +780,9 @@ V39b added a click to give the game keyboard focus. It peaked at 1,000 / 700 on 
 | v39b | 2 | 1,000 / 700 | 400 / 0 | 0.984× / 0.986× |
 | v38 control | 10 | 400 / 700 | −1,400 / 0 | 0.957× / 0.951× |
 | v39b | 10 | 2,900 / 2,900 | 2,500 / 2,500 | 0.986× / 0.986× |
+
+## V40 · Star Crasher
+
+V40 clicks the cockpit controls to repair and deploy the solar panel. The local reader adds energy, fuel and parts. In the two-minute screen, v40 peaked and finished at 255 / 255 on seeds A / B. The v39b control recorded 0 / 0 and hit its wall-time limit after 43.75 / 36.65 game seconds. V40 completed both 120-second trials, but all four episodes ran below the 0.95× playback cutoff. The game has no calibrated reference. [Episode ledger](v40_results.csv)
+
+The first ten-minute candidate run stopped on seed A after another game began running on the same machine. Its last saved trace sample was 255 at 124.2 game seconds. A separate hardware-rendering screen also stopped on A before producing an episode record. A qualifying comparison and ten-minute A/B confirmation remain pending exclusive machine time.
