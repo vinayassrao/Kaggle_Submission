@@ -112,3 +112,4 @@ v38,v38_probe.py,Track meteors and project nine routes with delayed steering and
 v39,v39_sortie.py,Two-minute Sopwith Back screen. Peak points A/B 0/0 versus matched v38 control 200/0. Rejected.,,,2026-12-27
 v39b,v39b_focus.py,Keep v39b. Two-minute peaks 1000/700; ten-minute peaks 2900/2900 versus matched control 400/700. Both calibrated scores 1.0.,,,2026-12-27
 v40,v40_cockpit.py,Star Crasher solar-panel repair and deployment. Hardware two-minute screen on A peaked at 255. Qualified ten-minute raw peaks and final readings 255/255 at 0.971x/0.986x. No qualified matched control or calibrated score.,,,2026-12-28
+v41,v41_reuse.py,Backspace Figadore queued inputs. Matched two-minute peaks 60/60 for both agents. Candidate speeds 0.698/0.773 below cutoff. Rejected.,,,2026-12-29

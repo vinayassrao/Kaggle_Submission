@@ -1,0 +1,5 @@
+agent,seed,minutes,game_s,raw_best,final,speed,wall_s,sequences,skips,launches,action_errors,qualified
+v37d_rescue,a,2,120.0,60,60,0.835,162.2,592,6,1,0,False
+v37d_rescue,b,2,120.0,60,60,0.703,186.4,592,6,1,0,False
+v41_reuse,a,2,120.0,60,60,0.698,188.6,446,152,1,0,False
+v41_reuse,b,2,120.0,60,60,0.773,171.1,446,152,1,0,False

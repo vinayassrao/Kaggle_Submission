@@ -786,3 +786,8 @@ V39b added a click to give the game keyboard focus. It peaked at 1,000 / 700 on 
 V40 clicks the cockpit controls to repair and deploy the solar panel. The local reader adds energy, fuel and parts. In the two-minute screen, v40 peaked and finished at 255 / 255 on seeds A / B. The v39b control recorded 0 / 0 and hit its wall-time limit after 43.75 / 36.65 game seconds. V40 completed both 120-second trials, but all four episodes ran below the 0.95× playback cutoff. The game has no calibrated reference. [Episode ledger](v40_results.csv)
 
 The first ten-minute candidate run stopped on seed A after another game began running on the same machine. Its last saved trace sample was 255 at 124.2 game seconds. A separate hardware-rendering screen also stopped on A before producing an episode record. With Intel UHD hardware rendering, a fresh two-minute seed A screen reached 255 at 0.998× playback. Both ten-minute candidate runs then completed 600 game seconds, at 0.971× on A and 0.986× on B. Each peaked and finished at 255 with zero action errors. These are qualified raw readings for v40. The earlier slow v39b controls cannot establish a matched gain.
+
+
+### V41 · Backspace Figadore matched input test
+
+On Intel UHD, v37d and v41 both scored 60 on each seed and completed 120 game seconds with zero action errors. In each v41 episode the number of input sequences fell from 592 to 446, and all 599 decisions retained the control’s event and steering metadata. Playback changed from 0.835× to 0.698× on A and from 0.703× to 0.773× on B. Neither pair cleared 0.95×. V41 did not advance to ten minutes. [Episode ledger](v41_results.csv)

@@ -1719,3 +1719,16 @@ Import-Csv v40_results.csv | Format-Table run,seed,raw_best,final,game_s,speed,q
 > **Explain like I'm 5.** Watching both spaceships for ten whole minutes lets us check whether the battery reading lasts. To see how much the new pilot helped, the old pilot needs the same chance.
 
 The first ten-minute trial stopped when another game began running on the same machine. Seed A last reported 255 at 124.2 game seconds, and seed B never started. The hardware-rendering attempt also stopped before the evaluator saved an episode. Neither attempt produced a playback measurement. On a fresh run with Intel UHD graphics, seed A completed the two-minute screen at 0.998× and finished at 255. The ten-minute runs then completed 600 game seconds at 0.971× on A and 0.986× on B. Each used four clicks and 2,995 skips, recorded zero action errors, and finished at its peak of 255. Both passed the 0.95× cutoff. The two seeds show the candidate can sustain this gauge sum, but estimating the gain from changing the pilot still requires a v39b control that meets the same cutoff.
+
+
+## V41 · Reusing a queued turn in Backspace Figadore
+
+> **Explain like I’m 5.** When the pilot is already turning left for exactly as long as you want, you can let that turn finish.
+
+The input queue tells the agent which keys will be held on future frames. V41 checks whether that queue already covers the entire next four-frame decision interval before sending a skip. It continues to aim on every observation. A late reply can leave a turn active for four additional frames.
+
+On Intel UHD, v37d and v41 both scored 60 on each seed and completed 120 game seconds with zero action errors. In each v41 episode the number of input sequences fell from 592 to 446, and all 599 decisions retained the control’s event and steering metadata. Playback changed from 0.835× to 0.698× on A and from 0.703× to 0.773× on B. Neither pair cleared 0.95×. V41 did not advance to ten minutes.
+
+![Measured Figadore playback by policy and seed](images/v41.png)
+
+To reproduce the check, run the two exported agents with the same hardware renderer, game, duration and seeds, one at a time. Compare the saved playback and input counts in v41_results.csv. A lower sequence count alone cannot establish faster playback.

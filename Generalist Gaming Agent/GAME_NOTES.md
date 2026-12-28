@@ -355,6 +355,8 @@ In v37e the ship accelerates toward distant targets once aligned, accounts for e
 
 A separate 15-second v37d diagnostic captured six Chromium FpsRateLimited events on compositor updates and 42 rate-limited refresh attempts. The first gap between capture requests was about 309 ms, compared with 50 ms per simulated frame. The other five gaps followed the same pattern. Switching Chromium modes did not eliminate the stalls. The trace identifies a capture delay but does not establish its underlying cause. The evaluator and cutoff are unchanged.
 
+The v37d A/B recordings show the longest interval between sampled score gains at 11.2–19.2 game seconds. The Level 2 banner is visible at 11.2 seconds with score 3, and the score reaches 4 at 19.2. Both recordings keep gaining points during the final minute. Each trace contains 1,534 decisions requesting a full left or right turn. V41 keeps v37d's aiming rule and extends a full turn by one decision interval. It skips sending a new command only when the queued keys already cover the requested interval. An offline input replay replaced 620 of 2,992 sequences per seed and reproduced the recorded key states. A delayed reply can extend the previous turn by four frames. The matched hardware screen is recorded below.
+
 ### Sopwith Back follow-up
 
 Keep v39b. The two-minute screen gave v39b 1,000 / 700 peak points against 200 / 0 for the matched control. V39 scored zero on both seeds. The ten-minute confirmation gave v39b 2,900 / 2,900 against 400 / 700. Both v39b episodes ended at 2,500, ran at 0.986× and recorded zero action errors. The first control attempt ran below the cutoff on A and was excluded. The ledger records peak, final and calibrated scores alongside playback and duration. [Episode ledger](v39_results.csv)
@@ -362,3 +364,8 @@ Keep v39b. The two-minute screen gave v39b 1,000 / 700 peak points against 200 /
 ### Star Crasher follow-up
 
 V40 clicked the splash screen at 0.2 game seconds, began solar repair at 3.2, stopped repair at 16.2 and deployed the panel at 17.2 on each seed. The energy + fuel + parts reader reached 255 at 69.2 on both runs and stayed there through 120 seconds. Playback was 0.753× / 0.773×. The v39b controls recorded zero and hit their time limits at 43.75 / 36.65 game seconds. A ten-minute trial and a hardware screen on seed A were interrupted when another game was running. The fresh Intel UHD screen reached 255 at 0.998× on A. Both ten-minute v40 runs held 255 through the end of 600 game seconds with zero action errors (0.971× / 0.986×). This confirms raw candidate performance on A and B. A qualified matched control is still missing. [Episode ledger](v40_results.csv)
+
+
+### V41 · Backspace Figadore matched input test
+
+On Intel UHD, v37d and v41 both scored 60 on each seed and completed 120 game seconds with zero action errors. In each v41 episode the number of input sequences fell from 592 to 446, and all 599 decisions retained the control’s event and steering metadata. Playback changed from 0.835× to 0.698× on A and from 0.703× to 0.773× on B. Neither pair cleared 0.95×. V41 did not advance to ten minutes. [Episode ledger](v41_results.csv)
