@@ -5,3 +5,6 @@ v40_cockpit_2m,v40_cockpit,star_crasher,a,2.0,ok,599,0,255,0.0,,,0.753,179.3,Tru
 v40_cockpit_2m,v40_cockpit,star_crasher,b,2.0,ok,599,0,255,0.0,,,0.773,174.2,True,,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",255,120,,0,1.2,False
 v40_cockpit_10m,v40_cockpit,star_crasher,a,10.0,interrupted,621,,,,,,,,,,,,,,,,False
 v40_gpu_screen,v40_cockpit,star_crasher,a,2.0,interrupted,,,,,,,,,,,,,,,,,False
+v40_gpu_screen_quiet1,v40_cockpit,star_crasher,a,2.0,ok,599,0,255,0.0,,,0.998,139.1,True,,"ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7088)",255,120.0,,0,1.0,True
+v40_gpu_confirm1,v40_cockpit,star_crasher,a,10.0,ok,2999,0,255,0.0,,,0.971,636.6,True,,"ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7088)",255,600.0,,0,1.0,True
+v40_gpu_confirm1,v40_cockpit,star_crasher,b,10.0,ok,2999,0,255,0.0,,,0.986,627.4,True,,"ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7088)",255,600.0,,0,1.0,True

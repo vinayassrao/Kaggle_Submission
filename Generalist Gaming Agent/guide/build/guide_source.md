@@ -1714,8 +1714,8 @@ Import-Csv v40_results.csv | Format-Table run,seed,raw_best,final,game_s,speed,q
 & E:/envs/kaggle/Scripts/python.exe guide/build/build_guide.py
 ~~~
 
-### Why v40 remains experimental
+### Confirming the ten-minute gauge reading
 
-> **Explain like I'm 5.** A snapshot taken partway through a race tells you where the runner was at that moment. You still need to see the finish.
+> **Explain like I'm 5.** Watching both spaceships for ten whole minutes lets us check whether the battery reading lasts. To see how much the new pilot helped, the old pilot needs the same chance.
 
-The first ten-minute trial stopped when another game began running on the same machine. Seed A last reported 255 at 124.2 game seconds, and seed B never started. The hardware-rendering attempt also stopped before the evaluator saved an episode. Neither attempt produced a playback measurement. Once the machine is free, repeat the short screen and qualify the control and candidate at matching game speed before drawing a conclusion from ten-minute trials.
+The first ten-minute trial stopped when another game began running on the same machine. Seed A last reported 255 at 124.2 game seconds, and seed B never started. The hardware-rendering attempt also stopped before the evaluator saved an episode. Neither attempt produced a playback measurement. On a fresh run with Intel UHD graphics, seed A completed the two-minute screen at 0.998× and finished at 255. The ten-minute runs then completed 600 game seconds at 0.971× on A and 0.986× on B. Each used four clicks and 2,995 skips, recorded zero action errors, and finished at its peak of 255. Both passed the 0.95× cutoff. The two seeds show the candidate can sustain this gauge sum, but estimating the gain from changing the pilot still requires a v39b control that meets the same cutoff.

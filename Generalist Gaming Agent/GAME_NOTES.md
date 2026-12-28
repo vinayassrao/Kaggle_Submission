@@ -334,7 +334,7 @@ The first two control pairs used different rendering settings and fell below the
 | Shapeblocks | 0 / 0 | 0 / 0 | raw only / raw only | Keep v22h. Match cell masks and allow three frames per drag. |
 | Sopwith Back | 200 / 0 | 200 / 0 | scored / slow | V39b reached 2,900 points on each seed at ten minutes. See the Sopwith Back follow-up below. |
 | Space Invaders Reimagined | 1 / 1 | 1 / 1 | raw only / raw only | V30 tied v29 at the ten-minute limit of wave 5 on both seeds using two actions. |
-| Star Crasher | 0 / 0 | 0 / 0 | slow / slow | V40 repaired and deployed the solar panel. Two-minute gauge peaks reached 255 / 255 below the playback cutoff. See the Star Crasher follow-up. |
+| Star Crasher | 0 / 0 | 0 / 0 | slow / slow | V40 repaired and deployed the solar panel. The ten-minute candidate runs peaked and finished at 255 / 255 with qualifying playback. See the Star Crasher follow-up. |
 | Stay Off The Line | 667 / 395 | 253 / 360 | scored / scored | Keep v18b. Release before tapping and avoid heads and trails. |
 | Super Bunny | 0 / 0 | 0 / 0 | raw only / raw only | Use v27. Measure the moving green shelf before jumping. |
 | Super Section | 1652 / 2302 | 1652 / 2302 | scored / scored | Wait for the Space prompt. Keep Space available for restarts and test shield purchases separately. |
@@ -361,4 +361,4 @@ Keep v39b. The two-minute screen gave v39b 1,000 / 700 peak points against 200 /
 
 ### Star Crasher follow-up
 
-V40 clicked the splash screen at 0.2 game seconds, began solar repair at 3.2, stopped repair at 16.2 and deployed the panel at 17.2 on each seed. The energy + fuel + parts reader reached 255 at 69.2 on both runs and stayed there through 120 seconds. Playback was 0.753× / 0.773×. The v39b controls recorded zero and hit their time limits at 43.75 / 36.65 game seconds. A ten-minute trial and a hardware screen on seed A were interrupted when another game was running. Qualification remains pending exclusive machine time. [Episode ledger](v40_results.csv)
+V40 clicked the splash screen at 0.2 game seconds, began solar repair at 3.2, stopped repair at 16.2 and deployed the panel at 17.2 on each seed. The energy + fuel + parts reader reached 255 at 69.2 on both runs and stayed there through 120 seconds. Playback was 0.753× / 0.773×. The v39b controls recorded zero and hit their time limits at 43.75 / 36.65 game seconds. A ten-minute trial and a hardware screen on seed A were interrupted when another game was running. The fresh Intel UHD screen reached 255 at 0.998× on A. Both ten-minute v40 runs held 255 through the end of 600 game seconds with zero action errors (0.971× / 0.986×). This confirms raw candidate performance on A and B. A qualified matched control is still missing. [Episode ledger](v40_results.csv)
