@@ -1732,3 +1732,32 @@ On Intel UHD, v37d and v41 both scored 60 on each seed and completed 120 game se
 ![Measured Figadore playback by policy and seed](images/v41.png)
 
 To reproduce the check, run the two exported agents with the same hardware renderer, game, duration and seeds, one at a time. Compare the saved playback and input counts in v41_results.csv. A lower sequence count alone cannot establish faster playback.
+
+## V42 · Recovering delayed Chromium frames on Backspace Figadore
+
+> **Explain like I'm 5.** When a photographer pauses too long between snapshots, tapping the shutter button wakes them up without changing what happened in front of the camera.
+
+The v37d agent already scored **450 / 450** in ten minutes on both seeds, yet stock Windows Chromium ran at **0.887× / 0.899×** because occasional screencast captures stalled for ~300 ms instead of 50 ms. The opt-in launcher `gga_eval/run_capture_recovery.py` keeps `v37d_rescue.py` completely unchanged, enables software compositing and a 1 ms Windows timer, and rearms Chromium’s screencast if a pictured frame takes longer than `RECOVERY_S = 0.040` seconds.
+
+At `0.065 s`, seed A passed (`0.960×`) and seed B narrowly missed (`0.947×`). Tightening the wait to `0.040 s` qualified both seeds cleanly:
+
+| Seed | Raw peak / final | Episode wall s | Total wall s | Speed (`game_s / episode_wall_s`) | Decisions matched | Byte-identical JPEGs |
+|---|---:|---:|---:|---:|---:|---:|
+| A | 450 / 450 | 616.3 | 634.7 | 0.973552× | 2,999 / 2,999 | 599 / 600 |
+| B | 450 / 450 | 624.3 | 640.5 | 0.961076× | 2,999 / 2,999 | 599 / 600 |
+
+Every gameplay JPEG (`599 / 599`) matched byte-for-byte; only title frame `000004.jpg` differed slightly (`mean_absdiff = 0.0048`). **Limitation:** this is a local capture-path recovery launcher and does not establish stock-browser or Kaggle gateway playback speed.
+
+![Backspace Figadore playback by capture configuration](images/v42.png)
+
+~~~powershell
+Import-Csv v42_results.csv | Format-Table configuration,seed,raw_best,game_s,episode_wall_s,speed,speed_gate_pass
+& E:/envs/kaggle/Scripts/python.exe guide/build/make_diagrams_v42.py
+& E:/envs/kaggle/Scripts/python.exe guide/build/build_guide.py
+~~~
+
+### Cavebots · Why a missing score reader is not zero
+
+> **Explain like I'm 5.** If the scoreboard is locked inside the referee's notebook, a blank page means we cannot read the number—not that the player scored zero.
+
+Inspection of Cavebots' `main.wasm` (`14.3 MB` Go/Ebitengine build) showed only four exported runtime functions (`run`, `resume`, `getsp`, `mem`) and no JS score hooks. Active gameplay shows only `Energy`, `Iron`, and `Stone`, not the battle clock. Accordingly, `has_reader = false` and `raw_best` stays blank. Fresh serial ten-minute runs of `v34c_defend.py` (`v34c_confirm_10m_a/b`) matched the archived action traces `2,999 / 2,999` per seed at `0.999× / 0.992×` with live HUD/playfield updates throughout and the Core visibly alive at `599.2 s` (`cavebots_visual_audit.csv`).

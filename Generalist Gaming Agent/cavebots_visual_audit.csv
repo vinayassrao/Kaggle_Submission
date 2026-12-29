@@ -1,0 +1,7 @@
+run,seed,agent,status,has_reader,raw_best,game_s,episode_wall_s,total_wall_s,speed_unrounded,speed_gate_pass,action_errors,wall_capped_s,pictures_drawn,frames_audited,t_first_hud_s,t_last_hud_s,hud_span_s,max_hud_gap_s,modal_count,first_modal_t_s,hud_states_0_200,hud_states_200_400,hud_states_400_600,motion_0_200,motion_200_400,motion_400_600,core_present_end,core_bright_px_end,turret_bright_px_end,non_skip_actions,visually_alive_to_end
+v34_control_10m,a,v33_paddles.py,ok,False,,600.0,600.2,618.2,0.999667,True,0,,12000,2685,97.8,434.8,337.0,0.4,36,435.0,13,22,3,255,491,84,False,8,0,1013,False
+v34_control_10m,b,v33_paddles.py,ok,False,,600.0,600.2,617.9,0.999667,True,0,,12000,2686,97.0,434.2,337.2,0.4,36,434.4,12,22,3,251,493,82,False,8,0,1014,False
+v34c_defend_10m,a,v34c_defend.py,ok,False,,600.0,600.1,618.5,0.999833,True,0,,12000,1000,0.8,599.6,598.8,0.6,0,,69,73,20,253,324,199,True,474,378,57,True
+v34c_defend_10m,b,v34c_defend.py,ok,False,,600.0,600.1,617.7,0.999833,True,0,,12000,1000,0.8,599.6,598.8,0.6,0,,69,73,20,253,324,199,True,474,378,57,True
+v34c_confirm_10m_a,a,v34c_defend.py,ok,False,,600.0,600.6,618.3,0.999001,True,0,,12000,600,1.2,599.2,598.0,1.0,0,,67,70,20,161,197,135,True,474,378,57,True
+v34c_confirm_10m_b,b,v34c_defend.py,ok,False,,600.0,604.6,623.1,0.992392,True,0,,12000,600,1.2,599.2,598.0,1.0,0,,67,70,20,161,197,135,True,474,378,57,True

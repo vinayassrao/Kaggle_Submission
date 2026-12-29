@@ -220,6 +220,8 @@ V33 went into settings before entering play. Its first defeat displayed easy dif
 
 The timed opening depends on the starting layout and camera. The screen policy checks the menu and resource bar, then uses the initial tile positions and later color detection. Bot contents and construction success can vary. These two seeds showed similar layouts. The visual audit checks all sampled resource bars and does not access the withheld clock. Blank score fields are intentional.
 
+Static inspection confirmed `main.wasm` (`14,311,304 B`, SHA-256 `f4b41f48dbe8b2b278db62e3baf2ef9cf39cf01282b35d2fddf9c1037243d21c`) is a Go/Ebitengine WASM bundle exporting only `run`, `resume`, `getsp`, and `mem`, with zero score hooks in `index.html` or `wasm_exec.js`. `creepBaseLevel` and `creepsEvolutionRate` remain unexported on the Go heap, so `has_reader = false` (`raw_best = null`) is kept honestly per `gga/state.py`. Fresh serial ten-minute runs of `v34c_defend.py` (`v34c_confirm_10m_a/b`) reproduced `2,999 / 2,999` identical decisions per seed against archived `v34c_defend_10m` at `0.999001× / 0.992392×` (`total wall_s = 618.3 / 623.1 s`), `0` errors, live resource-bar and playfield updates in every 200 s third, and the Core + turret visibly alive at `599.2 s`. **Visually confirmed survival on A/B; numerical qualification unavailable.** [Visual audit](cavebots_visual_audit.csv)
+
 [Paired episodes](v34_results.csv)
 
 ### Dodge That Shit

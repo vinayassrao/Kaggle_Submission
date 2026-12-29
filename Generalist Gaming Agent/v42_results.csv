@@ -1,0 +1,15 @@
+run,configuration,seed,agent,capture,minutes,browser,game_s,episode_wall_s,total_wall_s,speed,steps,raw_best,final,action_errors,pictures_drawn,pictures_slow,pictures_late,speed_gate_pass,matched_decisions,matched_jpegs,compared_jpegs
+v42_screen_software_uncapped,Win · uncapped,a,v37d_rescue,stock,0.75,148.0.7778.96,45.0,57.2,73.9,0.787,224,17,17,0,900,0,0,False,,,
+v42_screen_software_syncdraw,Win · sync draw,a,v37d_rescue,stock,0.75,148.0.7778.96,45.0,53.1,69.7,0.847,224,17,17,0,900,0,0,False,,,
+v42_screen_software_unthreaded,Win · unthreaded,a,v37d_rescue,stock,0.75,148.0.7778.96,45.0,51.7,68.1,0.87,224,17,17,0,900,0,0,False,,,
+v42_screen_angle_warp,Win · WARP request,a,v37d_rescue,stock,0.75,148.0.7778.96,45.0,51.4,67.5,0.876,224,17,17,0,900,0,0,False,,,
+v42_chrome158_screen,Win · Chrome 158,a,v37d_rescue,stock,0.75,158.0.8127.36,45.0,50.1,68.7,0.898,224,17,17,0,900,0,0,False,,,
+v42_linux_v37d_screen,Linux · headed,a,v37d_rescue,stock,0.75,148.0.7778.96,45.0,126.3,145.3,0.356,224,17,17,0,899,1,0,False,,,
+v42_linux_shell_software,Linux · software shell,a,v37d_rescue,stock,0.75,148.0.7778.96,45.0,50.9,69.1,0.884,224,17,17,0,900,0,0,False,,,
+v42_rearm_65,Win · 65 ms recovery,a,v37d_rescue,65 ms recovery,0.75,148.0.7778.96,45.0,45.8,62.1,0.983,224,17,17,0,900,0,0,True,,,
+v37d_rescue_10m,Stock,a,v37d_rescue,stock,10.0,148.0.7778.96,600.0,676.3,692.7,0.887,2999,450,450,0,11997,3,0,False,,,
+v37d_rescue_10m,Stock,b,v37d_rescue,stock,10.0,148.0.7778.96,600.0,667.5,683.2,0.899,2999,450,450,0,12000,0,0,False,,,
+v42_rearm_10m_a,65 ms recovery,a,v37d_rescue,65 ms recovery,10.0,148.0.7778.96,600.0,625.1,641.1,0.96,2999,450,450,0,12000,0,0,True,2999,599,600
+v42_rearm_10m_b,65 ms recovery,b,v37d_rescue,65 ms recovery,10.0,148.0.7778.96,600.0,633.3,649.7,0.947,2999,450,450,0,12000,0,0,False,2999,599,600
+v42_rearm40_10m_a,40 ms recovery,a,v37d_rescue,40 ms recovery,10.0,148.0.7778.96,600.0,616.3,634.7,0.974,2999,450,450,0,12000,0,0,True,2999,599,600
+v42_rearm40_10m_b,40 ms recovery,b,v37d_rescue,40 ms recovery,10.0,148.0.7778.96,600.0,624.3,640.5,0.961,2999,450,450,0,12000,0,0,True,2999,599,600

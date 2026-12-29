@@ -791,3 +791,20 @@ The first ten-minute candidate run stopped on seed A after another game began ru
 ### V41 · Backspace Figadore matched input test
 
 On Intel UHD, v37d and v41 both scored 60 on each seed and completed 120 game seconds with zero action errors. In each v41 episode the number of input sequences fell from 592 to 446, and all 599 decisions retained the control’s event and steering metadata. Playback changed from 0.835× to 0.698× on A and from 0.703× to 0.773× on B. Neither pair cleared 0.95×. V41 did not advance to ten minutes. [Episode ledger](v41_results.csv)
+
+## V42 · Backspace Figadore 40 ms capture-recovery confirmation
+
+Unchanged exported [v37d_rescue.py](v37d_rescue.py) (`6a1290dce0c23dbe5a50a73568f4b5040e1cc72c9c74b850d3badaf6f034976d`) completed ten minutes on both seeds at **450 / 450** peak and final points using the opt-in Windows local capture-recovery launcher [run_capture_recovery.py](gga_eval/run_capture_recovery.py) (`RECOVERY_S = 0.040`, SHA-256 `efd1409b2987c043100539e5207b33e9f6c4911150a09cc8c2048772a9e5ca33`). The launcher preserves real browser JPEGs, viewport, timestamp filter, game clock, input handling, and scoring, but changes local capture transport (software compositor, 1 ms timer, CDP screencast rearm). It does **not** establish stock-browser or Kaggle gateway playback speed. [Episode ledger](v42_results.csv)
+
+| Configuration | Seed | Peak / Final | Game s | Episode wall s | Total wall s | Speed (`game/ep`) | Errors | Decisions matched | JPEGs byte-eq |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Stock (archive) | A / B | 450 / 450 | 600.0 | 676.3 / 667.5 | 692.7 / 683.2 | 0.887× / 0.899× | 0 / 0 | — | — |
+| 65 ms recovery | A / B | 450 / 450 | 600.0 | 625.1 / 633.3 | 641.1 / 649.7 | 0.960× / 0.947× | 0 / 0 | 2,999 / 2,999 | 599 / 600 |
+| **40 ms recovery** | **A** | **450 / 450** | **600.0** | **616.3** | **634.7** | **0.973552×** | **0** | **2,999 / 2,999** | **599 / 600** |
+| **40 ms recovery** | **B** | **450 / 450** | **600.0** | **624.3** | **640.5** | **0.961076×** | **0** | **2,999 / 2,999** | **599 / 600** |
+
+The single differing JPEG on both 40 ms seeds was the initial title frame `000004.jpg` (`mean_absdiff = 0.0048`, `max_absdiff = 13`); all 599 gameplay JPEGs were byte-identical.
+
+## Cavebots visual survival confirmation & WASM score-source audit
+
+Static inspection of `main.wasm` (`14,311,304 B`, SHA-256 `f4b41f48dbe8b2b278db62e3baf2ef9cf39cf01282b35d2fddf9c1037243d21c`) confirmed a Go/Ebitengine WebAssembly build exporting only `run`, `resume`, `getsp`, and `mem`, with no JS/global score hooks in `index.html` or `wasm_exec.js`. Because no authentic non-pixel score reader exists in the participant kit (`has_reader = false`, `raw_best = null`), numerical qualification remains unavailable. Fresh serial ten-minute runs of `v34c_defend.py` (`v34c_confirm_10m_a/b`) reproduced `2,999 / 2,999` identical decisions per seed against archived `v34c_defend_10m` at `0.999001× / 0.992392×`, with `0` errors, live HUD/playfield updates across all three 200 s thirds, `0` post-HUD defeat modals, and Core + turret visibly alive at `599.2 s` on both seeds. [Visual audit ledger](cavebots_visual_audit.csv)
