@@ -8,6 +8,10 @@ Build **one offline agent** that plays **32 real-time browser games across 10 ge
 **Leaderboard:** public = mean over 16 games (including the 4 sample games); private = mean over the other 16, and that decides the final rank. The better private score of up to 2 selected submissions counts.
 **Submission:** a Kaggle notebook (internet off, at most 9 h on CPU or GPU, RTX Pro 6000 96 GB available) that writes `/kaggle/working/agent.py` with an `Agent` class and then runs `GGAInferenceServer().run()` in its last cell. The score appears about 6 hours after submitting.
 
+## Best public score
+
+V45 scored **0.184** on the public leaderboard, up 0.113 from v6. Kaggle accepted the private offline notebook on December 30, 2026. Local checks covered 41 development games with two ten-minute episodes per game. Cavebots used a visual survival check. The leaderboard result is an aggregate across 16 games, so the contribution of each controller is unknown.
+
 ## Timeline
 
 | Date (23:59 UTC) | Event |
